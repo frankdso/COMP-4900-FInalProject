@@ -2317,6 +2317,7 @@ A feature is complete only when:
 - functionality is implemented,
 - architecture boundaries are respected,
 - naming conventions are respected,
+- changes support both Windows and macOS,
 - Pac-Man behaviour matches the specification where applicable,
 - relevant automated tests exist,
 - tests pass,
@@ -2340,3 +2341,18 @@ Working code alone is not sufficient.
 The implementation must also be:
 
 > correct, maintainable, reproducible, testable, and experimentally trustworthy.
+
+---
+
+# 72. Windows and macOS Compatibility
+
+All changes MUST support both Windows and macOS. The teammates develop on different operating systems, so code, dependencies, tooling, and setup instructions must work on both.
+
+- Use `pathlib` and portable path construction. Do not hard-code machine-specific absolute paths or Windows path separators.
+- Preserve exact filename capitalization in imports and asset paths so the project also works on case-sensitive filesystems.
+- Choose dependencies that support both platforms and document a shared Python version and dependency versions.
+- Create virtual environments locally on each machine; never commit or share virtual environment directories.
+- Provide Windows PowerShell and macOS shell commands when setup or launch commands differ.
+- Avoid requiring platform-specific shell commands or APIs. If platform-specific behavior is necessary, provide an equivalent implementation for the other platform.
+- Keep simulation timing and random seeds independent of operating-system and rendering speed.
+- Verify affected functionality on both platforms when available. If only one platform can be tested, report which platform was tested and which remains unverified; do not claim cross-platform verification without evidence.
