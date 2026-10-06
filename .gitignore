@@ -3,3 +3,11 @@ __pycache__/
 *.py[cod]
 *~
 *.log
+Artifacts/VisualTests/
+/BRAIN.md
+Artifacts/**/*Progress.json
+Artifacts/**/Progress.json
+Artifacts/**/Latest*.pt
+Artifacts/**/Latest*.json
+Artifacts/**/WarmStart*.pt
+Artifacts/PacmanDQN/

@@ -58,13 +58,13 @@ class TextGroup(object):
         
     def setupText(self):
         size = TILEHEIGHT
-        self.alltext[SCORETXT] = Text("0".zfill(8), WHITE, 0, TILEHEIGHT, size)
+        self.alltext[SCORETXT] = Text("0.0s", WHITE, 0, TILEHEIGHT, size)
         self.alltext[LEVELTXT] = Text(str(1).zfill(3), WHITE, 23*TILEWIDTH, TILEHEIGHT, size)
         self.alltext[READYTXT] = Text("READY!", YELLOW, 11.25*TILEWIDTH, 20*TILEHEIGHT, size, visible=False)
         self.alltext[PAUSETXT] = Text("PAUSED!", YELLOW, 10.625*TILEWIDTH, 20*TILEHEIGHT, size, visible=False)
         self.alltext[GAMEOVERTXT] = Text("GAMEOVER!", YELLOW, 10*TILEWIDTH, 20*TILEHEIGHT, size, visible=False)
-        self.addText("SCORE", WHITE, 0, 0, size)
-        self.addText("LEVEL", WHITE, 23*TILEWIDTH, 0, size)
+        self.addText("TIME", WHITE, 0, 0, size)
+        self.addText("ROUND", WHITE, 23*TILEWIDTH, 0, size)
 
     def update(self, dt):
         for tkey in list(self.alltext.keys()):
@@ -81,8 +81,9 @@ class TextGroup(object):
         self.alltext[PAUSETXT].visible = False
         self.alltext[GAMEOVERTXT].visible = False
 
-    def updateScore(self, score):
-        self.updateText(SCORETXT, str(score).zfill(8))
+    def updateTime(self, elapsed: float) -> None:
+        """Display active simulation time for the current round."""
+        self.updateText(SCORETXT, f"{elapsed:.1f}s")
 
     def updateLevel(self, level):
         self.updateText(LEVELTXT, str(level + 1).zfill(3))

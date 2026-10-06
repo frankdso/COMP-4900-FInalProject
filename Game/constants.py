@@ -42,3 +42,8 @@ LEVELTXT = 1
 READYTXT = 2
 PAUSETXT = 3
 GAMEOVERTXT = 4
+
+# Research task: fixed stepping and timed ghost-house release.
+SIMULATION_FPS = 30
+INKY_RELEASE_SECONDS = 3.0
+CLYDE_RELEASE_SECONDS = 6.0

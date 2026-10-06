@@ -1,0 +1,73 @@
+{
+  "policyVersion": "shared-linear-softmax-v1",
+  "featureNames": [
+    "bias",
+    "towardPacmanX",
+    "towardPacmanY",
+    "pacmanDistance",
+    "exit0Distance",
+    "exit1Distance",
+    "teammateDistance",
+    "continueDirection",
+    "up",
+    "down",
+    "left",
+    "right",
+    "blinky",
+    "pinky",
+    "inky",
+    "clyde",
+    "blinkyExit0",
+    "pinkyExit0",
+    "inkyExit0",
+    "clydeExit0",
+    "blinkyPacman",
+    "pinkyPacman",
+    "inkyPacman",
+    "clydePacman"
+  ],
+  "weights": [
+    3.095834906539891e-16,
+    0.12390440367730304,
+    -0.10856540065784112,
+    -0.12672557064125697,
+    0.04855098579162541,
+    0.12470941722933532,
+    0.06695819990330638,
+    -0.9367634619199365,
+    -0.35295647648369033,
+    0.2276422507564171,
+    0.3968051007528056,
+    -0.2714908750255322,
+    7.966471133540135e-17,
+    3.5040584251740623e-17,
+    9.472752114327453e-17,
+    1.0015067392357266e-16,
+    -0.03419013926525844,
+    0.06086139965427157,
+    0.013532532726971643,
+    0.008347192675640634,
+    -0.017504193595040417,
+    -0.06033553877484753,
+    -0.016715539369842963,
+    -0.03217029890152605
+  ],
+  "metadata": {
+    "trainingConfig": {
+      "episodes": 1000,
+      "seed": 9000,
+      "learningRate": 0.02,
+      "batchEpisodes": 20,
+      "maxEpisodeSteps": 3600,
+      "baselineRate": 0.05,
+      "ghostCapturePenaltySeconds": 0.0
+    },
+    "pacmanVersion": "reactive-risk-v3",
+    "pacmanHash": "75270a71b4a6e1d356825621c0b388d525bf0b791feae002bebec932dd417234",
+    "discount": 1.0,
+    "baselines": [
+      6.376896873855476,
+      7.51234990173395
+    ]
+  }
+}

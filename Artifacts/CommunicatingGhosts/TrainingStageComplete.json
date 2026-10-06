@@ -1,0 +1,8 @@
+{
+  "completedTrainingEpisodes": 4000,
+  "finalCheckpointsVerified": 4,
+  "trainingSourceHashesVerified": 67,
+  "evaluationResumption": "Tools.ResumeCommunicationEvaluation --workers8",
+  "reason": "Larger evaluation worker pool only; all final models, source, suite and scoring unchanged",
+  "originalRunner": "Stopped after all training saved; completed evaluation files validated and reused by resumed runner"
+}

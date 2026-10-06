@@ -1,0 +1,518 @@
+{
+  "config": {
+    "mazeIndex": 1,
+    "maxEpisodeSteps": 3600,
+    "initialLives": 5,
+    "stepSeconds": 0.03333333333333333,
+    "speedPixelsPerSecond": 100,
+    "ghostsEnabled": true,
+    "inkyReleaseSeconds": 0,
+    "clydeReleaseSeconds": 1
+  },
+  "policies": {
+    "pacman": "HeuristicPacmanPolicy",
+    "ghosts": "RandomGhostPolicy"
+  },
+  "episodes": [
+    {
+      "seed": 42,
+      "outcome": "escaped",
+      "captures": 2,
+      "lifeLost": false,
+      "stepCount": 303,
+      "elapsedSeconds": 10.1,
+      "returns": {
+        "pacman": 5.9158333333333335,
+        "blinky": 0.08416666666666667,
+        "pinky": 0.08416666666666667,
+        "inky": 0.08416666666666667,
+        "clyde": 0.08416666666666667
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 43,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 159,
+      "elapsedSeconds": 5.3,
+      "returns": {
+        "pacman": 9.955833333333333,
+        "blinky": 0.04416666666666667,
+        "pinky": 0.04416666666666667,
+        "inky": 0.04416666666666667,
+        "clyde": 0.04416666666666667
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 44,
+      "outcome": "escaped",
+      "captures": 2,
+      "lifeLost": false,
+      "stepCount": 291,
+      "elapsedSeconds": 9.7,
+      "returns": {
+        "pacman": 5.9191666666666665,
+        "blinky": 0.08083333333333333,
+        "pinky": 0.08083333333333333,
+        "inky": 0.08083333333333333,
+        "clyde": 0.08083333333333333
+      },
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 45,
+      "outcome": "lives_exhausted",
+      "captures": 5,
+      "lifeLost": true,
+      "stepCount": 332,
+      "elapsedSeconds": 11.066666666666666,
+      "returns": {
+        "pacman": 0.0,
+        "blinky": 0.0,
+        "pinky": 0.0,
+        "inky": 0.0,
+        "clyde": 0.0
+      },
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 46,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 159,
+      "elapsedSeconds": 5.3,
+      "returns": {
+        "pacman": 9.955833333333333,
+        "blinky": 0.04416666666666667,
+        "pinky": 0.04416666666666667,
+        "inky": 0.04416666666666667,
+        "clyde": 0.04416666666666667
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 47,
+      "outcome": "lives_exhausted",
+      "captures": 5,
+      "lifeLost": true,
+      "stepCount": 332,
+      "elapsedSeconds": 11.066666666666666,
+      "returns": {
+        "pacman": 0.0,
+        "blinky": 0.0,
+        "pinky": 0.0,
+        "inky": 0.0,
+        "clyde": 0.0
+      },
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 48,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 135,
+      "elapsedSeconds": 4.5,
+      "returns": {
+        "pacman": 9.9625,
+        "blinky": 0.0375,
+        "pinky": 0.0375,
+        "inky": 0.0375,
+        "clyde": 0.0375
+      },
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 49,
+      "outcome": "escaped",
+      "captures": 3,
+      "lifeLost": false,
+      "stepCount": 309,
+      "elapsedSeconds": 10.3,
+      "returns": {
+        "pacman": 3.9141666666666666,
+        "blinky": 0.08583333333333333,
+        "pinky": 0.08583333333333333,
+        "inky": 0.08583333333333333,
+        "clyde": 0.08583333333333333
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 50,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 135,
+      "elapsedSeconds": 4.5,
+      "returns": {
+        "pacman": 9.9625,
+        "blinky": 0.0375,
+        "pinky": 0.0375,
+        "inky": 0.0375,
+        "clyde": 0.0375
+      },
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 51,
+      "outcome": "lives_exhausted",
+      "captures": 5,
+      "lifeLost": true,
+      "stepCount": 301,
+      "elapsedSeconds": 10.033333333333333,
+      "returns": {
+        "pacman": 0.0,
+        "blinky": 0.0,
+        "pinky": 0.0,
+        "inky": 0.0,
+        "clyde": 0.0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 52,
+      "outcome": "escaped",
+      "captures": 3,
+      "lifeLost": false,
+      "stepCount": 348,
+      "elapsedSeconds": 11.6,
+      "returns": {
+        "pacman": 3.9033333333333333,
+        "blinky": 0.09666666666666666,
+        "pinky": 0.09666666666666666,
+        "inky": 0.09666666666666666,
+        "clyde": 0.09666666666666666
+      },
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 53,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 150,
+      "elapsedSeconds": 5.0,
+      "returns": {
+        "pacman": 9.958333333333334,
+        "blinky": 0.041666666666666664,
+        "pinky": 0.041666666666666664,
+        "inky": 0.041666666666666664,
+        "clyde": 0.041666666666666664
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 54,
+      "outcome": "escaped",
+      "captures": 2,
+      "lifeLost": false,
+      "stepCount": 327,
+      "elapsedSeconds": 10.9,
+      "returns": {
+        "pacman": 5.909166666666667,
+        "blinky": 0.09083333333333334,
+        "pinky": 0.09083333333333334,
+        "inky": 0.09083333333333334,
+        "clyde": 0.09083333333333334
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 55,
+      "outcome": "escaped",
+      "captures": 2,
+      "lifeLost": false,
+      "stepCount": 285,
+      "elapsedSeconds": 9.5,
+      "returns": {
+        "pacman": 5.920833333333333,
+        "blinky": 0.07916666666666666,
+        "pinky": 0.07916666666666666,
+        "inky": 0.07916666666666666,
+        "clyde": 0.07916666666666666
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 56,
+      "outcome": "escaped",
+      "captures": 1,
+      "lifeLost": false,
+      "stepCount": 200,
+      "elapsedSeconds": 6.666666666666667,
+      "returns": {
+        "pacman": 7.944444444444445,
+        "blinky": 0.05555555555555555,
+        "pinky": 0.05555555555555555,
+        "inky": 0.05555555555555555,
+        "clyde": 0.05555555555555555
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 57,
+      "outcome": "lives_exhausted",
+      "captures": 5,
+      "lifeLost": true,
+      "stepCount": 380,
+      "elapsedSeconds": 12.666666666666666,
+      "returns": {
+        "pacman": 0.0,
+        "blinky": 0.0,
+        "pinky": 0.0,
+        "inky": 0.0,
+        "clyde": 0.0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 58,
+      "outcome": "escaped",
+      "captures": 3,
+      "lifeLost": false,
+      "stepCount": 346,
+      "elapsedSeconds": 11.533333333333333,
+      "returns": {
+        "pacman": 3.903888888888889,
+        "blinky": 0.0961111111111111,
+        "pinky": 0.0961111111111111,
+        "inky": 0.0961111111111111,
+        "clyde": 0.0961111111111111
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 59,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 174,
+      "elapsedSeconds": 5.8,
+      "returns": {
+        "pacman": 9.951666666666666,
+        "blinky": 0.04833333333333333,
+        "pinky": 0.04833333333333333,
+        "inky": 0.04833333333333333,
+        "clyde": 0.04833333333333333
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 60,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 135,
+      "elapsedSeconds": 4.5,
+      "returns": {
+        "pacman": 9.9625,
+        "blinky": 0.0375,
+        "pinky": 0.0375,
+        "inky": 0.0375,
+        "clyde": 0.0375
+      },
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 61,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 135,
+      "elapsedSeconds": 4.5,
+      "returns": {
+        "pacman": 9.9625,
+        "blinky": 0.0375,
+        "pinky": 0.0375,
+        "inky": 0.0375,
+        "clyde": 0.0375
+      },
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ]
+    }
+  ]
+}

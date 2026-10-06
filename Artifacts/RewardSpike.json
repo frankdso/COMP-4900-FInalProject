@@ -1,0 +1,159 @@
+{
+  "config": {
+    "mazeIndex": 0,
+    "maxEpisodeSteps": 3600,
+    "initialLives": 5,
+    "stepSeconds": 0.03333333333333333,
+    "speedPixelsPerSecond": 100,
+    "ghostsEnabled": true,
+    "inkyReleaseSeconds": 0,
+    "clydeReleaseSeconds": 1
+  },
+  "requiredDiscount": 1.0,
+  "scope": "Constructed reward comparisons and actual isolated waiting; no learned-policy evidence",
+  "scenarios": {
+    "safe_fast_escape": {
+      "captures": 0,
+      "outcome": "escaped",
+      "stepCount": 900,
+      "rewards": {
+        "pacman": 9.75,
+        "blinky": 0.25,
+        "pinky": 0.25,
+        "inky": 0.25,
+        "clyde": 0.25
+      }
+    },
+    "safe_slow_escape": {
+      "captures": 0,
+      "outcome": "escaped",
+      "stepCount": 3600,
+      "rewards": {
+        "pacman": 9.0,
+        "blinky": 1.0,
+        "pinky": 1.0,
+        "inky": 1.0,
+        "clyde": 1.0
+      }
+    },
+    "sacrifice_fast_escape": {
+      "captures": 1,
+      "outcome": "escaped",
+      "stepCount": 1,
+      "rewards": {
+        "pacman": 7.999722222222222,
+        "blinky": 0.0002777777777777778,
+        "pinky": 0.0002777777777777778,
+        "inky": 0.0002777777777777778,
+        "clyde": 0.0002777777777777778
+      }
+    },
+    "last_life_fast_escape": {
+      "captures": 4,
+      "outcome": "escaped",
+      "stepCount": 1,
+      "rewards": {
+        "pacman": 1.9997222222222222,
+        "blinky": 0.0002777777777777778,
+        "pinky": 0.0002777777777777778,
+        "inky": 0.0002777777777777778,
+        "clyde": 0.0002777777777777778
+      }
+    },
+    "early_game_over": {
+      "captures": 5,
+      "outcome": "lives_exhausted",
+      "stepCount": 1,
+      "rewards": {
+        "pacman": 0.0,
+        "blinky": 0.0,
+        "pinky": 0.0,
+        "inky": 0.0,
+        "clyde": 0.0
+      }
+    },
+    "late_game_over": {
+      "captures": 5,
+      "outcome": "lives_exhausted",
+      "stepCount": 3600,
+      "rewards": {
+        "pacman": 0.0,
+        "blinky": 0.0,
+        "pinky": 0.0,
+        "inky": 0.0,
+        "clyde": 0.0
+      }
+    },
+    "safe_timeout": {
+      "captures": 0,
+      "outcome": "timeout",
+      "stepCount": 3600,
+      "rewards": {
+        "pacman": 0.0,
+        "blinky": 1.0,
+        "pinky": 1.0,
+        "inky": 1.0,
+        "clyde": 1.0
+      }
+    },
+    "ordinary_capture_mid_episode": {
+      "captures": 1,
+      "outcome": null,
+      "stepCount": 1,
+      "rewards": {
+        "pacman": 0.0,
+        "blinky": 0.0,
+        "pinky": 0.0,
+        "inky": 0.0,
+        "clyde": 0.0
+      }
+    }
+  },
+  "checks": {
+    "saved_life_beats_any_time_saving": true,
+    "same_lives_faster_escape_wins": true,
+    "last_life_escape_beats_game_over": true,
+    "escape_beats_waiting_timeout": true,
+    "ghosts_prefer_longer_escape": true,
+    "ghosts_do_not_cash_out_by_killing": true,
+    "timeout_is_bounded_delay": true,
+    "ordinary_capture_has_no_immediate_credit": true
+  },
+  "waitingEpisodes": [
+    {
+      "mazeIndex": 0,
+      "seed": 42,
+      "outcome": "timeout",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 3600,
+      "elapsedSeconds": 120.0,
+      "returns": {
+        "pacman": 0.0,
+        "blinky": 1.0,
+        "pinky": 1.0,
+        "inky": 1.0,
+        "clyde": 1.0
+      },
+      "passed": true
+    },
+    {
+      "mazeIndex": 1,
+      "seed": 42,
+      "outcome": "timeout",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 3600,
+      "elapsedSeconds": 120.0,
+      "returns": {
+        "pacman": 0.0,
+        "blinky": 1.0,
+        "pinky": 1.0,
+        "inky": 1.0,
+        "clyde": 1.0
+      },
+      "passed": true
+    }
+  ],
+  "passed": true
+}

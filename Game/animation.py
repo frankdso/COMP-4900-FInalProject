@@ -1,4 +1,7 @@
-from constants import *
+if __package__:
+    from .constants import *
+else:
+    from constants import *
 
 class Animator(object):
     def __init__(self, frames=[], speed=20, loop=True):

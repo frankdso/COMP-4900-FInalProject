@@ -1,7 +1,12 @@
 import pygame
-from constants import *
+from pathlib import Path
+if __package__:
+    from .constants import *
+    from .animation import Animator
+else:
+    from constants import *
+    from animation import Animator
 import numpy as np
-from animation import Animator
 
 BASETILEWIDTH = 16
 BASETILEHEIGHT = 16
@@ -9,7 +14,7 @@ DEATH = 5
 
 class Spritesheet(object):
     def __init__(self):
-        self.sheet = pygame.image.load("spritesheet_mspacman.png").convert()
+        self.sheet = pygame.image.load(str(Path(__file__).resolve().parent / "spritesheet_mspacman.png")).convert()
         transcolor = self.sheet.get_at((0,0))
         self.sheet.set_colorkey(transcolor)
         width = int(self.sheet.get_width() / BASETILEWIDTH * TILEWIDTH)
@@ -139,9 +144,9 @@ class LifeSprites(Spritesheet):
 
 
 class MazeSprites(Spritesheet):
-    def __init__(self, mazefile, rotfile):
+    def __init__(self, mazefile, rotfile, data=None):
         Spritesheet.__init__(self)
-        self.data = self.readMazeFile(mazefile)
+        self.data = self.readMazeFile(mazefile) if data is None else data
         self.rotdata = self.readMazeFile(rotfile)
 
     def getImage(self, x, y):

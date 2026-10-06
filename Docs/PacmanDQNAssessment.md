@@ -1,0 +1,11 @@
+﻿# PacmanDQN reference assessment
+
+Inspected https://github.com/tychovdo/PacmanDQN and its README, pacmanDQN_Agents.py, DQN.py and pacman.py. This is a useful single-agent Pac-Man learning reference, not a ready-made two-exit opponent or ghost MARL implementation.
+
+The README lists Python3.5.1 and TensorFlow0.8rc. The implementation uses TensorFlow session/placeholder APIs and a convolutional observation with six channels: walls, Pac-Man, ghosts, scared ghosts, food and capsules. Rewards are tied to food/ghost score changes, dying and winning. Berkeley game rules win when food is gone and lose on lethal contact. Our current environment instead uses two exits and limited lives with respawns, so observations, rewards, episode boundaries and the environment interface need adaptation. Existing checkpoints are not directly compatible.
+
+DQN-related concepts useful to our course/project: neural action-value estimation, replay memory, epsilon-greedy exploration and temporal-difference targets. These belong on the Pac-Man side as a possible learned opponent baseline; they do not replace cooperative ghost training. DQN.py computes next-state targets using the same online network, rather than a separately maintained target network. A modern implementation should make target computation and fixed evaluation behavior explicit. The agent's train method is gated by local_cnt/train_start, not an obvious frozen-evaluation switch; do not assume the README's final episode segment provides frozen-policy evaluation without verifying/adapting this behavior.
+
+The bundled Berkeley source includes an educational-use notice requiring notice retention and Berkeley attribution, with restrictions on distributing/publishing solutions. The DQN files also acknowledge upstream code, and the inspected root listing does not show a blanket LICENSE file. This assessment does not establish unrestricted permission to vendor the whole repository. No external code was copied or cloned into our project.
+
+Recommendation: keep our current environment and hand-written opponent as Baseline v1. Use this repo as an attributed algorithm/reference source when implementing a modern trained escaping Pac-Man, then qualify that opponent using separate, frozen evaluation. Do not call the upstream trained food-collection policy our exit-task baseline.

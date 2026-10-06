@@ -1,0 +1,381 @@
+{
+  "config": {
+    "mazeIndex": 1,
+    "maxEpisodeSteps": 3600,
+    "initialLives": 5,
+    "stepSeconds": 0.03333333333333333,
+    "speedPixelsPerSecond": 100,
+    "ghostsEnabled": true,
+    "inkyReleaseSeconds": 0,
+    "clydeReleaseSeconds": 1,
+    "captureCost": 1,
+    "finalLifeCost": 10,
+    "escapeBonus": 10
+  },
+  "policies": {
+    "pacman": "HeuristicPacmanPolicy",
+    "ghosts": "RandomGhostPolicy"
+  },
+  "episodes": [
+    {
+      "seed": 42,
+      "outcome": "escaped",
+      "captures": 2,
+      "lifeLost": false,
+      "stepCount": 303,
+      "elapsedSeconds": 10.1,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 43,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 159,
+      "elapsedSeconds": 5.3,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 44,
+      "outcome": "escaped",
+      "captures": 2,
+      "lifeLost": false,
+      "stepCount": 291,
+      "elapsedSeconds": 9.7,
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 45,
+      "outcome": "lives_exhausted",
+      "captures": 5,
+      "lifeLost": true,
+      "stepCount": 332,
+      "elapsedSeconds": 11.066666666666666,
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 46,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 159,
+      "elapsedSeconds": 5.3,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 47,
+      "outcome": "lives_exhausted",
+      "captures": 5,
+      "lifeLost": true,
+      "stepCount": 332,
+      "elapsedSeconds": 11.066666666666666,
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 48,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 135,
+      "elapsedSeconds": 4.5,
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 49,
+      "outcome": "escaped",
+      "captures": 3,
+      "lifeLost": false,
+      "stepCount": 309,
+      "elapsedSeconds": 10.3,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 50,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 135,
+      "elapsedSeconds": 4.5,
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 51,
+      "outcome": "lives_exhausted",
+      "captures": 5,
+      "lifeLost": true,
+      "stepCount": 301,
+      "elapsedSeconds": 10.033333333333333,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 52,
+      "outcome": "escaped",
+      "captures": 3,
+      "lifeLost": false,
+      "stepCount": 348,
+      "elapsedSeconds": 11.6,
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 53,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 150,
+      "elapsedSeconds": 5.0,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 54,
+      "outcome": "escaped",
+      "captures": 2,
+      "lifeLost": false,
+      "stepCount": 327,
+      "elapsedSeconds": 10.9,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 55,
+      "outcome": "escaped",
+      "captures": 2,
+      "lifeLost": false,
+      "stepCount": 285,
+      "elapsedSeconds": 9.5,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 56,
+      "outcome": "escaped",
+      "captures": 1,
+      "lifeLost": false,
+      "stepCount": 200,
+      "elapsedSeconds": 6.666666666666667,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 57,
+      "outcome": "lives_exhausted",
+      "captures": 5,
+      "lifeLost": true,
+      "stepCount": 380,
+      "elapsedSeconds": 12.666666666666666,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 58,
+      "outcome": "escaped",
+      "captures": 3,
+      "lifeLost": false,
+      "stepCount": 346,
+      "elapsedSeconds": 11.533333333333333,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 59,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 174,
+      "elapsedSeconds": 5.8,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 60,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 135,
+      "elapsedSeconds": 4.5,
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ]
+    },
+    {
+      "seed": 61,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 135,
+      "elapsedSeconds": 4.5,
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ]
+    }
+  ]
+}

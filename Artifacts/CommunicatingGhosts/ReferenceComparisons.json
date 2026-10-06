@@ -1,0 +1,50 @@
+{
+  "12000": {
+    "random": {
+      "pairedMeanTeamScoreGainSeconds": 5.091166666666667,
+      "descriptiveEpisodeBootstrap95": [
+        3.8893125,
+        6.259245833333334
+      ],
+      "bothCaptureFreeEscapePairs": 96,
+      "pairedCaptureFreeTimeGainSeconds": 3.470833333333333,
+      "pairedCaptureFreeTravelGainPixels": 334.41666666666697,
+      "caveat": "Capture-free subset is conditional; path length is not proof of optimality or coordination"
+    },
+    "pursuit": {
+      "pairedMeanTeamScoreGainSeconds": 6.047999999999999,
+      "descriptiveEpisodeBootstrap95": [
+        4.902795833333333,
+        7.1678500000000005
+      ],
+      "bothCaptureFreeEscapePairs": 123,
+      "pairedCaptureFreeTimeGainSeconds": 4.263414634146342,
+      "pairedCaptureFreeTravelGainPixels": 410.4823848238492,
+      "caveat": "Capture-free subset is conditional; path length is not proof of optimality or coordination"
+    }
+  },
+  "12001": {
+    "random": {
+      "pairedMeanTeamScoreGainSeconds": 10.577333333333334,
+      "descriptiveEpisodeBootstrap95": [
+        8.5911625,
+        12.45577083333333
+      ],
+      "bothCaptureFreeEscapePairs": 79,
+      "pairedCaptureFreeTimeGainSeconds": 5.061603375527426,
+      "pairedCaptureFreeTravelGainPixels": 488.2194092827002,
+      "caveat": "Capture-free subset is conditional; path length is not proof of optimality or coordination"
+    },
+    "pursuit": {
+      "pairedMeanTeamScoreGainSeconds": 11.534166666666666,
+      "descriptiveEpisodeBootstrap95": [
+        9.617295833333333,
+        13.325429166666666
+      ],
+      "bothCaptureFreeEscapePairs": 103,
+      "pairedCaptureFreeTimeGainSeconds": 5.285113268608415,
+      "pairedCaptureFreeTravelGainPixels": 509.65695792880297,
+      "caveat": "Capture-free subset is conditional; path length is not proof of optimality or coordination"
+    }
+  }
+}

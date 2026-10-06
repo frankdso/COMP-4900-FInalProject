@@ -1,6 +1,10 @@
 import pygame
-from vector import Vector2
-from constants import *
+if __package__:
+    from .vector import Vector2
+    from .constants import *
+else:
+    from vector import Vector2
+    from constants import *
 import numpy as np
 
 class Node(object):
@@ -30,12 +34,12 @@ class Node(object):
 
 
 class NodeGroup(object):
-    def __init__(self, level):
+    def __init__(self, level, data=None):
         self.level = level
         self.nodesLUT = {}
-        self.nodeSymbols = ['+', 'P', 'n']
-        self.pathSymbols = ['.', '-', '|', 'p']
-        data = self.readMazeFile(level)
+        self.nodeSymbols = ['+', 'n', 'E']
+        self.pathSymbols = ['-', '|']
+        data = self.readMazeFile(level) if data is None else data
         self.createNodeTable(data)
         self.connectHorizontally(data)
         self.connectVertically(data)
@@ -100,9 +104,9 @@ class NodeGroup(object):
 
     def createHomeNodes(self, xoffset, yoffset):
         homedata = np.array([['X','X','+','X','X'],
-                             ['X','X','.','X','X'],
-                             ['+','X','.','X','+'],
-                             ['+','.','+','.','+'],
+                             ['X','X','-','X','X'],
+                             ['+','X','-','X','+'],
+                             ['+','-','+','-','+'],
                              ['+','X','X','X','+']])
 
         self.createNodeTable(homedata, xoffset, yoffset)

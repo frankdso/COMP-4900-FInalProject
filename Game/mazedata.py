@@ -1,4 +1,7 @@
-from constants import *
+if __package__:
+    from .constants import *
+else:
+    from constants import *
 
 class MazeBase(object):
     def __init__(self):
@@ -35,6 +38,7 @@ class Maze1(MazeBase):
         self.homeoffset = (11.5, 14)
         self.homenodeconnectLeft = (12, 14)
         self.homenodeconnectRight = (15, 14)
+        self.exitPosition = (12, 3)
         self.pacmanStart = (15, 26)
         self.fruitStart = (9, 20)
         self.ghostNodeDeny = {UP:((12, 14), (15, 14), (12, 26), (15, 26)), LEFT:(self.addOffset(2, 3),),
@@ -49,6 +53,7 @@ class Maze2(MazeBase):
         self.homeoffset = (11.5, 14)
         self.homenodeconnectLeft = (9, 14)
         self.homenodeconnectRight = (18, 14)
+        self.exitPosition = (9, 3)
         self.pacmanStart = (16, 26)
         self.fruitStart = (11, 20)
         self.ghostNodeDeny = {UP:((9, 14), (18, 14), (11, 23), (16, 23)), LEFT:(self.addOffset(2, 3),),

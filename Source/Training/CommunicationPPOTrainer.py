@@ -1,0 +1,198 @@
+"""Demonstration-assisted shared actors, centralized critic and episodic GAE/PPO."""
+from dataclasses import dataclass, asdict
+import hashlib
+import math
+from pathlib import Path
+import numpy as np
+import torch
+from torch.nn import functional as functional
+
+from Source.Environment.Action import ACTION_ORDER
+from Source.Environment.EnvironmentConfig import EnvironmentConfig
+from Source.Environment.PacmanEnvironment import PacmanEnvironment, GHOST_IDS
+from Source.Environment.GhostLearningRewards import getGhostLearningReward
+from Source.Communication.GhostFeatures import getSenderFeatures, getGhostActionFeatures
+from Source.Policies.CoordinatedGhostTeam import CoordinatedGhostTeam
+from Source.Policies.CommunicatingGhostTeam import CommunicatingGhostTeam
+from Source.Policies.PlanningDQNPacmanPolicy import loadEscapingPacman
+
+
+@dataclass(frozen=True)
+class CommunicationPPOConfig:
+    seed: int = 12000
+    episodes: int = 1000
+    demonstrationEpisodes: int = 20
+    demonstrationUpdates: int = 500
+    maxEpisodeSteps: int = 1800
+    batchEpisodes: int = 4
+    epochs: int = 3
+    minibatchSize: int = 128
+    learningRate: float = 0.0003
+    clipRatio: float = 0.2
+    gaeLambda: float = 0.98
+    entropyWeight: float = 0.005
+    capturePenaltySeconds: float = 2.0
+    communication: bool = True
+
+    def __post_init__(self):
+        for name in ('episodes', 'demonstrationEpisodes', 'demonstrationUpdates', 'maxEpisodeSteps', 'batchEpisodes', 'epochs', 'minibatchSize'):
+            if getattr(self, name) < 1:
+                raise ValueError(f'{name} must be positive')
+        if not 0 < self.gaeLambda <= 1 or not 0 < self.clipRatio < 1 or self.learningRate <= 0 or self.capturePenaltySeconds < 0:
+            raise ValueError('Invalid PPO settings')
+
+
+def getAdvantages(rewards, values, gaeLambda):
+    """Full episode, gamma=1; environment timeout is terminal for this objective."""
+    advantages = np.zeros(len(rewards), dtype=np.float32)
+    running = 0.0
+    for index in reversed(range(len(rewards))):
+        nextValue = values[index + 1] if index + 1 < len(values) else 0.0
+        running = rewards[index] + nextValue - values[index] + gaeLambda * running
+        advantages[index] = running
+    return advantages, advantages + np.array(values, dtype=np.float32)
+
+
+class CommunicationPPOTrainer:
+    def __init__(self, config, pacmanCheckpoint):
+        self.config = config
+        self.pacmanCheckpoint = Path(pacmanCheckpoint)
+        self.pacmanHash = hashlib.sha256(self.pacmanCheckpoint.read_bytes()).hexdigest()
+        self.pacman, _ = loadEscapingPacman(self.pacmanCheckpoint)
+        self.team = CommunicatingGhostTeam(config.seed, 'normal' if config.communication else 'silent')
+        self.optimizer = torch.optim.Adam(list(self.team.actor.parameters()) + list(self.team.sender.parameters())
+                                          + list(self.team.critic.parameters()), lr=config.learningRate)
+        self.rng = np.random.default_rng(config.seed + 10)
+        self.history = []
+        self.demonstrations = []
+        self.demonstrationHistory = []
+
+    def warmStart(self):
+        teacher = CoordinatedGhostTeam()
+        for episode in range(self.config.demonstrationEpisodes):
+            config = EnvironmentConfig(mazeIndex=episode % 2, maxEpisodeSteps=self.config.maxEpisodeSteps,
+                                       ghostCapturePenaltySeconds=self.config.capturePenaltySeconds)
+            environment = PacmanEnvironment(config)
+            teacher.reset()
+            seed = int(self.rng.integers(0, 2**31))
+            try:
+                observations, _ = environment.reset(seed)
+                while True:
+                    prior = teacher.messages
+                    senderFeatures = np.stack([getSenderFeatures(observations[name], prior) for name in GHOST_IDS])
+                    ready = observations['blinky'].state.stepCount >= teacher.nextMessageStep or teacher.lastLives != observations['blinky'].state.lives
+                    actions = teacher.selectActions(observations)
+                    messages = teacher.messages if self.config.communication else (2, 2, 2, 2)
+                    actorData = [getGhostActionFeatures(observations[name], messages) for name in GHOST_IDS]
+                    if ready or any(mask.sum() > 1 for _, mask in actorData):
+                        self.demonstrations.append((np.stack([row[0] for row in actorData]), np.stack([row[1] for row in actorData]),
+                            np.array([ACTION_ORDER.index(action) for action in actions]), senderFeatures, np.array(teacher.messages), ready))
+                    observations, _, terminated, truncated, info = environment.step(self.pacman.selectAction(observations['pacman']), actions)
+                    if terminated or truncated:
+                        break
+                self.demonstrationHistory.append({'episode': episode, 'mazeIndex': config.mazeIndex, **asdict(info)})
+            finally:
+                environment.close()
+        for _ in range(self.config.demonstrationUpdates):
+            indexes = self.rng.choice(len(self.demonstrations), size=min(32, len(self.demonstrations)), replace=False)
+            examples = [self.demonstrations[int(index)] for index in indexes]
+            features, masks, actions, senderFeatures, messages, ready = zip(*examples)
+            features = torch.tensor(np.stack(features).tolist(), dtype=torch.float32)
+            masks = torch.tensor(np.stack(masks).tolist(), dtype=torch.bool)
+            actions = torch.tensor(np.stack(actions).tolist(), dtype=torch.long)
+            logits = self.team.actor(features).squeeze(-1).masked_fill(~masks, -1e9)
+            loss = functional.cross_entropy(logits.flatten(0, 1), actions.flatten())
+            if self.config.communication:
+                send = torch.tensor(np.stack(senderFeatures).tolist(), dtype=torch.float32)
+                labels = torch.tensor(np.stack(messages).tolist(), dtype=torch.long)
+                messageLogits = self.team.sender(send)
+                readyMask = torch.tensor(ready, dtype=torch.bool)
+                if readyMask.any():
+                    loss = loss + functional.cross_entropy(messageLogits[readyMask].flatten(0, 1), labels[readyMask].flatten())
+            self.optimizer.zero_grad()
+            loss.backward()
+            self.optimizer.step()
+
+    def update(self, rows):
+        features = torch.tensor(np.stack([row['actorFeatures'] for row in rows]).tolist(), dtype=torch.float32)
+        masks = torch.tensor(np.stack([row['masks'] for row in rows]).tolist(), dtype=torch.bool)
+        actions = torch.tensor(np.stack([row['actions'] for row in rows]).tolist(), dtype=torch.long)
+        send = torch.tensor(np.stack([row['senderFeatures'] for row in rows]).tolist(), dtype=torch.float32)
+        messages = torch.tensor(np.stack([row['sampledMessages'] for row in rows]).tolist(), dtype=torch.long)
+        ready = torch.tensor([row['messageReady'] for row in rows], dtype=torch.bool)
+        active = torch.tensor([row['active'] for row in rows], dtype=torch.bool)
+        critic = torch.tensor(np.stack([row['criticFeatures'] for row in rows]).tolist(), dtype=torch.float32)
+        oldLog = torch.tensor([row['oldLogProbability'] for row in rows], dtype=torch.float32)
+        advantages = torch.tensor([row['advantage'] for row in rows], dtype=torch.float32)
+        targets = torch.tensor([row['target'] for row in rows], dtype=torch.float32)
+        if active.any():
+            advantages = (advantages - advantages[active].mean()) / (advantages[active].std(unbiased=False) + 1e-6)
+        for _ in range(self.config.epochs):
+            order = self.rng.permutation(len(rows))
+            for start in range(0, len(rows), self.config.minibatchSize):
+                indexes = torch.tensor(order[start:start + self.config.minibatchSize].tolist(), dtype=torch.long)
+                actionLogits = self.team.actor(features[indexes]).squeeze(-1).masked_fill(~masks[indexes], -1e9)
+                actionDistribution = torch.distributions.Categorical(logits=actionLogits)
+                messageDistribution = torch.distributions.Categorical(logits=self.team.sender(send[indexes]))
+                logProbability = actionDistribution.log_prob(actions[indexes]).sum(dim=1)
+                logProbability += messageDistribution.log_prob(messages[indexes]).sum(dim=1) * ready[indexes]
+                entropy = actionDistribution.entropy().sum(dim=1) + messageDistribution.entropy().sum(dim=1) * ready[indexes]
+                ratio = torch.exp(logProbability - oldLog[indexes])
+                clipped = ratio.clamp(1 - self.config.clipRatio, 1 + self.config.clipRatio)
+                selected = active[indexes]
+                actorLoss = torch.tensor(0.0)
+                if selected.any():
+                    actorLoss = -torch.minimum(ratio * advantages[indexes], clipped * advantages[indexes])[selected].mean()
+                    actorLoss -= self.config.entropyWeight * entropy[selected].mean()
+                values = self.team.critic(critic[indexes]).flatten()
+                loss = actorLoss + 0.5 * functional.mse_loss(values, targets[indexes])
+                self.optimizer.zero_grad()
+                loss.backward()
+                parameters = list(self.team.actor.parameters()) + list(self.team.sender.parameters()) + list(self.team.critic.parameters())
+                torch.nn.utils.clip_grad_norm_(parameters, 1)
+                self.optimizer.step()
+
+    def train(self, progress=None):
+        self.warmStart()
+        if progress:
+            progress(self, 'warmStart')
+        batch = []
+        for episode in range(self.config.episodes):
+            config = EnvironmentConfig(mazeIndex=episode % 2, maxEpisodeSteps=self.config.maxEpisodeSteps,
+                                       ghostCapturePenaltySeconds=self.config.capturePenaltySeconds)
+            environment = PacmanEnvironment(config)
+            self.team.reset()
+            rows = []
+            rewards = []
+            seed = int(self.rng.integers(0, 2**31))
+            try:
+                observations, _ = environment.reset(seed)
+                while True:
+                    actions = self.team.selectActions(observations)
+                    rows.append(self.team.lastDecision)
+                    observations, _, terminated, truncated, info = environment.step(self.pacman.selectAction(observations['pacman']), actions)
+                    rewards.append(getGhostLearningReward(info, config) / 10)
+                    if terminated or truncated:
+                        break
+                advantages, targets = getAdvantages(rewards, [row['value'] for row in rows], self.config.gaeLambda)
+                for row, advantage, target in zip(rows, advantages, targets):
+                    row['advantage'] = float(advantage)
+                    row['target'] = float(target)
+                batch.extend(rows)
+                self.history.append({'episode': episode, 'mazeIndex': config.mazeIndex, **asdict(info),
+                                     'teamScoreSeconds': sum(rewards) * 10})
+            finally:
+                environment.close()
+            if (episode + 1) % self.config.batchEpisodes == 0 or episode + 1 == self.config.episodes:
+                self.update(batch)
+                batch.clear()
+            if progress and (episode + 1) % 100 == 0:
+                progress(self, 'ppo')
+        if hashlib.sha256(self.pacmanCheckpoint.read_bytes()).hexdigest() != self.pacmanHash:
+            raise RuntimeError('Frozen Pac-Man checkpoint changed')
+        return self.history
+
+    def saveCheckpoint(self, path):
+        self.team.saveCheckpoint(path, {'trainingConfig': asdict(self.config), 'pacmanCheckpoint': self.pacmanCheckpoint.as_posix(),
+            'pacmanCheckpointHash': self.pacmanHash, 'discount': 1.0, 'returnScaleSeconds': 10.0,
+            'demonstrationAssisted': True, 'messageSemantics': ['cover exit A', 'cover exit B', 'no reservation']})
