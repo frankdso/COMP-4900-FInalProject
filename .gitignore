@@ -5,9 +5,12 @@ __pycache__/
 *.log
 Artifacts/VisualTests/
 /BRAIN.md
+/brain.MD
 Artifacts/**/*Progress.json
 Artifacts/**/Progress.json
 Artifacts/**/Latest*.pt
 Artifacts/**/Latest*.json
 Artifacts/**/WarmStart*.pt
 Artifacts/PacmanDQN/
+/Artifacts/PacmanTimeRuns/
+/Artifacts/PacmanTimeBaseline/

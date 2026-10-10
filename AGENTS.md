@@ -1,5 +1,9 @@
 # AGENTS.md
 
+## Session Context
+
+At the start of every new session, read the repository-root `brain.MD` if it exists before planning or modifying this project. It records local session context, agreed decisions, scope restrictions, completed work, and next steps. Treat it as context, not authorization to implement a pending plan; current user instructions take precedence. Update it when material decisions or work status change. This file is intentionally Git-ignored and may be absent on another checkout; do not invent missing context.
+
 ## Project Overview
 
 This repository implements a research-oriented Pac-Man environment designed for Reinforcement Learning (RL) and Multi-Agent Reinforcement Learning (MARL).

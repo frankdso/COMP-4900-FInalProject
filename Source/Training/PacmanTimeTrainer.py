@@ -1,0 +1,328 @@
+"""Demonstration-assisted Double DQN with learned corridor decisions.
+
+Rollouts use only public environment APIs. Variable-duration transitions sum
+frame rewards at gamma=1. Old Pac-Man and ghost implementations remain frozen.
+"""
+from collections import deque
+import copy
+from dataclasses import dataclass, asdict
+import logging
+import math
+from pathlib import Path
+import random
+from typing import Callable
+import numpy as np
+import torch
+from torch.nn import functional as functional
+
+from Source.Environment.Action import ACTION_ORDER
+from Source.Environment.EnvironmentConfig import EnvironmentConfig
+from Source.Environment.PacmanEnvironment import PacmanEnvironment
+from Source.Environment.PacmanTimeFeatures import getPacmanTimeFeatures, getTimePotential
+from Source.Environment.PacmanTimeRewards import getTimeReward
+from Source.Evaluation.PacmanTimeEvaluation import OPPONENTS, makeOpponent, getGhostActions
+from Source.Policies.HeuristicPacmanPolicy import HeuristicPacmanPolicy
+from Source.Policies.PacmanTimePolicy import PacmanTimePolicy
+from Source.Training.PacmanTimeReturns import combineTimeTransitions
+
+LOGGER = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class PacmanTimeConfig:
+    seed: int = 21000
+    episodes: int = 500
+    demonstrationEpisodes: int = 24
+    warmStartUpdates: int = 500
+    maxEpisodeSteps: int = 3600
+    decisionSteps: int = 3
+    returnDecisions: int = 32
+    learningRate: float = 0.00005
+    batchSize: int = 64
+    replayCapacity: int = 50000
+    trainEveryDecisions: int = 4
+    targetEveryUpdates: int = 200
+    epsilonStart: float = 0.08
+    epsilonEnd: float = 0.02
+    rewardScale: float = 10.0
+    potentialWeight: float = 1.0
+    imitationWeight: float = 0.1
+    demonstrationReplayFraction: float = 0.25
+    curriculumFraction: float = 0.25
+    checkpointEveryEpisodes: int = 50
+    device: str = 'cpu'
+    opponents: tuple[str, ...] = OPPONENTS
+
+    def __post_init__(self) -> None:
+        counts = (self.episodes, self.maxEpisodeSteps, self.decisionSteps, self.returnDecisions, self.batchSize,
+                  self.replayCapacity, self.trainEveryDecisions, self.targetEveryUpdates, self.checkpointEveryEpisodes)
+        if any(isinstance(value, bool) or not isinstance(value, int) or value < 1 for value in counts):
+            raise ValueError('Episode, replay and update counts must be positive integers')
+        if self.demonstrationEpisodes < 0 or self.warmStartUpdates < 0:
+            raise ValueError('Demonstration counts cannot be negative')
+        if self.warmStartUpdates and not self.demonstrationEpisodes:
+            raise ValueError('Warm start needs demonstration episodes')
+        if self.replayCapacity < self.batchSize:
+            raise ValueError('Replay capacity must cover a batch')
+        if not 0 <= self.epsilonEnd <= self.epsilonStart <= 1 or not 0 <= self.curriculumFraction <= 1:
+            raise ValueError('Invalid exploration/curriculum probabilities')
+        if not 0 <= self.demonstrationReplayFraction <= 1:
+            raise ValueError('Invalid demonstration replay fraction')
+        if any(not math.isfinite(value) or value < 0 for value in
+               (self.learningRate, self.rewardScale, self.potentialWeight, self.imitationWeight)):
+            raise ValueError('Invalid learning/reward settings')
+        if self.learningRate == 0 or self.rewardScale == 0:
+            raise ValueError('Learning rate and reward scale must be positive')
+        if not self.opponents or any(name not in OPPONENTS for name in self.opponents):
+            raise ValueError('Unknown or empty opponent mixture')
+
+
+@dataclass
+class TimeTransition:
+    features: np.ndarray
+    actionIndex: int
+    reward: float
+    nextFeatures: np.ndarray
+    nextMask: np.ndarray
+    terminal: bool
+
+
+def getDoubleDQNTargets(onlineValues: torch.Tensor, targetValues: torch.Tensor,
+                        masks: torch.Tensor, rewards: torch.Tensor, terminal: torch.Tensor) -> torch.Tensor:
+    """Online selects a legal action; frozen target evaluates; terminal never bootstraps."""
+    indexes = onlineValues.masked_fill(~masks, -torch.inf).argmax(dim=1)
+    nextValues = targetValues.gather(1, indexes[:, None]).squeeze(1)
+    return rewards + torch.where(terminal, torch.zeros_like(nextValues), nextValues)
+
+
+class PacmanTimeTrainer:
+    STATE_FORMAT = 2
+
+    def __init__(self, config: PacmanTimeConfig) -> None:
+        self.config = config
+        random.seed(config.seed)
+        np.random.seed(config.seed)
+        torch.set_num_threads(1)
+        self.policy = PacmanTimePolicy(config.seed, config.decisionSteps, config.device)
+        self.target = copy.deepcopy(self.policy.network).eval()
+        self.target.requires_grad_(False)
+        self.optimizer = torch.optim.Adam(self.policy.network.parameters(), lr=config.learningRate)
+        self.rng = np.random.default_rng(config.seed + 1)
+        self.replay: deque[TimeTransition] = deque(maxlen=config.replayCapacity)
+        self.demonstrations: list[tuple[np.ndarray, np.ndarray, int, float]] = []
+        self.demonstrationReplay: deque[TimeTransition] = deque(maxlen=config.replayCapacity)
+        self.hardCases: list[dict] = []
+        self.history: list[dict] = []
+        self.updates = 0
+        self.decisions = 0
+        self.steps = 0
+        self.completedEpisodes = 0
+        self.demonstrationsComplete = False
+
+    def tensor(self, values, dtype: torch.dtype = torch.float32) -> torch.Tensor:
+        # Lists work with both the older Intel-mac torch and NumPy 2.x.
+        return torch.tensor(np.asarray(values).tolist(), dtype=dtype, device=self.policy.device)
+
+    def sampleReplay(self) -> list[TimeTransition]:
+        memory = list(self.replay)
+        count = min(len(memory), self.config.batchSize)
+        demoCount = min(len(self.demonstrationReplay), int(count * self.config.demonstrationReplayFraction))
+        sample = [memory[int(index)] for index in self.rng.choice(len(memory), count - demoCount, replace=False)]
+        demos = list(self.demonstrationReplay)
+        sample.extend(demos[int(index)] for index in self.rng.choice(len(demos), demoCount, replace=False))
+        return sample
+
+    def getImitationLoss(self, weight: float = 1.0) -> torch.Tensor:
+        indexes = self.rng.choice(len(self.demonstrations), min(len(self.demonstrations), self.config.batchSize), replace=False)
+        examples = [self.demonstrations[int(index)] for index in indexes]
+        features, masks, actions, returns = zip(*examples)
+        values = self.policy.network(self.tensor(np.stack(features))).squeeze(-1)
+        masked = values.masked_fill(~self.tensor(np.stack(masks), torch.bool), -1e9)
+        labels = self.tensor(actions, torch.long)
+        selected = values.gather(1, labels[:, None]).squeeze(1)
+        # Fit actual demo returns as well as action ordering; no permanent rule controller.
+        return weight * (functional.cross_entropy(masked, labels)
+                         + functional.smooth_l1_loss(selected, self.tensor(returns)))
+
+    def update(self) -> float:
+        batch = self.sampleReplay()
+        features = self.tensor(np.stack([row.features for row in batch]))
+        nextFeatures = self.tensor(np.stack([row.nextFeatures for row in batch]))
+        masks = self.tensor(np.stack([row.nextMask for row in batch]), torch.bool)
+        with torch.no_grad():
+            targets = getDoubleDQNTargets(
+                self.policy.network(nextFeatures).squeeze(-1), self.target(nextFeatures).squeeze(-1), masks,
+                self.tensor([row.reward for row in batch]), self.tensor([row.terminal for row in batch], torch.bool))
+        values = self.policy.network(features).squeeze(-1)
+        actions = self.tensor([row.actionIndex for row in batch], torch.long)
+        predictions = values.gather(1, actions[:, None]).squeeze(1)
+        loss = functional.smooth_l1_loss(predictions, targets)
+        imitation = self.config.imitationWeight * max(0.0, 1 - 2 * self.completedEpisodes / self.config.episodes)
+        if imitation and self.demonstrations:
+            loss = loss + self.getImitationLoss(imitation)
+        self.optimizer.zero_grad()
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(self.policy.network.parameters(), 10.0)
+        self.optimizer.step()
+        self.updates += 1
+        if self.updates % self.config.targetEveryUpdates == 0:
+            self.target.load_state_dict(self.policy.network.state_dict())
+        return float(loss.detach().cpu())
+
+    def chooseCase(self, episode: int, demonstration: bool) -> tuple[dict, bool]:
+        if not demonstration and self.hardCases and self.rng.random() < self.config.curriculumFraction:
+            case = self.hardCases[int(self.rng.integers(len(self.hardCases)))].copy()
+            return case, True
+        # Disjoint from development (80 million) and final test (90 million) suites.
+        case = {'mazeIndex': episode % 2, 'environmentSeed': int(self.rng.integers(1000000, 2000000)),
+                'ghostSeed': int(self.rng.integers(3000000, 4000000)),
+                'opponent': self.config.opponents[(episode // 2) % len(self.config.opponents)]}
+        return case, False
+
+    def runEpisode(self, episode: int, demonstration: bool = False) -> dict:
+        case, curriculum = self.chooseCase(episode, demonstration)
+        config = EnvironmentConfig(mazeIndex=case['mazeIndex'], maxEpisodeSteps=self.config.maxEpisodeSteps,
+                                   ghostsEnabled=case['opponent'] != 'solo')
+        environment = PacmanEnvironment(config)
+        opponent = makeOpponent(case['opponent'], case['ghostSeed'])
+        teacher = HeuristicPacmanPolicy()
+        self.policy.reset()
+        epsilon = self.config.epsilonStart + (self.config.epsilonEnd - self.config.epsilonStart) * min(1.0, episode / max(1, self.config.episodes - 1))
+        episodeTransitions = []
+        combinedTransitions = []
+        pending: deque[TimeTransition] = deque()
+        episodeMasks = []
+        objectiveReturn = 0.0
+        losses = []
+        try:
+            observations, _ = environment.reset(case['environmentSeed'])
+            while True:
+                observation = observations['pacman']
+                features, mask = getPacmanTimeFeatures(observation)
+                action = teacher.selectAction(observation) if demonstration else self.policy.selectFromFeatures(features, mask, epsilon)
+                if not mask[ACTION_ORDER.index(action)]:
+                    raise RuntimeError('Teacher/learner proposed a masked action')
+                self.policy.holdAction(observation, action)
+                potential = getTimePotential(observation, config.speedPixelsPerSecond, self.config.rewardScale)
+                reward = 0.0
+                while True:
+                    observations, _, terminated, truncated, info = environment.step(action, getGhostActions(opponent, observations))
+                    self.steps += 1
+                    frameReward = getTimeReward(info, config, self.config.rewardScale)
+                    reward += frameReward
+                    objectiveReturn += frameReward
+                    if terminated or truncated or info.lifeLost or self.policy.shouldDecide(observations['pacman']):
+                        break
+                    action = self.policy.selectAction(observations['pacman'])
+                nextFeatures, nextMask = getPacmanTimeFeatures(observations['pacman'])
+                reward += self.config.potentialWeight * (getTimePotential(observations['pacman'], config.speedPixelsPerSecond, self.config.rewardScale) - potential)
+                row = TimeTransition(features, ACTION_ORDER.index(self.policy.heldAction), reward, nextFeatures, nextMask, terminated or truncated)
+                episodeTransitions.append(row)
+                episodeMasks.append(mask)
+                pending.append(row)
+                if row.terminal:
+                    while pending:
+                        combined = combineTimeTransitions(list(pending))
+                        self.replay.append(combined)
+                        combinedTransitions.append(combined)
+                        pending.popleft()
+                elif len(pending) >= self.config.returnDecisions:
+                    combined = combineTimeTransitions(list(pending))
+                    self.replay.append(combined)
+                    combinedTransitions.append(combined)
+                    pending.popleft()
+                self.decisions += 1
+                if not demonstration and len(self.replay) >= self.config.batchSize and self.decisions % self.config.trainEveryDecisions == 0:
+                    losses.append(self.update())
+                if terminated or truncated:
+                    break
+            # Failed teacher trajectories are valid RL replay, but are not expert
+            # action labels or Monte Carlo warm-start targets to imitate.
+            if demonstration and info.outcome == 'escaped':
+                self.demonstrationReplay.extend(combinedTransitions)
+                accumulated = 0.0
+                for row, mask in reversed(list(zip(episodeTransitions, episodeMasks))):
+                    accumulated += row.reward
+                    self.demonstrations.append((row.features, mask, row.actionIndex, accumulated))
+            record = {**case, 'episode': episode, 'phase': 'demonstration' if demonstration else 'rl',
+                      'curriculum': curriculum, **asdict(info), 'objectiveSeconds': objectiveReturn * self.config.rewardScale,
+                      'shapedReturn': sum(item.reward for item in episodeTransitions),
+                      'epsilon': epsilon if not demonstration else 0.0,
+                      'meanLoss': float(np.mean(losses)) if losses else None, 'updates': self.updates}
+            self.history.append(record)
+            if not demonstration and not curriculum and case['opponent'] != 'solo':
+                self.hardCases.append({**case, 'difficulty': -record['objectiveSeconds']})
+                self.hardCases.sort(key=lambda item: item['difficulty'], reverse=True)
+                self.hardCases = self.hardCases[:64]
+            return record
+        finally:
+            environment.close()
+
+    def train(self, progress: Callable[['PacmanTimeTrainer'], None] | None = None) -> None:
+        if not self.demonstrationsComplete:
+            for episode in range(self.config.demonstrationEpisodes):
+                row = self.runEpisode(episode, True)
+                LOGGER.info('demonstration episode=%d opponent=%s outcome=%s seconds=%.3f', episode + 1, row['opponent'], row['outcome'], row['elapsedSeconds'])
+            for _ in range(self.config.warmStartUpdates):
+                if not self.demonstrations:
+                    raise RuntimeError('No successful demonstrations; cannot warm start')
+                loss = self.getImitationLoss()
+                self.optimizer.zero_grad()
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(self.policy.network.parameters(), 10.0)
+                self.optimizer.step()
+            self.target.load_state_dict(self.policy.network.state_dict())
+            self.demonstrationsComplete = True
+            if progress:
+                progress(self)
+        for episode in range(self.completedEpisodes, self.config.episodes):
+            self.runEpisode(episode)
+            self.completedEpisodes = episode + 1
+            if self.completedEpisodes % 10 == 0:
+                recent = self.history[-10:]
+                LOGGER.info('rl episodes=%d/%d escapes=%d/10 seconds=%.3f captures=%.2f updates=%d',
+                            self.completedEpisodes, self.config.episodes,
+                            sum(row['outcome'] == 'escaped' for row in recent),
+                            np.mean([row['elapsedSeconds'] for row in recent]), np.mean([row['captures'] for row in recent]), self.updates)
+            if progress and (self.completedEpisodes % self.config.checkpointEveryEpisodes == 0 or self.completedEpisodes == self.config.episodes):
+                progress(self)
+
+    def saveCheckpoint(self, path: Path) -> None:
+        self.policy.saveCheckpoint(path, {'config': asdict(self.config), 'episodes': self.completedEpisodes,
+                                         'updates': self.updates, 'steps': self.steps, 'discount': 1.0,
+                                         'control': 'Learned nodes and corridor decisions; no safety override',
+                                         'reward': 'negative escape seconds; failure fixed negative twice horizon; potential shaping'})
+
+    def saveTrainingState(self, path: Path) -> None:
+        """Local exact continuation state; contains optimizer, replay, and all RNGs."""
+        if path.exists():
+            raise FileExistsError(path)
+        torch.save({'formatVersion': self.STATE_FORMAT, 'config': asdict(self.config), 'network': self.policy.network.state_dict(),
+                    'target': self.target.state_dict(), 'optimizer': self.optimizer.state_dict(),
+                    'rng': self.rng.bit_generator.state, 'actionRng': self.policy.rng.bit_generator.state,
+                    'torchRng': torch.get_rng_state(), 'pythonRng': random.getstate(), 'numpyRng': np.random.get_state(),
+                    'replay': list(self.replay), 'demonstrationReplay': list(self.demonstrationReplay),
+                    'demonstrations': self.demonstrations, 'hardCases': self.hardCases,
+                    'history': self.history, 'updates': self.updates, 'decisions': self.decisions, 'steps': self.steps,
+                    'completedEpisodes': self.completedEpisodes, 'demonstrationsComplete': self.demonstrationsComplete}, path)
+
+    @classmethod
+    def loadTrainingState(cls, path: Path) -> 'PacmanTimeTrainer':
+        """Load only trusted locally produced trainer states (pickle includes replay)."""
+        state = torch.load(path, map_location='cpu', weights_only=False)
+        if state.get('formatVersion') != cls.STATE_FORMAT:
+            raise ValueError('Trainer-state protocol differs; use the saved source archive to resume historical runs')
+        trainer = cls(PacmanTimeConfig(**state['config']))
+        trainer.policy.network.load_state_dict(state['network'])
+        trainer.target.load_state_dict(state['target'])
+        trainer.optimizer.load_state_dict(state['optimizer'])
+        trainer.rng.bit_generator.state = state['rng']
+        trainer.policy.rng.bit_generator.state = state['actionRng']
+        torch.set_rng_state(state['torchRng'])
+        random.setstate(state['pythonRng'])
+        np.random.set_state(state['numpyRng'])
+        trainer.replay.extend(state['replay'])
+        trainer.demonstrationReplay.extend(state.get('demonstrationReplay', []))
+        for name in ('demonstrations', 'hardCases', 'history', 'updates', 'decisions', 'steps', 'completedEpisodes', 'demonstrationsComplete'):
+            setattr(trainer, name, state[name])
+        return trainer

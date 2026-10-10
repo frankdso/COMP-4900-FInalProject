@@ -1,5 +1,24 @@
 # COMP-4900-FInalProject
 
+The new Pac-Man-only time-objective Deep RL experiment is documented in
+[PacmanTimeLearning](Docs/PacmanTimeLearning.md). It retains the existing baselines,
+ghost policies and game mechanics. In an activated Python 3.11 environment:
+
+```sh
+python -m Tools.PreservePacmanTimeBaselines
+python -m Tools.TrainPacmanTime --episodes 100 --output Artifacts/PacmanTimeRuns/PilotSeed21000
+```
+
+Use a new output directory for every run. Local checkpoints and comparisons are
+Git-ignored. Development results do not establish superiority; frozen, matched
+held-out evaluation is a separate step.
+
+[Three successful replay examples](Docs/PacmanSuccessfulCases.html) are included
+as a self-contained HTML gallery. Download/open it in a browser to play the clips.
+These selected successes do not establish overall superiority; all three final
+training seeds failed the improvement gate. See the full results in the learning
+documentation.
+
 The playable Pac-Man baseline is in `Game/`.
 
 The new two-exit environment spike is in `Source/Environment/`. It runs without a window and accepts actions for Pac-Man and all four ghosts. See [environment rules and API](Docs/EnvironmentSpecification.md).
