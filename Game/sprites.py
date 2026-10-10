@@ -13,8 +13,8 @@ BASETILEHEIGHT = 16
 DEATH = 5
 
 class Spritesheet(object):
-    def __init__(self):
-        self.sheet = pygame.image.load(str(Path(__file__).resolve().parent / "spritesheet_mspacman.png")).convert()
+    def __init__(self, filename="spritesheet_mspacman.png"):
+        self.sheet = pygame.image.load(str(Path(__file__).resolve().parent / filename)).convert()
         transcolor = self.sheet.get_at((0,0))
         self.sheet.set_colorkey(transcolor)
         width = int(self.sheet.get_width() / BASETILEWIDTH * TILEWIDTH)
@@ -30,7 +30,7 @@ class Spritesheet(object):
 
 class PacmanSprites(Spritesheet):
     def __init__(self, entity):
-        Spritesheet.__init__(self)
+        Spritesheet.__init__(self, "spritesheet.png")
         self.entity = entity
         self.entity.image = self.getStartImage()         
         self.animations = {}
@@ -127,7 +127,7 @@ class FruitSprites(Spritesheet):
 
 class LifeSprites(Spritesheet):
     def __init__(self, numlives):
-        Spritesheet.__init__(self)
+        Spritesheet.__init__(self, "spritesheet.png")
         self.resetLives(numlives)
 
     def removeImage(self):

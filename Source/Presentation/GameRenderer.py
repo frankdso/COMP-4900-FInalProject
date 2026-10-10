@@ -16,6 +16,7 @@ class GameRenderer:
         pygame.display.set_caption("Pac-Man: two-exit environment spike")
         self._font = pygame.font.Font(None, 22)
         self._sprites = Spritesheet()
+        self._pacmanSprites = Spritesheet("spritesheet.png")
         assets = Path(__file__).resolve().parents[2] / "Game"
         name = "maze1" if mazeIndex == 0 else "maze2"
         sprites = MazeSprites(assets / (name + ".txt"), assets / (name + "_rotation.txt"), np.array(mazeData))
@@ -47,13 +48,14 @@ class GameRenderer:
             else:
                 x = (index - 1) * 2
                 y = {Action.LEFT: 8, Action.RIGHT: 10, Action.DOWN: 6, Action.UP: 4}.get(actor.direction, 4)
-            sprite = self._sprites.getImage(x, y, 2 * TILEWIDTH, 2 * TILEHEIGHT)
+            sprites = self._pacmanSprites if index == 0 else self._sprites
+            sprite = sprites.getImage(x, y, 2 * TILEWIDTH, 2 * TILEHEIGHT)
             self.screen.blit(sprite, position)
         label = f"Time {state.elapsedSeconds:.1f}s   Lives {state.lives}"
         if state.outcome:
             label += "   " + state.outcome
         self.screen.blit(self._font.render(label, True, WHITE), (5, 8))
-        lifeSprite = self._sprites.getImage(0, 0, 2 * TILEWIDTH, 2 * TILEHEIGHT)
+        lifeSprite = self._pacmanSprites.getImage(0, 0, 2 * TILEWIDTH, 2 * TILEHEIGHT)
         for index in range(state.lives):
             self.screen.blit(lifeSprite, (index * 2 * TILEWIDTH, SCREENSIZE[1] - 2 * TILEHEIGHT))
         pygame.display.flip()
