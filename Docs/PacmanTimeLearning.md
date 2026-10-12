@@ -8,7 +8,11 @@ and checkpoints are retained. Ghost policies, weights, environment movement,
 capture precedence, five lives, instantaneous respawn, mode timers and exit
 sampling are unchanged. `Artifacts/PacmanTimeBaseline/PreservedHashes.json`
 records the original source/checkpoint hashes; training verifies them at each
-checkpoint. These local artifacts and run directories are Git-ignored.
+checkpoint. The three prescribed V3 final models, their `Plan.json` and
+`HeldOut.json` reports, `V3Qualification.json` / `.md`, `HeldOutV3.json`, and
+`PreservedHashes.json` are tracked at their original paths. Training states,
+intermediate checkpoints, source archives and other run artifacts remain
+Git-ignored.
 
 The objective differs from the historical life-preservation objective. Pac-Man
 may accept a capture if respawning saves total escape time. Last-life loss and

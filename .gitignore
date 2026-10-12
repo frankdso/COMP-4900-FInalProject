@@ -12,5 +12,25 @@ Artifacts/**/Latest*.pt
 Artifacts/**/Latest*.json
 Artifacts/**/WarmStart*.pt
 Artifacts/PacmanDQN/
-/Artifacts/PacmanTimeRuns/
-/Artifacts/PacmanTimeBaseline/
+# Publish only the prescribed final models and frozen experiment reports.
+/Artifacts/PacmanTimeRuns/*
+!/Artifacts/PacmanTimeRuns/V3Qualification.json
+!/Artifacts/PacmanTimeRuns/V3Qualification.md
+!/Artifacts/PacmanTimeRuns/PilotV3Seed21000/
+/Artifacts/PacmanTimeRuns/PilotV3Seed21000/*
+!/Artifacts/PacmanTimeRuns/PilotV3Seed21000/FinalPacman.pt
+!/Artifacts/PacmanTimeRuns/PilotV3Seed21000/Plan.json
+!/Artifacts/PacmanTimeRuns/PilotV3Seed21000/HeldOut.json
+!/Artifacts/PacmanTimeRuns/PilotV3Seed21001/
+/Artifacts/PacmanTimeRuns/PilotV3Seed21001/*
+!/Artifacts/PacmanTimeRuns/PilotV3Seed21001/FinalPacman.pt
+!/Artifacts/PacmanTimeRuns/PilotV3Seed21001/Plan.json
+!/Artifacts/PacmanTimeRuns/PilotV3Seed21001/HeldOut.json
+!/Artifacts/PacmanTimeRuns/PilotV3Seed21002/
+/Artifacts/PacmanTimeRuns/PilotV3Seed21002/*
+!/Artifacts/PacmanTimeRuns/PilotV3Seed21002/FinalPacman.pt
+!/Artifacts/PacmanTimeRuns/PilotV3Seed21002/Plan.json
+!/Artifacts/PacmanTimeRuns/PilotV3Seed21002/HeldOut.json
+/Artifacts/PacmanTimeBaseline/*
+!/Artifacts/PacmanTimeBaseline/HeldOutV3.json
+!/Artifacts/PacmanTimeBaseline/PreservedHashes.json
