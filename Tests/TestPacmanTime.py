@@ -3,6 +3,7 @@ from dataclasses import replace
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 import numpy as np
 import torch
 
@@ -150,6 +151,85 @@ class TestPacmanTime(unittest.TestCase):
         result = qualifyTimeRows(rows)
         self.assertEqual(result['pairedMeanLearnedMinusBaselineSeconds'], -2.0)
         self.assertFalse(result['empiricalImprovement'])
+
+    def testNavigationConfigurationRejectsMissingExamplesAndInvalidBudgets(self) -> None:
+        for fields in ({'navigationDemonstrationEpisodes': 1},
+                       {'navigationDemonstrationEpisodes': True},
+                       {'navigationWarmStartUpdates': -1},
+                       {'navigationTrainingEpisodes': 501},
+                       {'navigationImitationWeight': float('nan')},
+                       {'navigationImitationWeight': 1.0},
+                       {'navigationWarmStartUpdates': 1}):
+            with self.subTest(fields=fields), self.assertRaises(ValueError):
+                PacmanTimeConfig(**fields)
+
+    def testNavigationExamplesCoverAllPlacementsAndExcludeFailedTeachers(self) -> None:
+        trainer = PacmanTimeTrainer(PacmanTimeConfig(navigationDemonstrationEpisodes=14,
+                                    maxEpisodeSteps=1, opponents=('pursuit',)))
+        placements = {(case['mazeIndex'], tuple(case['exitColumns'])) for case in trainer.navigationCases}
+        self.assertEqual(len(placements), 7)
+        row = trainer.runEpisode(0, True, navigation=True)
+        self.assertEqual(row['opponent'], 'solo')
+        self.assertEqual(row['outcome'], 'timeout')
+        self.assertEqual(len(trainer.navigationDemonstrations), 0)
+        self.assertEqual(len(trainer.demonstrations), 0)
+
+    def testSoloTrainingPhaseCannotReplayAGhostCase(self) -> None:
+        trainer = PacmanTimeTrainer(PacmanTimeConfig(episodes=8, navigationTrainingEpisodes=2,
+                                    curriculumFraction=1.0, opponents=('pursuit', 'random')))
+        trainer.hardCases = [{'mazeIndex': 0, 'opponent': 'coordinated',
+                              'environmentSeed': 123, 'ghostSeed': 456}]
+        for episode in (0, 1):
+            case, curriculum = trainer.chooseCase(episode, False)
+            self.assertEqual(case['opponent'], 'solo')
+            self.assertFalse(curriculum)
+        self.assertTrue(trainer.chooseCase(2, False)[1])
+        trainer.hardCases.clear()
+        self.assertEqual(trainer.chooseCase(2, False)[0]['opponent'], 'pursuit')
+        self.assertEqual(trainer.chooseCase(4, False)[0]['opponent'], 'random')
+
+    def testNavigationRehearsalPersistsAndResumesAfterImitationFades(self) -> None:
+        config = PacmanTimeConfig(episodes=2, demonstrationEpisodes=0, warmStartUpdates=0,
+                   navigationDemonstrationEpisodes=2, navigationWarmStartUpdates=1,
+                   navigationImitationWeight=1.0, navigationTrainingEpisodes=2,
+                   maxEpisodeSteps=360, batchSize=2, replayCapacity=2000, opponents=('solo',))
+        trainer = PacmanTimeTrainer(config)
+        trainer.train()
+        self.assertTrue(trainer.navigationComplete)
+        self.assertEqual(trainer.completedEpisodes, 2)
+        self.assertGreater(len(trainer.navigationDemonstrations), 0)
+        self.assertEqual(len(trainer.demonstrations), 0)
+        with patch.object(trainer, 'getImitationLoss', wraps=trainer.getImitationLoss) as imitation:
+            self.assertTrue(np.isfinite(trainer.update()))
+            imitation.assert_called_once_with(1.0, navigation=True)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'Navigation.Training.pt'
+            trainer.saveTrainingState(path)
+            resumed = PacmanTimeTrainer.loadTrainingState(path)
+            self.assertEqual(trainer.config, resumed.config)
+            self.assertEqual(len(trainer.navigationDemonstrations), len(resumed.navigationDemonstrations))
+            self.assertEqual(trainer.navigationComplete, resumed.navigationComplete)
+            self.assertAlmostEqual(trainer.update(), resumed.update(), places=6)
+            for name, value in trainer.policy.network.state_dict().items():
+                self.assertTrue(torch.equal(value, resumed.policy.network.state_dict()[name]))
+
+    def testHistoricalFormatTwoStateLoadsWithNavigationDisabled(self) -> None:
+        trainer = PacmanTimeTrainer(PacmanTimeConfig(episodes=1, demonstrationEpisodes=0, warmStartUpdates=0))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'Historical.Training.pt'
+            trainer.saveTrainingState(path)
+            state = torch.load(path, weights_only=False)
+            state['formatVersion'] = 2
+            state.pop('navigationDemonstrations')
+            state.pop('navigationComplete')
+            for name in ('navigationDemonstrationEpisodes', 'navigationWarmStartUpdates',
+                         'navigationTrainingEpisodes', 'navigationImitationWeight'):
+                state['config'].pop(name)
+            torch.save(state, path)
+            resumed = PacmanTimeTrainer.loadTrainingState(path)
+            self.assertTrue(resumed.navigationComplete)
+            self.assertEqual(resumed.navigationDemonstrations, [])
+            self.assertEqual(resumed.config.navigationImitationWeight, 0.0)
 
 
 if __name__ == '__main__':

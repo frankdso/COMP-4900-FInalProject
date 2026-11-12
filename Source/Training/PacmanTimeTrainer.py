@@ -20,6 +20,7 @@ from Source.Environment.EnvironmentConfig import EnvironmentConfig
 from Source.Environment.PacmanEnvironment import PacmanEnvironment
 from Source.Environment.PacmanTimeFeatures import getPacmanTimeFeatures, getTimePotential
 from Source.Environment.PacmanTimeRewards import getTimeReward
+from Source.Evaluation.BaselineEvaluation import buildEpisodeSuite
 from Source.Evaluation.PacmanTimeEvaluation import OPPONENTS, makeOpponent, getGhostActions
 from Source.Policies.HeuristicPacmanPolicy import HeuristicPacmanPolicy
 from Source.Policies.PacmanTimePolicy import PacmanTimePolicy
@@ -52,6 +53,10 @@ class PacmanTimeConfig:
     checkpointEveryEpisodes: int = 50
     device: str = 'cpu'
     opponents: tuple[str, ...] = OPPONENTS
+    navigationDemonstrationEpisodes: int = 0
+    navigationWarmStartUpdates: int = 0
+    navigationTrainingEpisodes: int = 0
+    navigationImitationWeight: float = 0.0
 
     def __post_init__(self) -> None:
         counts = (self.episodes, self.maxEpisodeSteps, self.decisionSteps, self.returnDecisions, self.batchSize,
@@ -75,6 +80,18 @@ class PacmanTimeConfig:
             raise ValueError('Learning rate and reward scale must be positive')
         if not self.opponents or any(name not in OPPONENTS for name in self.opponents):
             raise ValueError('Unknown or empty opponent mixture')
+        navigationCounts = (self.navigationDemonstrationEpisodes, self.navigationWarmStartUpdates,
+                            self.navigationTrainingEpisodes)
+        if any(isinstance(value, bool) or not isinstance(value, int) or value < 0 for value in navigationCounts):
+            raise ValueError('Navigation counts must be nonnegative integers')
+        if self.navigationDemonstrationEpisodes == 1:
+            raise ValueError('Navigation demonstrations need at least two episodes to cover both mazes')
+        if self.navigationTrainingEpisodes > self.episodes:
+            raise ValueError('Navigation training cannot exceed the total episode budget')
+        if not math.isfinite(self.navigationImitationWeight) or self.navigationImitationWeight < 0:
+            raise ValueError('Navigation imitation weight must be finite and nonnegative')
+        if (self.navigationWarmStartUpdates or self.navigationImitationWeight) and not self.navigationDemonstrationEpisodes:
+            raise ValueError('Navigation pretraining and rehearsal need navigation demonstrations')
 
 
 @dataclass
@@ -96,7 +113,7 @@ def getDoubleDQNTargets(onlineValues: torch.Tensor, targetValues: torch.Tensor,
 
 
 class PacmanTimeTrainer:
-    STATE_FORMAT = 2
+    STATE_FORMAT = 3
 
     def __init__(self, config: PacmanTimeConfig) -> None:
         self.config = config
@@ -110,6 +127,7 @@ class PacmanTimeTrainer:
         self.rng = np.random.default_rng(config.seed + 1)
         self.replay: deque[TimeTransition] = deque(maxlen=config.replayCapacity)
         self.demonstrations: list[tuple[np.ndarray, np.ndarray, int, float]] = []
+        self.navigationDemonstrations: list[tuple[np.ndarray, np.ndarray, int, float]] = []
         self.demonstrationReplay: deque[TimeTransition] = deque(maxlen=config.replayCapacity)
         self.hardCases: list[dict] = []
         self.history: list[dict] = []
@@ -118,6 +136,10 @@ class PacmanTimeTrainer:
         self.steps = 0
         self.completedEpisodes = 0
         self.demonstrationsComplete = False
+        self.navigationComplete = not config.navigationDemonstrationEpisodes
+        self.navigationCases = (buildEpisodeSuite(config.navigationDemonstrationEpisodes,
+                                1000000 + config.seed % 500000)
+                                if config.navigationDemonstrationEpisodes else [])
 
     def tensor(self, values, dtype: torch.dtype = torch.float32) -> torch.Tensor:
         # Lists work with both the older Intel-mac torch and NumPy 2.x.
@@ -132,9 +154,12 @@ class PacmanTimeTrainer:
         sample.extend(demos[int(index)] for index in self.rng.choice(len(demos), demoCount, replace=False))
         return sample
 
-    def getImitationLoss(self, weight: float = 1.0) -> torch.Tensor:
-        indexes = self.rng.choice(len(self.demonstrations), min(len(self.demonstrations), self.config.batchSize), replace=False)
-        examples = [self.demonstrations[int(index)] for index in indexes]
+    def getImitationLoss(self, weight: float = 1.0, *, navigation: bool = False) -> torch.Tensor:
+        demonstrations = self.navigationDemonstrations if navigation else self.demonstrations
+        if not demonstrations:
+            raise ValueError('Imitation needs successful demonstration examples')
+        indexes = self.rng.choice(len(demonstrations), min(len(demonstrations), self.config.batchSize), replace=False)
+        examples = [demonstrations[int(index)] for index in indexes]
         features, masks, actions, returns = zip(*examples)
         values = self.policy.network(self.tensor(np.stack(features))).squeeze(-1)
         masked = values.masked_fill(~self.tensor(np.stack(masks), torch.bool), -1e9)
@@ -160,9 +185,11 @@ class PacmanTimeTrainer:
         imitation = self.config.imitationWeight * max(0.0, 1 - 2 * self.completedEpisodes / self.config.episodes)
         if imitation and self.demonstrations:
             loss = loss + self.getImitationLoss(imitation)
+        if self.config.navigationImitationWeight:
+            loss = loss + self.getImitationLoss(self.config.navigationImitationWeight, navigation=True)
         self.optimizer.zero_grad()
         loss.backward()
-        torch.nn.utils.clip_grad_norm_(self.policy.network.parameters(), 10.0)
+        torch.nn.utils.clip_grad_norm_(self.policy.network.parameters(), 10.0, error_if_nonfinite=True)
         self.optimizer.step()
         self.updates += 1
         if self.updates % self.config.targetEveryUpdates == 0:
@@ -170,17 +197,26 @@ class PacmanTimeTrainer:
         return float(loss.detach().cpu())
 
     def chooseCase(self, episode: int, demonstration: bool) -> tuple[dict, bool]:
-        if not demonstration and self.hardCases and self.rng.random() < self.config.curriculumFraction:
+        navigation = not demonstration and episode < self.config.navigationTrainingEpisodes
+        if not demonstration and not navigation and self.hardCases and self.rng.random() < self.config.curriculumFraction:
             case = self.hardCases[int(self.rng.integers(len(self.hardCases)))].copy()
             return case, True
         # Disjoint from development (80 million) and final test (90 million) suites.
+        mixedEpisode = episode if demonstration else episode - self.config.navigationTrainingEpisodes
         case = {'mazeIndex': episode % 2, 'environmentSeed': int(self.rng.integers(1000000, 2000000)),
                 'ghostSeed': int(self.rng.integers(3000000, 4000000)),
-                'opponent': self.config.opponents[(episode // 2) % len(self.config.opponents)]}
+                'opponent': 'solo' if navigation else self.config.opponents[(mixedEpisode // 2) % len(self.config.opponents)]}
         return case, False
 
-    def runEpisode(self, episode: int, demonstration: bool = False) -> dict:
-        case, curriculum = self.chooseCase(episode, demonstration)
+    def runEpisode(self, episode: int, demonstration: bool = False, *, navigation: bool = False) -> dict:
+        if navigation and not demonstration:
+            raise ValueError('Dedicated navigation episodes collect teacher demonstrations')
+        if navigation:
+            case = {**self.navigationCases[episode], 'opponent': 'solo',
+                    'ghostSeed': 3000000 + self.config.seed % 500000 + episode}
+            curriculum = False
+        else:
+            case, curriculum = self.chooseCase(episode, demonstration)
         config = EnvironmentConfig(mazeIndex=case['mazeIndex'], maxEpisodeSteps=self.config.maxEpisodeSteps,
                                    ghostsEnabled=case['opponent'] != 'solo')
         environment = PacmanEnvironment(config)
@@ -240,11 +276,13 @@ class PacmanTimeTrainer:
             # action labels or Monte Carlo warm-start targets to imitate.
             if demonstration and info.outcome == 'escaped':
                 self.demonstrationReplay.extend(combinedTransitions)
+                demonstrations = self.navigationDemonstrations if navigation else self.demonstrations
                 accumulated = 0.0
                 for row, mask in reversed(list(zip(episodeTransitions, episodeMasks))):
                     accumulated += row.reward
-                    self.demonstrations.append((row.features, mask, row.actionIndex, accumulated))
-            record = {**case, 'episode': episode, 'phase': 'demonstration' if demonstration else 'rl',
+                    demonstrations.append((row.features, mask, row.actionIndex, accumulated))
+            phase = 'navigation_demonstration' if navigation else 'demonstration' if demonstration else 'rl'
+            record = {**case, 'episode': episode, 'phase': phase,
                       'curriculum': curriculum, **asdict(info), 'objectiveSeconds': objectiveReturn * self.config.rewardScale,
                       'shapedReturn': sum(item.reward for item in episodeTransitions),
                       'epsilon': epsilon if not demonstration else 0.0,
@@ -258,20 +296,31 @@ class PacmanTimeTrainer:
         finally:
             environment.close()
 
+    def warmStart(self, updates: int, *, navigation: bool = False) -> None:
+        """Fit successful demonstrations before collecting learned rollouts."""
+        for _ in range(updates):
+            loss = self.getImitationLoss(navigation=navigation)
+            if not navigation and self.config.navigationImitationWeight:
+                loss = loss + self.getImitationLoss(self.config.navigationImitationWeight, navigation=True)
+            self.optimizer.zero_grad()
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(self.policy.network.parameters(), 10.0, error_if_nonfinite=True)
+            self.optimizer.step()
+        self.target.load_state_dict(self.policy.network.state_dict())
+
     def train(self, progress: Callable[['PacmanTimeTrainer'], None] | None = None) -> None:
+        if not self.navigationComplete:
+            for episode in range(self.config.navigationDemonstrationEpisodes):
+                row = self.runEpisode(episode, True, navigation=True)
+                LOGGER.info('navigation demonstration=%d outcome=%s seconds=%.3f',
+                            episode + 1, row['outcome'], row['elapsedSeconds'])
+            self.warmStart(self.config.navigationWarmStartUpdates, navigation=True)
+            self.navigationComplete = True
         if not self.demonstrationsComplete:
             for episode in range(self.config.demonstrationEpisodes):
                 row = self.runEpisode(episode, True)
                 LOGGER.info('demonstration episode=%d opponent=%s outcome=%s seconds=%.3f', episode + 1, row['opponent'], row['outcome'], row['elapsedSeconds'])
-            for _ in range(self.config.warmStartUpdates):
-                if not self.demonstrations:
-                    raise RuntimeError('No successful demonstrations; cannot warm start')
-                loss = self.getImitationLoss()
-                self.optimizer.zero_grad()
-                loss.backward()
-                torch.nn.utils.clip_grad_norm_(self.policy.network.parameters(), 10.0)
-                self.optimizer.step()
-            self.target.load_state_dict(self.policy.network.state_dict())
+            self.warmStart(self.config.warmStartUpdates)
             self.demonstrationsComplete = True
             if progress:
                 progress(self)
@@ -302,7 +351,8 @@ class PacmanTimeTrainer:
                     'rng': self.rng.bit_generator.state, 'actionRng': self.policy.rng.bit_generator.state,
                     'torchRng': torch.get_rng_state(), 'pythonRng': random.getstate(), 'numpyRng': np.random.get_state(),
                     'replay': list(self.replay), 'demonstrationReplay': list(self.demonstrationReplay),
-                    'demonstrations': self.demonstrations, 'hardCases': self.hardCases,
+                    'demonstrations': self.demonstrations, 'navigationDemonstrations': self.navigationDemonstrations,
+                    'navigationComplete': self.navigationComplete, 'hardCases': self.hardCases,
                     'history': self.history, 'updates': self.updates, 'decisions': self.decisions, 'steps': self.steps,
                     'completedEpisodes': self.completedEpisodes, 'demonstrationsComplete': self.demonstrationsComplete}, path)
 
@@ -310,7 +360,7 @@ class PacmanTimeTrainer:
     def loadTrainingState(cls, path: Path) -> 'PacmanTimeTrainer':
         """Load only trusted locally produced trainer states (pickle includes replay)."""
         state = torch.load(path, map_location='cpu', weights_only=False)
-        if state.get('formatVersion') != cls.STATE_FORMAT:
+        if state.get('formatVersion') not in (2, cls.STATE_FORMAT):
             raise ValueError('Trainer-state protocol differs; use the saved source archive to resume historical runs')
         trainer = cls(PacmanTimeConfig(**state['config']))
         trainer.policy.network.load_state_dict(state['network'])
@@ -323,6 +373,8 @@ class PacmanTimeTrainer:
         np.random.set_state(state['numpyRng'])
         trainer.replay.extend(state['replay'])
         trainer.demonstrationReplay.extend(state.get('demonstrationReplay', []))
+        trainer.navigationDemonstrations = state.get('navigationDemonstrations', [])
+        trainer.navigationComplete = state.get('navigationComplete', trainer.navigationComplete)
         for name in ('demonstrations', 'hardCases', 'history', 'updates', 'decisions', 'steps', 'completedEpisodes', 'demonstrationsComplete'):
             setattr(trainer, name, state[name])
         return trainer

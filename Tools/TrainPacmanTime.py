@@ -43,6 +43,13 @@ def main() -> None:
     parser.add_argument('--opponents', nargs='+', choices=OPPONENTS, default=list(OPPONENTS))
     parser.add_argument('--device', choices=('cpu', 'mps', 'cuda'), default='cpu')
     parser.add_argument('--learning-rate', type=float, default=0.00005)
+    parser.add_argument('--navigation-demonstrations', type=int, default=0,
+                        help='Balanced solo teacher episodes before mixed demonstrations')
+    parser.add_argument('--navigation-warm-start-updates', type=int, default=0)
+    parser.add_argument('--navigation-episodes', type=int, default=0,
+                        help='Initial solo RL episodes within the total training budget')
+    parser.add_argument('--navigation-imitation-weight', type=float, default=0.0,
+                        help='Persistent rehearsal weight for successful solo demonstrations')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--resume', type=Path, help='Trusted local .Training.pt; same prescribed config/budget')
     args = parser.parse_args()
@@ -58,7 +65,11 @@ def main() -> None:
     config = PacmanTimeConfig(seed=args.seed, episodes=args.episodes, demonstrationEpisodes=args.demonstrations,
                               warmStartUpdates=args.warm_start_updates, maxEpisodeSteps=args.max_steps,
                               checkpointEveryEpisodes=args.checkpoint_every, device=args.device,
-                              learningRate=args.learning_rate, opponents=tuple(args.opponents))
+                              learningRate=args.learning_rate, opponents=tuple(args.opponents),
+                              navigationDemonstrationEpisodes=args.navigation_demonstrations,
+                              navigationWarmStartUpdates=args.navigation_warm_start_updates,
+                              navigationTrainingEpisodes=args.navigation_episodes,
+                              navigationImitationWeight=args.navigation_imitation_weight)
     trainer = PacmanTimeTrainer.loadTrainingState(args.resume) if args.resume else PacmanTimeTrainer(config)
     config = trainer.config
     args.output.mkdir(parents=True)
@@ -74,7 +85,12 @@ def main() -> None:
             'resume': str(args.resume) if args.resume else None, 'preservedHashes': preserved,
             'objective': 'Success -elapsed seconds; failure -2*horizon; no capture penalty; gamma1',
             'control': 'All movement decisions learned; no fixed safety override; 3-step interval with node/capture interruption',
-            'curriculum': '25% replay of up to 64 difficult complete episode seeds, remaining episodes fresh; no private state mutation'}
+            'curriculum': {'navigationEpisodes': config.navigationTrainingEpisodes,
+                           'mixedEpisodes': config.episodes - config.navigationTrainingEpisodes,
+                           'hardCaseFraction': config.curriculumFraction,
+                           'hardCaseCapacity': 64,
+                           'navigationImitationWeight': config.navigationImitationWeight,
+                           'navigationDemonstrations': config.navigationDemonstrationEpisodes}}
     writeJson(args.output / 'Plan.json', plan)
     with zipfile.ZipFile(args.output / 'ExperimentSource.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
         for name in sources:

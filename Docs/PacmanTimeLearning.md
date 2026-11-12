@@ -238,3 +238,126 @@ This implementation is demonstration-assisted multi-step Double DQN, not full
 Rainbow: it does not implement distributional Q-learning, noisy networks, or
 prioritized transition replay. Multi-step returns are off-policy without
 importance correction; their bias/variance tradeoff needs empirical evaluation.
+
+## Navigation and stability pilot (2026-11-11)
+
+The current published build is v0.2.0. This pilot studies Pac-Man navigation
+training before deciding on another release. The existing 5,000-case comparison
+used the hand-written v0.1.0 controller and the three v0.2.0 checkpoints. Its
+suite seed 91000000 and the earlier seed 90000000 have both been evaluated.
+
+Four optional training settings add a navigation stage. Balanced solo teacher
+episodes cover both mazes and all eligible exit pairs. Their successful
+observations, legal actions and measured returns form a separate demonstration
+pool. Navigation pretraining fits this pool before mixed demonstrations.
+The first configured RL episodes use solo navigation. Later episodes use the
+existing opponent mixture and hard-case curriculum. A constant navigation
+imitation loss rehearses the solo examples during mixed warm-start and RL
+updates, including after the original mixed imitation weight reaches zero.
+All four settings default to zero. The deployed controller still selects every
+action using its network and the existing legal mask.
+
+Navigation supervision changes the training procedure and sampled opponent
+distribution. Rewards, observations, dynamics and network architecture retain
+their existing definitions. Trainer-state format 3 adds the navigation examples
+and completion flag. Format 2 states load with navigation disabled. Exact
+continuation applies at completed RL episode boundaries with the same budget
+and settings. Warm-start interruption requires restarting that phase in a new
+run directory.
+
+The following bounded protocol is declared before running this pilot.
+
+- Train three independent seeds 22000, 22001 and 22002 from initialization.
+- Each run collects 28 balanced solo demonstrations, performs 1500 solo
+  pretraining updates, then collects 72 mixed demonstrations and performs 2500
+  mixed warm-start updates. Retained solo imitation weight is 1.0.
+- Train 300 RL episodes, with the first 60 solo. Use the existing learning rate,
+  exploration schedule, 32-decision returns and 120-second horizon.
+- Evaluate the warm start and every 60 episodes on 14 development cases per
+  opponent at suite seed 82000000. Report each training seed independently.
+- The navigation gate requires all 14 solo cases to escape and mean paired
+  solo time within 0.1 seconds of the hand-written controller at the end of the
+  solo stage and every subsequent evaluation. This checks retention while
+  ghost training proceeds. It concerns the two existing layouts.
+- Compare the final mixed-opponent results with the hand-written controller
+  and each published v0.2.0 checkpoint on the same development cases. These
+  results diagnose the pilot and do not qualify a replacement model.
+- Keep all three final checkpoints and all failed runs. Reserve seed 92000000
+  for a later fixed-protocol qualification after development decisions.
+
+Run each seed with a distinct output directory, for example
+
+```sh
+python -m Tools.TrainPacmanTime --seed 22000 --episodes 300 --demonstrations 72 --warm-start-updates 2500 --navigation-demonstrations 28 --navigation-warm-start-updates 1500 --navigation-episodes 60 --navigation-imitation-weight 1 --checkpoint-every 60 --eval-seed 82000000 --eval-episodes 14 --output Artifacts/PacmanTimeRuns/NavigationSeed22000
+```
+
+All three prescribed runs completed. Each final model escaped all 14 solo
+cases in a mean 4.9476 seconds, matching the hand-written controller. The three
+published v0.2.0 models averaged 5.9167 seconds on those same solo cases.
+Every run met the navigation retention gate at episodes 60, 120, 180, 240 and
+300. The largest mean excess at these checkpoints was 0.0667 seconds.
+
+Final escape counts out of 14 cases per opponent were
+
+| Training seed | Solo | Random | Pursuit | Coordinated | Communicating 12000 | Communicating 12001 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 22000 | 14 | 14 | 14 | 12 | 12 | 11 |
+| 22001 | 14 | 14 | 14 | 14 | 12 | 10 |
+| 22002 | 14 | 13 | 13 | 8 | 14 | 8 |
+
+The navigation intervention met its bounded development target. Every final
+seed failed the development comparison gate against each published v0.2.0
+reference. Ghost avoidance still varies substantially across seeds and
+checkpoints. The combined intervention changes several training settings, so
+this pilot cannot assign the navigation gains to a single setting. The two
+known layouts and repeated deterministic solo placements limit generalization.
+The reserved final suite at seed 92000000 has not been evaluated.
+
+Complete development comparisons are in local
+`Artifacts/PacmanTimeRuns/NavigationPilot20261111/Results.json` and
+`References.json`. Individual run directories contain plans, source archives,
+training states, all scheduled evaluations and final weights. A rendered solo
+episode reproduced the saved 5.0-second escape on maze 2. A rendered
+coordinated-ghost failure reproduced five captures and final-life loss at
+36.7667 seconds. Frames from both episodes were inspected under
+`Artifacts/VisualTests/PacmanNavigation/`.
+
+All 83 tests passed on macOS, including navigation stage isolation,
+demonstration coverage, persistent rehearsal, exact next-update continuation
+and historical format-2 loading. A deterministic run with navigation disabled
+matched the original trainer's complete history and weights. Windows execution
+is pending. The published build is v0.2.0.
+
+## Matched 5,000-case navigation benchmark
+
+On 2026-11-11 the user requested a full matched comparison of the v0.2.1
+navigation candidate. Reused the saved suite at seed 91000000 and the verified
+v0.1.0/v0.2.0 episode logs. Ran 5,000 new candidate episodes with identical
+maze, exit, environment seed, ghost seed and opponent assignments. Mapped the
+old model seeds 21000/21001/21002 to final candidate seeds 22000/22001/22002,
+giving 1667/1666/1667 episodes respectively. The 120-second horizon and six
+opponent conditions match the earlier benchmark. These cases had previously
+been evaluated. Reserved qualification suite 92000000 is outside this run.
+
+| Version | Mean successful exit time | Escapes | Escape rate |
+| --- | --- | --- | --- |
+| v0.1.0 | 8.3173 s | 4474/5000 | 89.48% |
+| v0.2.0 | 12.3828 s | 4650/5000 | 93.00% |
+| v0.2.1 candidate | 13.0316 s | 4408/5000 | 88.16% |
+
+The candidate had 545 final-life failures and 47 timeouts. It escaped 242 fewer
+cases than v0.2.0. Among 4197 cases where both escaped, the candidate took
+1.0034 seconds longer on average. Solo navigation matched the heuristic's
+4.9414-second mean across all 834 solo cases. Performance against the stronger
+ghost teams still prevents an overall improvement claim.
+
+Candidate checkpoint results were 1490/1667 escapes at 14.3794 seconds for
+seed 22000, 1536/1666 at 13.6900 seconds for seed 22001, and 1382/1667 at
+10.8468 seconds for seed 22002. Each timing excludes that checkpoint's failures.
+These are the prescribed seed assignments in the matched suite.
+
+The plan, runner, all candidate episode rows and paired/per-opponent results
+are retained locally in `Artifacts/PacmanTimeRuns/NavigationBenchmark5000/`.
+Independently verified all 5000 unique cases, outcomes, times from raw step
+counts, paired comparisons, cached reference hashes and frozen checkpoint
+hashes. All 61 protected baseline and ghost hashes matched.
