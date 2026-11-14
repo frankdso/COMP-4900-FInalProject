@@ -82,6 +82,36 @@ class TestCommunication(unittest.TestCase):
         finally:
             environment.close()
 
+    def testZeroDemonstrationSilentPPO(self):
+        with self.assertRaises(ValueError):
+            CommunicationPPOConfig(demonstrationEpisodes=0, demonstrationUpdates=1)
+        with self.assertRaises(ValueError):
+            CommunicationPPOConfig(demonstrationEpisodes=1, demonstrationUpdates=0)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'Pacman.pt'
+            ghostPath = Path(directory) / 'Ghosts.pt'
+            DQNPacmanPolicy(18).saveCheckpoint(path, {'discount': 1.0})
+            config = CommunicationPPOConfig(
+                seed=18, episodes=2, demonstrationEpisodes=0, demonstrationUpdates=0,
+                communication=False, maxEpisodeSteps=30, batchEpisodes=1)
+            trainer = CommunicationPPOTrainer(config, path)
+            criticBefore = [value.detach().clone() for value in trainer.team.critic.parameters()]
+            senderBefore = [value.detach().clone() for value in trainer.team.sender.parameters()]
+            trainer.train()
+            self.assertEqual(len(trainer.history), 2)
+            self.assertEqual(trainer.demonstrationHistory, [])
+            self.assertEqual(trainer.demonstrations, [])
+            self.assertTrue(any(
+                not torch.equal(old, current)
+                for old, current in zip(criticBefore, trainer.team.critic.parameters())))
+            self.assertTrue(all(
+                torch.equal(old, current)
+                for old, current in zip(senderBefore, trainer.team.sender.parameters())))
+            trainer.saveCheckpoint(ghostPath)
+            _, metadata = CommunicatingGhostTeam.loadCheckpoint(ghostPath, communicationMode='silent')
+            self.assertFalse(metadata['demonstrationAssisted'])
+            self.assertFalse(metadata['communicationEnabled'])
+
     def testRealPPOUpdateAgainstFrozenPacman(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'Pacman.pt'
