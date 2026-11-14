@@ -1,4 +1,4 @@
-"""Demonstration-assisted shared actors, centralized critic and episodic GAE/PPO."""
+"""Shared-actor, centralized-critic ghost PPO; optional demonstration warm start."""
 from dataclasses import dataclass, asdict
 import hashlib
 import math
@@ -15,6 +15,7 @@ from Source.Communication.GhostFeatures import getSenderFeatures, getGhostAction
 from Source.Policies.CoordinatedGhostTeam import CoordinatedGhostTeam
 from Source.Policies.CommunicatingGhostTeam import CommunicatingGhostTeam
 from Source.Policies.PlanningDQNPacmanPolicy import loadEscapingPacman
+from Source.Policies.PacmanTimePolicy import PacmanTimePolicy
 
 
 @dataclass(frozen=True)
@@ -62,7 +63,11 @@ class CommunicationPPOTrainer:
         self.config = config
         self.pacmanCheckpoint = Path(pacmanCheckpoint)
         self.pacmanHash = hashlib.sha256(self.pacmanCheckpoint.read_bytes()).hexdigest()
-        self.pacman, _ = loadEscapingPacman(self.pacmanCheckpoint)
+        opponentVersion = torch.load(self.pacmanCheckpoint, map_location='cpu', weights_only=True)['policyVersion']
+        self.pacman, _ = (PacmanTimePolicy.loadCheckpoint(self.pacmanCheckpoint)
+                          if opponentVersion == PacmanTimePolicy.VERSION
+                          else loadEscapingPacman(self.pacmanCheckpoint))
+        self.pacmanVersion = opponentVersion
         self.team = CommunicatingGhostTeam(config.seed, 'normal' if config.communication else 'silent')
         self.optimizer = torch.optim.Adam(list(self.team.actor.parameters()) + list(self.team.sender.parameters())
                                           + list(self.team.critic.parameters()), lr=config.learningRate)
@@ -81,6 +86,8 @@ class CommunicationPPOTrainer:
             seed = int(self.rng.integers(0, 2**31))
             try:
                 observations, _ = environment.reset(seed)
+                if isinstance(self.pacman, PacmanTimePolicy):
+                    self.pacman.reset()
                 while True:
                     prior = teacher.messages
                     senderFeatures = np.stack([getSenderFeatures(observations[name], prior) for name in GHOST_IDS])
@@ -172,6 +179,8 @@ class CommunicationPPOTrainer:
             seed = int(self.rng.integers(0, 2**31))
             try:
                 observations, _ = environment.reset(seed)
+                if isinstance(self.pacman, PacmanTimePolicy):
+                    self.pacman.reset()
                 while True:
                     actions = self.team.selectActions(observations)
                     rows.append(self.team.lastDecision)
@@ -199,7 +208,8 @@ class CommunicationPPOTrainer:
 
     def saveCheckpoint(self, path):
         self.team.saveCheckpoint(path, {'trainingConfig': asdict(self.config), 'pacmanCheckpoint': self.pacmanCheckpoint.as_posix(),
-            'pacmanCheckpointHash': self.pacmanHash, 'discount': 1.0, 'returnScaleSeconds': 10.0,
+            'pacmanCheckpointHash': self.pacmanHash, 'pacmanPolicyVersion': self.pacmanVersion,
+            'discount': 1.0, 'returnScaleSeconds': 10.0,
             'demonstrationAssisted': self.config.demonstrationEpisodes > 0,
             'communicationEnabled': self.config.communication,
             'messageSemantics': ['cover exit A', 'cover exit B', 'no reservation']})
