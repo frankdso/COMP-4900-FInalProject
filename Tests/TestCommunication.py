@@ -11,6 +11,7 @@ from Source.Environment.GhostLearningRewards import getGhostLearningReward
 from Source.Environment.RewardManager import RewardManager
 from Source.Policies.CommunicatingGhostTeam import CommunicatingGhostTeam
 from Source.Policies.DQNPacmanPolicy import DQNPacmanPolicy
+from Source.Policies.PacmanTimePolicy import PacmanTimePolicy
 from Source.Training.CommunicationPPOTrainer import getAdvantages, CommunicationPPOTrainer, CommunicationPPOConfig
 
 
@@ -111,6 +112,21 @@ class TestCommunication(unittest.TestCase):
             _, metadata = CommunicatingGhostTeam.loadCheckpoint(ghostPath, communicationMode='silent')
             self.assertFalse(metadata['demonstrationAssisted'])
             self.assertFalse(metadata['communicationEnabled'])
+
+    def testTimeTrainedPacmanCheckpointWithSilentGhosts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'TimePacman.pt'
+            PacmanTimePolicy(18).saveCheckpoint(path, {'trainingStage': 'test'})
+            trainer = CommunicationPPOTrainer(
+                CommunicationPPOConfig(seed=18, episodes=2, demonstrationEpisodes=0,
+                    demonstrationUpdates=0, communication=False, maxEpisodeSteps=30, batchEpisodes=1),
+                path)
+            self.assertIsInstance(trainer.pacman, PacmanTimePolicy)
+            originalHash = trainer.pacmanHash
+            trainer.train()
+            self.assertEqual(len(trainer.history), 2)
+            self.assertEqual(originalHash, trainer.pacmanHash)
+            self.assertEqual(trainer.pacmanVersion, PacmanTimePolicy.VERSION)
 
     def testRealPPOUpdateAgainstFrozenPacman(self):
         with tempfile.TemporaryDirectory() as directory:
