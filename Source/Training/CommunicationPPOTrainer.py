@@ -35,9 +35,13 @@ class CommunicationPPOConfig:
     communication: bool = True
 
     def __post_init__(self):
-        for name in ('episodes', 'demonstrationEpisodes', 'demonstrationUpdates', 'maxEpisodeSteps', 'batchEpisodes', 'epochs', 'minibatchSize'):
+        for name in ('episodes', 'maxEpisodeSteps', 'batchEpisodes', 'epochs', 'minibatchSize'):
             if getattr(self, name) < 1:
                 raise ValueError(f'{name} must be positive')
+        if self.demonstrationEpisodes < 0 or self.demonstrationUpdates < 0:
+            raise ValueError('Demonstration counts cannot be negative')
+        if (self.demonstrationEpisodes == 0) != (self.demonstrationUpdates == 0):
+            raise ValueError('Demonstration episodes and updates must both be zero or both positive')
         if not 0 < self.gaeLambda <= 1 or not 0 < self.clipRatio < 1 or self.learningRate <= 0 or self.capturePenaltySeconds < 0:
             raise ValueError('Invalid PPO settings')
 
@@ -153,9 +157,10 @@ class CommunicationPPOTrainer:
                 self.optimizer.step()
 
     def train(self, progress=None):
-        self.warmStart()
-        if progress:
-            progress(self, 'warmStart')
+        if self.config.demonstrationEpisodes:
+            self.warmStart()
+            if progress:
+                progress(self, 'warmStart')
         batch = []
         for episode in range(self.config.episodes):
             config = EnvironmentConfig(mazeIndex=episode % 2, maxEpisodeSteps=self.config.maxEpisodeSteps,
@@ -195,4 +200,6 @@ class CommunicationPPOTrainer:
     def saveCheckpoint(self, path):
         self.team.saveCheckpoint(path, {'trainingConfig': asdict(self.config), 'pacmanCheckpoint': self.pacmanCheckpoint.as_posix(),
             'pacmanCheckpointHash': self.pacmanHash, 'discount': 1.0, 'returnScaleSeconds': 10.0,
-            'demonstrationAssisted': True, 'messageSemantics': ['cover exit A', 'cover exit B', 'no reservation']})
+            'demonstrationAssisted': self.config.demonstrationEpisodes > 0,
+            'communicationEnabled': self.config.communication,
+            'messageSemantics': ['cover exit A', 'cover exit B', 'no reservation']})
