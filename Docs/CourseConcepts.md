@@ -1,3 +1,5 @@
+> **Historical scope notice (2026-11-14):** Historical course-to-implementation mapping. Current Version2 uses inherited silent shared PPO and a controlled opponent-training comparison; see [Version2Research.md](Version2Research.md). Do not interpret old extension proposals as the current task queue.
+
 ﻿# Course concepts and the Pac-Man project
 
 Based on the supplied lecture PDFs for Albrecht, Christianos and Schafer, Multi-Agent Reinforcement Learning: Foundations and Modern Approaches (MIT Press,2024). Page references below are physical PDF pages, starting at1, because incremental slide builds repeat printed slide numbers. Source PDFs remain outside the repository; extracted reading files are local ignored artifacts, not redistributed course material.

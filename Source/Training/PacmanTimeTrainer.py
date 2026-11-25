@@ -6,6 +6,7 @@ frame rewards at gamma=1. Old Pac-Man and ghost implementations remain frozen.
 from collections import deque
 import copy
 from dataclasses import dataclass, asdict
+import hashlib
 import logging
 import math
 from pathlib import Path
@@ -21,7 +22,7 @@ from Source.Environment.PacmanEnvironment import PacmanEnvironment
 from Source.Environment.PacmanTimeFeatures import getPacmanTimeFeatures, getTimePotential
 from Source.Environment.PacmanTimeRewards import getTimeReward
 from Source.Evaluation.BaselineEvaluation import buildEpisodeSuite
-from Source.Evaluation.PacmanTimeEvaluation import OPPONENTS, makeOpponent, getGhostActions
+from Source.Evaluation.PacmanTimeEvaluation import OPPONENTS, FROZEN_OPPONENT, makeOpponent, getGhostActions
 from Source.Policies.HeuristicPacmanPolicy import HeuristicPacmanPolicy
 from Source.Policies.PacmanTimePolicy import PacmanTimePolicy
 from Source.Training.PacmanTimeReturns import combineTimeTransitions
@@ -57,6 +58,7 @@ class PacmanTimeConfig:
     navigationWarmStartUpdates: int = 0
     navigationTrainingEpisodes: int = 0
     navigationImitationWeight: float = 0.0
+    frozenGhostCheckpoint: str | None = None
 
     def __post_init__(self) -> None:
         counts = (self.episodes, self.maxEpisodeSteps, self.decisionSteps, self.returnDecisions, self.batchSize,
@@ -78,8 +80,10 @@ class PacmanTimeConfig:
             raise ValueError('Invalid learning/reward settings')
         if self.learningRate == 0 or self.rewardScale == 0:
             raise ValueError('Learning rate and reward scale must be positive')
-        if not self.opponents or any(name not in OPPONENTS for name in self.opponents):
+        if not self.opponents or any(name not in (*OPPONENTS, FROZEN_OPPONENT) for name in self.opponents):
             raise ValueError('Unknown or empty opponent mixture')
+        if (FROZEN_OPPONENT in self.opponents) != (self.frozenGhostCheckpoint is not None):
+            raise ValueError('Frozen learned opponent and its checkpoint must be specified together')
         navigationCounts = (self.navigationDemonstrationEpisodes, self.navigationWarmStartUpdates,
                             self.navigationTrainingEpisodes)
         if any(isinstance(value, bool) or not isinstance(value, int) or value < 0 for value in navigationCounts):
@@ -124,6 +128,14 @@ class PacmanTimeTrainer:
         self.target = copy.deepcopy(self.policy.network).eval()
         self.target.requires_grad_(False)
         self.optimizer = torch.optim.Adam(self.policy.network.parameters(), lr=config.learningRate)
+        self.startingPolicyCheckpoint = None
+        self.frozenOpponentIdentity = None
+        if config.frozenGhostCheckpoint is not None:
+            path = Path(config.frozenGhostCheckpoint)
+            opponent = makeOpponent(FROZEN_OPPONENT, config.seed, checkpoint=path)
+            self.frozenOpponentIdentity = {'path': path.as_posix(),
+                                          'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+                                          'policyVersion': opponent.VERSION, 'communicationMode': 'silent'}
         self.rng = np.random.default_rng(config.seed + 1)
         self.replay: deque[TimeTransition] = deque(maxlen=config.replayCapacity)
         self.demonstrations: list[tuple[np.ndarray, np.ndarray, int, float]] = []
@@ -141,6 +153,26 @@ class PacmanTimeTrainer:
                                 1000000 + config.seed % 500000)
                                 if config.navigationDemonstrationEpisodes else [])
 
+    def initializeFromPolicyCheckpoint(self, path: Path) -> None:
+        """Weight-only warm-start with fresh optimizer/replay, never exact continuation."""
+        if self.steps or self.updates or self.history or self.completedEpisodes:
+            raise RuntimeError('Initialization must precede all data collection and updates')
+        if (self.config.demonstrationEpisodes or self.config.warmStartUpdates
+                or self.config.navigationDemonstrationEpisodes or self.config.navigationTrainingEpisodes):
+            raise ValueError('Matched adaptation warm-start requires demonstration/navigation stages disabled')
+        torchState = torch.get_rng_state()
+        try:
+            loaded, _ = PacmanTimePolicy.loadCheckpoint(path)
+        finally:
+            torch.set_rng_state(torchState)
+        if loaded.decisionSteps != self.config.decisionSteps:
+            raise ValueError('Starting policy decision interval differs from configuration')
+        self.policy.network.load_state_dict(loaded.network.state_dict())
+        self.target.load_state_dict(loaded.network.state_dict())
+        self.startingPolicyCheckpoint = {'path': Path(path).as_posix(),
+                                        'sha256': hashlib.sha256(Path(path).read_bytes()).hexdigest(),
+                                        'policyVersion': loaded.VERSION,
+                                        'initialization': 'weights-only; target copied; fresh optimizer/replay/RNG/counters, not exact resume'}
     def tensor(self, values, dtype: torch.dtype = torch.float32) -> torch.Tensor:
         # Lists work with both the older Intel-mac torch and NumPy 2.x.
         return torch.tensor(np.asarray(values).tolist(), dtype=dtype, device=self.policy.device)
@@ -220,7 +252,8 @@ class PacmanTimeTrainer:
         config = EnvironmentConfig(mazeIndex=case['mazeIndex'], maxEpisodeSteps=self.config.maxEpisodeSteps,
                                    ghostsEnabled=case['opponent'] != 'solo')
         environment = PacmanEnvironment(config)
-        opponent = makeOpponent(case['opponent'], case['ghostSeed'])
+        checkpoint = Path(self.config.frozenGhostCheckpoint) if self.config.frozenGhostCheckpoint else None
+        opponent = makeOpponent(case['opponent'], case['ghostSeed'], checkpoint=checkpoint)
         teacher = HeuristicPacmanPolicy()
         self.policy.reset()
         epsilon = self.config.epsilonStart + (self.config.epsilonEnd - self.config.epsilonStart) * min(1.0, episode / max(1, self.config.episodes - 1))
@@ -232,6 +265,8 @@ class PacmanTimeTrainer:
         losses = []
         try:
             observations, _ = environment.reset(case['environmentSeed'])
+            if hasattr(opponent, 'reset'):
+                opponent.reset()
             while True:
                 observation = observations['pacman']
                 features, mask = getPacmanTimeFeatures(observation)
@@ -288,6 +323,9 @@ class PacmanTimeTrainer:
                       'epsilon': epsilon if not demonstration else 0.0,
                       'meanLoss': float(np.mean(losses)) if losses else None, 'updates': self.updates}
             self.history.append(record)
+            if self.frozenOpponentIdentity is not None:
+                if hashlib.sha256(checkpoint.read_bytes()).hexdigest() != self.frozenOpponentIdentity['sha256']:
+                    raise RuntimeError('Frozen ghost checkpoint changed during Pac-Man training')
             if not demonstration and not curriculum and case['opponent'] != 'solo':
                 self.hardCases.append({**case, 'difficulty': -record['objectiveSeconds']})
                 self.hardCases.sort(key=lambda item: item['difficulty'], reverse=True)
@@ -338,6 +376,8 @@ class PacmanTimeTrainer:
 
     def saveCheckpoint(self, path: Path) -> None:
         self.policy.saveCheckpoint(path, {'config': asdict(self.config), 'episodes': self.completedEpisodes,
+                                         'startingPolicyCheckpoint': self.startingPolicyCheckpoint,
+                                         'frozenOpponent': self.frozenOpponentIdentity,
                                          'updates': self.updates, 'steps': self.steps, 'discount': 1.0,
                                          'control': 'Learned nodes and corridor decisions; no safety override',
                                          'reward': 'negative escape seconds; failure fixed negative twice horizon; potential shaping'})
@@ -346,7 +386,9 @@ class PacmanTimeTrainer:
         """Local exact continuation state; contains optimizer, replay, and all RNGs."""
         if path.exists():
             raise FileExistsError(path)
-        torch.save({'formatVersion': self.STATE_FORMAT, 'config': asdict(self.config), 'network': self.policy.network.state_dict(),
+        torch.save({'formatVersion': self.STATE_FORMAT, 'config': asdict(self.config),
+                    'startingPolicyCheckpoint': self.startingPolicyCheckpoint,
+                    'frozenOpponentIdentity': self.frozenOpponentIdentity, 'network': self.policy.network.state_dict(),
                     'target': self.target.state_dict(), 'optimizer': self.optimizer.state_dict(),
                     'rng': self.rng.bit_generator.state, 'actionRng': self.policy.rng.bit_generator.state,
                     'torchRng': torch.get_rng_state(), 'pythonRng': random.getstate(), 'numpyRng': np.random.get_state(),
@@ -363,6 +405,10 @@ class PacmanTimeTrainer:
         if state.get('formatVersion') not in (2, cls.STATE_FORMAT):
             raise ValueError('Trainer-state protocol differs; use the saved source archive to resume historical runs')
         trainer = cls(PacmanTimeConfig(**state['config']))
+        trainer.startingPolicyCheckpoint = state.get('startingPolicyCheckpoint')
+        savedOpponent = state.get('frozenOpponentIdentity')
+        if savedOpponent is not None and savedOpponent != trainer.frozenOpponentIdentity:
+            raise ValueError('Frozen opponent identity differs from saved training state')
         trainer.policy.network.load_state_dict(state['network'])
         trainer.target.load_state_dict(state['target'])
         trainer.optimizer.load_state_dict(state['optimizer'])

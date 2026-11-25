@@ -1,3 +1,5 @@
+> **Historical scope notice (2026-11-14):** Historical Version1 communication/teacher-assisted experiment. Current mandatory research is G1 -> P1 versus P1-Control, without explicit messaging; see [Version2Research.md](Version2Research.md). Original results and conditions below are retained, not reclassified as Version2 evidence.
+
 ﻿# Life-preserving learning and communication milestone
 
 ## Authorized scope and exit variation
