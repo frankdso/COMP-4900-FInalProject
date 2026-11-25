@@ -20,9 +20,10 @@ from Source.Policies.RandomGhostPolicy import RandomGhostPolicy
 ROOT = Path(__file__).resolve().parents[2]
 OPPONENTS = ('solo', 'random', 'pursuit', 'coordinated', 'communicating12000', 'communicating12001')
 BASELINES = ('heuristic', 'junction', 'planning')
+FROZEN_OPPONENT = 'frozenLearned'
 
 
-def makeOpponent(name: str, seed: int):
+def makeOpponent(name: str, seed: int, *, checkpoint: Path | None = None):
     """Load existing opponents; never optimize or save their weights."""
     if name in ('solo', 'random'):
         return RandomGhostPolicy(seed)
@@ -30,6 +31,14 @@ def makeOpponent(name: str, seed: int):
         return PursuitGhostPolicy()
     if name == 'coordinated':
         return CoordinatedGhostTeam()
+    if name == FROZEN_OPPONENT:
+        if checkpoint is None:
+            raise ValueError('A specified frozen ghost checkpoint is required')
+        team, _ = CommunicatingGhostTeam.loadCheckpoint(checkpoint, seed=seed, communicationMode='silent')
+        for network in (team.actor, team.sender, team.critic):
+            network.eval()
+            network.requires_grad_(False)
+        return team
     if name in ('communicating12000', 'communicating12001'):
         trainingSeed = name.removeprefix('communicating')
         path = ROOT / 'Artifacts' / 'CommunicatingGhosts' / f'Seed{trainingSeed}' / 'Communication' / 'FinalGhosts.pt'
@@ -56,11 +65,11 @@ def getGhostActions(opponent, observations: dict) -> list[Action]:
 
 
 def runTimeEpisode(case: dict, pacman, opponentName: str, maxSteps: int = 3600,
-                   renderer=None, recordTrace: bool = False) -> dict:
+                   renderer=None, recordTrace: bool = False, opponentCheckpoint: Path | None = None) -> dict:
     config = EnvironmentConfig(mazeIndex=case['mazeIndex'], maxEpisodeSteps=maxSteps,
                                ghostsEnabled=opponentName != 'solo')
     environment = PacmanEnvironment(config)
-    opponent = makeOpponent(opponentName, case['ghostSeed'])
+    opponent = makeOpponent(opponentName, case['ghostSeed'], checkpoint=opponentCheckpoint)
     behavior = BehaviorMetrics()
     trace = []
     try:

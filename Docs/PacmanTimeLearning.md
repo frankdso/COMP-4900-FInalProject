@@ -1,3 +1,5 @@
+> **Historical scope notice (2026-11-14):** Historical Pac-Man time-learning/navigation development through November11. Its navigation priorities and scope statements are not current authorization. P0 provenance remains useful; current priorities and verified integration status are in [Version2Research.md](Version2Research.md). Original results and session-specific test/platform claims are preserved.
+
 # Time-minimizing Deep RL Pac-Man
 
 ## Scope and baseline preservation

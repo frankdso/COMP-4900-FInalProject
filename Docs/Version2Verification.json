@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-14",
+  "baseRevision": "6be2e6b6b067d7877b2e8f52665a28fa8d1303dc",
+  "branch": "v2-research",
+  "workingChangesCommitted": false,
+  "initialSuite": {
+    "tests": 85,
+    "passed": true,
+    "seconds": 7.922
+  },
+  "fullSuite": {
+    "command": "python -m unittest discover -s Tests -p Test*.py",
+    "tests": 90,
+    "passed": true,
+    "seconds": 8.252,
+    "recordLocalIgnored": "Artifacts/VisualTests/V2Reconciliation20261114/FullSuiteFinal.txt"
+  },
+  "runtime": {
+    "python": "3.11.18",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.5.1+cpu"
+  },
+  "smoke": {
+    "command": "python -m Tools.SmokeGhostV2 --pacman Artifacts/PacmanTimeRuns/PilotV3Seed21000/FinalPacman.pt --output Artifacts/VisualTests/V2GhostSmoke20261114Final --episodes 2 --max-steps 30",
+    "passed": true,
+    "reportLocalIgnored": "Artifacts/VisualTests/V2GhostSmoke20261114Final/SmokeReport.json",
+    "reportSha256": "aa99cb74fcf0da9646b07f264c0a49d199f56a7d200e78be4d1ad6da08c250dd",
+    "actorChanged": true,
+    "criticChanged": true,
+    "senderChanged": false,
+    "p0WeightsUnchanged": true,
+    "finiteGhostParameters": true,
+    "teacherEpisodes": 0,
+    "teacherExamples": 0,
+    "metrics": {
+      "simulationFrames": 60,
+      "movementChoiceFrames": 6,
+      "ghostMovementChoices": 10,
+      "messageDecisionFrames": 0,
+      "gradientUpdates": 6,
+      "actorGradientUpdates": 6,
+      "criticGradientUpdates": 6
+    },
+    "wallSeconds": 0.10642070003086701,
+    "classification": "infrastructure only, not useful learning/cooperation"
+  },
+  "initialSmokeFailure": {
+    "observed": true,
+    "cause": "Plain git rev-parse exited128 due repository ownership, after train. Fixed command-local trust; no global Git config change.",
+    "preservedLocal": "Artifacts/VisualTests/V2Reconciliation20261114/InitialSmokeFailure.json"
+  },
+  "pacmanApiIntegration": {
+    "purpose": "API integration check only, not P1 or learned G1 experiment",
+    "opponentIsHistoricalTeacherAssistedV1": true,
+    "opponentMode": "silent",
+    "sameInitialWeights": true,
+    "startingPacmanHash": "b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548",
+    "historicalGhostHash": "bfb128eeb92f0164a289e942aed7b95f22561a4f81e0577bccade9a392ee3666",
+    "frozenParentFilesUnchanged": true,
+    "treatmentUpdates": 9,
+    "controlUpdates": 10,
+    "treatmentFrames": 120,
+    "controlFrames": 120,
+    "warmStart": "weights-only; fresh optimizer/replay/counters; no demonstrations",
+    "limitations": "Equal 120-frame checks produced 9 versus 10 gradient updates: decision-based update cadence is opponent-dependent. This is not a fair P1 experiment; a fixed-interaction/fixed-update paired runner remains planned."
+  },
+  "preservation": {
+    "preExistingUntrackedFiles": 392,
+    "allUnchanged": true,
+    "originalEngineeringSectionsChecked": 72,
+    "onlyRoadmap69IntentionallyAnnotated": true,
+    "historicalNoticeBodiesUnchanged": true,
+    "trackedHistoricalArtifactsUnchanged": true,
+    "finalUntrackedHashCheckPassed": true
+  },
+  "professorApproval": "pending",
+  "newG1LearningPilot": "not launched",
+  "p1Experiment": "not launched; fair paired fixed-budget runner planned",
+  "googleDocs": "all three specified URLs inaccessible through web tool; not read or modified",
+  "documentationChecks": "passed: python -m Tools.CheckVersion2Docs --check-help",
+  "limitations": [
+    "Current changes verified on Windows only.",
+    "No exact P0 training state present.",
+    "Silent sender is an inactive compatibility component, not absent.",
+    "Equal-frame DQN checks yielded different update counts.",
+    "Frame-level PPO credit horizon remains unresolved."
+  ],
+  "aiAssistance": "AI-assisted source inspection, edits and automatic tests. Human code review and learning-pilot approval still required.",
+  "runtimeVisualCheck": {
+    "passed": true,
+    "renderedPngInspected": true,
+    "frames": 90,
+    "purpose": "Frozen-opponent API smoke only, not learning evidence"
+  },
+  "additionalChecks": {
+    "documentedSmokeCommandExecuted": true,
+    "environmentSpikeEpisodes": 2,
+    "historicalRewardSpikePassed": true,
+    "shortFrozenOpponentRenderInspected": true
+  },
+  "pilotConfigValidated": true,
+  "pilotOutputDirectoryAbsent": true
+}

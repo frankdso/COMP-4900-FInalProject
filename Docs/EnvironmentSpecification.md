@@ -4,7 +4,7 @@
 
 `Source/Environment/PacmanEnvironment.py` owns one finite episode of the exit-navigation task. `Game/` supplies the existing maze graph and assets; its original keyboard controller remains a separate legacy demo with one fixed exit. The new spike has two randomized exits. Policies receive immutable observations; they cannot modify live actors. The optional `Source/Presentation/GameRenderer.py` displays snapshots and does not change state. `Tools/RunEnvironmentSpike.py` coordinates baseline runs and writes JSON results.
 
-A shared linear ghost policy and episodic REINFORCE trainer are implemented separately; see [GhostLearningSpike.md](GhostLearningSpike.md). Neural networks, PPO updates, and Gymnasium/PettingZoo adapters are not implemented.
+The original shared linear REINFORCE spike is documented in [GhostLearningSpike.md](GhostLearningSpike.md). Neural Pac-Man and centralized-critic ghost PPO were added later; current research scope is [Version2Research.md](Version2Research.md). Gymnasium/PettingZoo adapters are not part of the verified implementation.
 
 ## API
 
@@ -43,7 +43,7 @@ This is **not an arcade-accurate simulator**: speeds are uniform (100 pixels/sec
 
 ## Observations
 
-Observations are frozen dataclasses, not tensors; shape/dtype encoding for neural networks remains a later task. All agents receive the same permitted full state, with an individual ID and a length-five Boolean action mask.
+Raw observations are frozen dataclasses, not tensors. Separate neural encoders now exist in PacmanTimeFeatures.py and Source/Communication/GhostFeatures.py; their versioned shapes must match checkpoints. All agents receive the same permitted full state, with an individual ID and a length-five Boolean action mask.
 
 - Actor order: Pac-Man, Blinky, Pinky, Inky, Clyde.
 - Actor fields: ID, position, origin node, target node, direction, legal actions, decision-ready flag, pending system reversal.
@@ -53,9 +53,11 @@ Observations are frozen dataclasses, not tensors; shape/dtype encoding for neura
 
 House-access changes appear in the returned topology. Policies can plan using their observations rather than reading private environment state. `getGlobalState()` and `getMazeData()` return snapshots, not mutable internals.
 
-## Reward-design spike and baseline
+## Historical reward-design spike and baseline
 
-Rewards are terminal-only. Intermediate steps, including ordinary captures, give zero to both sides. Let `L` be initial lives, `C` captures, and `f = stepCount / maxEpisodeSteps`.
+This section records the original life-priority RewardManager dictionary, not the Version2 Pac-Man time objective. The time trainer uses PacmanTimeRewards.py; ghost PPO uses GhostLearningRewards.py with the configured capture cost. These learning-time rewards are separate from the dictionary returned by environment.step.
+
+Legacy rewards are terminal-only. Intermediate steps, including ordinary captures, give zero to both sides. Let `L` be initial lives, `C` captures, and `f = stepCount / maxEpisodeSteps`.
 
 - Pac-Man escape: `2 * (L - C) - f`. Timeout or final-life loss: zero.
 - All four ghosts share `f` on escape or timeout; final-life loss gives zero.

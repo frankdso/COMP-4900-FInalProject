@@ -2,6 +2,7 @@
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 import numpy as np
 import torch
 from Source.Communication.MessageBus import MessageBus
@@ -51,15 +52,67 @@ class TestCommunication(unittest.TestCase):
             environment.close()
 
     def testDenseReturnEqualsTerminalObjective(self):
-        config = EnvironmentConfig(maxEpisodeSteps=30, ghostCapturePenaltySeconds=2)
-        for outcome, captures in (('escaped', 1), ('timeout', 0), ('lives_exhausted', 5)):
-            total = 0
-            for step in range(1, 31):
-                capture = step <= captures
-                info = EpisodeInfo(42, outcome if step == 30 else None, min(step, captures), capture, step, step / 30)
-                total += getGhostLearningReward(info, config)
-            terminal = RewardManager(config).calculateRewards(captures, outcome, 30)['blinky']
-            self.assertAlmostEqual(total, terminal * config.maxEpisodeSteps * config.stepSeconds)
+        for penalty in (2, 5, 10):
+            config = EnvironmentConfig(maxEpisodeSteps=30, ghostCapturePenaltySeconds=penalty)
+            for outcome, captureSteps in (('escaped', (5,)), ('timeout', ()),
+                                          ('lives_exhausted', (5, 10, 15, 20, 30))):
+                total = 0
+                for step in range(1, 31):
+                    captures = sum(captureStep <= step for captureStep in captureSteps)
+                    info = EpisodeInfo(42, outcome if step == 30 else None, captures,
+                                       step in captureSteps, step, step / 30)
+                    total += getGhostLearningReward(info, config)
+                terminal = RewardManager(config).calculateRewards(len(captureSteps), outcome, 30)['blinky']
+                self.assertAlmostEqual(total, terminal * config.maxEpisodeSteps * config.stepSeconds)
+
+    def testSilentActionsAndFeaturesIgnoreSenderParametersAndRandomness(self):
+        environment = PacmanEnvironment(EnvironmentConfig(maxEpisodeSteps=90))
+        try:
+            observations, _ = environment.reset(42)
+            first = CommunicatingGhostTeam(18, 'silent')
+            second = CommunicatingGhostTeam(18, 'silent')
+            with torch.no_grad():
+                second.sender[-1].bias.copy_(torch.tensor([100.0, -100.0, 0.0]))
+            second.messageRng = np.random.default_rng(999)
+            pacman = PacmanTimePolicy(8)
+            for _ in range(90):
+                actions = first.selectActions(observations)
+                self.assertEqual(actions, second.selectActions(observations))
+                self.assertEqual(first.messages, (2,) * 4)
+                self.assertEqual(second.messages, (2,) * 4)
+                for key in ('actorFeatures', 'criticFeatures'):
+                    np.testing.assert_array_equal(first.lastDecision[key], second.lastDecision[key])
+                self.assertFalse(first.lastDecision['messageReady'])
+                self.assertAlmostEqual(first.lastDecision['oldLogProbability'], second.lastDecision['oldLogProbability'])
+                observations, _, terminated, truncated, _ = environment.step(
+                    pacman.selectAction(observations['pacman']), actions)
+                if terminated or truncated:
+                    break
+        finally:
+            environment.close()
+
+    def testTeacherFreeTimeOpponentResetFreezeAndFrameAccounting(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'P0.pt'
+            PacmanTimePolicy(18).saveCheckpoint(path, {'purpose': 'synthetic unit fixture, not trained P0'})
+            trainer = CommunicationPPOTrainer(CommunicationPPOConfig(
+                seed=18, episodes=2, maxEpisodeSteps=120, batchEpisodes=1,
+                demonstrationEpisodes=0, demonstrationUpdates=0, communication=False), path)
+            before = {name: value.clone() for name, value in trainer.pacman.network.state_dict().items()}
+            with patch('Source.Training.CommunicationPPOTrainer.CoordinatedGhostTeam',
+                       side_effect=AssertionError('Teacher must not be constructed')):
+                with patch.object(trainer.pacman, 'reset', wraps=trainer.pacman.reset) as reset:
+                    trainer.train()
+                    self.assertEqual(reset.call_count, 2)
+            self.assertTrue(all(not value.requires_grad for value in trainer.pacman.network.parameters()))
+            for name, value in before.items():
+                self.assertTrue(torch.equal(value, trainer.pacman.network.state_dict()[name]))
+            self.assertEqual(trainer.metrics['simulationFrames'], sum(row['stepCount'] for row in trainer.history))
+            self.assertGreater(trainer.metrics['ghostMovementChoices'], 0)
+            self.assertLessEqual(trainer.metrics['movementChoiceFrames'], trainer.metrics['simulationFrames'])
+            self.assertEqual(trainer.metrics['messageDecisionFrames'], 0)
+            self.assertGreater(trainer.metrics['gradientUpdates'], 0)
+            self.assertGreater(trainer.metrics['actorGradientUpdates'], 0)
 
     def testUndiscountedGAEMonteCarloLimit(self):
         advantages, returns = getAdvantages([1, 2, 3], [0.5, 0.6, 0.7], 1)

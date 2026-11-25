@@ -2,6 +2,7 @@
 from dataclasses import dataclass, asdict
 import hashlib
 import math
+import time
 from pathlib import Path
 import numpy as np
 import torch
@@ -68,6 +69,8 @@ class CommunicationPPOTrainer:
                           if opponentVersion == PacmanTimePolicy.VERSION
                           else loadEscapingPacman(self.pacmanCheckpoint))
         self.pacmanVersion = opponentVersion
+        self.pacman.network.eval()
+        self.pacman.network.requires_grad_(False)
         self.team = CommunicatingGhostTeam(config.seed, 'normal' if config.communication else 'silent')
         self.optimizer = torch.optim.Adam(list(self.team.actor.parameters()) + list(self.team.sender.parameters())
                                           + list(self.team.critic.parameters()), lr=config.learningRate)
@@ -75,6 +78,10 @@ class CommunicationPPOTrainer:
         self.history = []
         self.demonstrations = []
         self.demonstrationHistory = []
+        self.metrics = {'simulationFrames': 0, 'movementChoiceFrames': 0,
+                        'ghostMovementChoices': 0, 'messageDecisionFrames': 0,
+                        'gradientUpdates': 0, 'actorGradientUpdates': 0,
+                        'criticGradientUpdates': 0}
 
     def warmStart(self):
         teacher = CoordinatedGhostTeam()
@@ -162,6 +169,9 @@ class CommunicationPPOTrainer:
                 parameters = list(self.team.actor.parameters()) + list(self.team.sender.parameters()) + list(self.team.critic.parameters())
                 torch.nn.utils.clip_grad_norm_(parameters, 1)
                 self.optimizer.step()
+                self.metrics['gradientUpdates'] += 1
+                self.metrics['criticGradientUpdates'] += 1
+                self.metrics['actorGradientUpdates'] += int(selected.any())
 
     def train(self, progress=None):
         if self.config.demonstrationEpisodes:
@@ -170,6 +180,7 @@ class CommunicationPPOTrainer:
                 progress(self, 'warmStart')
         batch = []
         for episode in range(self.config.episodes):
+            started = time.perf_counter()
             config = EnvironmentConfig(mazeIndex=episode % 2, maxEpisodeSteps=self.config.maxEpisodeSteps,
                                        ghostCapturePenaltySeconds=self.config.capturePenaltySeconds)
             environment = PacmanEnvironment(config)
@@ -193,8 +204,17 @@ class CommunicationPPOTrainer:
                     row['advantage'] = float(advantage)
                     row['target'] = float(target)
                 batch.extend(rows)
+                movementChoices = [int((row['masks'].sum(axis=1) > 1).sum()) for row in rows]
+                episodeMetrics = {'simulationFrames': len(rows),
+                                  'movementChoiceFrames': sum(count > 0 for count in movementChoices),
+                                  'ghostMovementChoices': sum(movementChoices),
+                                  'messageDecisionFrames': sum(bool(row['messageReady']) for row in rows)}
+                for name, count in episodeMetrics.items():
+                    self.metrics[name] += count
                 self.history.append({'episode': episode, 'mazeIndex': config.mazeIndex, **asdict(info),
-                                     'teamScoreSeconds': sum(rewards) * 10})
+                                     'teamScoreSeconds': sum(rewards) * 10,
+                                     **episodeMetrics,
+                                     'episodeWallSeconds': time.perf_counter() - started})
             finally:
                 environment.close()
             if (episode + 1) % self.config.batchEpisodes == 0 or episode + 1 == self.config.episodes:
@@ -212,4 +232,5 @@ class CommunicationPPOTrainer:
             'discount': 1.0, 'returnScaleSeconds': 10.0,
             'demonstrationAssisted': self.config.demonstrationEpisodes > 0,
             'communicationEnabled': self.config.communication,
+            'trainingMetrics': dict(self.metrics),
             'messageSemantics': ['cover exit A', 'cover exit B', 'no reservation']})

@@ -1,119 +1,99 @@
-# COMP-4900-FInalProject
+# Cooperative Ghost Learning and Adaptive Opponent Training in Multi-Agent Pac-Man
 
-The new Pac-Man-only time-objective Deep RL experiment is documented in
-[PacmanTimeLearning](Docs/PacmanTimeLearning.md). It retains the existing baselines,
-ghost policies and game mechanics. In an activated Python 3.11 environment:
+## Version 2 research
+
+**Does training Pac-Man against a learned cooperative ghost team improve its escape performance compared with equal-budget training against a fixed, rule-based ghost team?**
+
+The mandatory experiment is **G1 → P1 versus P1-Control**. Learn four silent, shared-reward ghosts against frozen time-trained P0; freeze G1; compare Pac-Man adaptation against G1 with identical-start, equal-budget training against a rule-coordinated team. Ghosts optimize delay without elimination. Pac-Man minimizes escape time and may sacrifice spare lives.
+
+Start with [AGENTS.md](AGENTS.md), [pickuphere.MD](pickuphere.MD) and [Docs/Version2Research.md](Docs/Version2Research.md). Professor approval of the pivot from the communication-focused PPD is **pending**. Small engineering checks are authorized; substantial training needs a protocol, budget and explicit approval.
+
+## Existing versus new
+
+| Status | Component |
+|---|---|
+| Existing infrastructure | Two-exit environment, two mazes/seven exit pairs, five lives, legal movement, captures/respawns, portals, seeded resets and optional rendering. |
+| Historical models | Heuristic, junction-DQN, planning-assisted and three time-trained Double DQN Pac-Man policies; random, pursuit, coordinated, linear learned and neural ghost teams. |
+| Verified V2 infrastructure | Zero-demo silent ghost PPO against the time-trained policy, correct episode resets, explicit freezing, choice/frame/update metrics and integration smoke. |
+| Verified V2 API building blocks | Specified frozen silent ghost checkpoints during Pac-Man training, identical policy-only initialization with copied target and fresh optimizer/replay/counters. |
+| Planned | Measured G1 learning pilot, validated cooperation metrics, fixed-interaction/fixed-update P1/control runner, held-out comparisons and a separate capture-penalty sweep. |
+
+No completed V2 learned strategy, P1 advantage, or instructor approval follows from the smoke test.
+
+## Setup and tests
+
+Use the `v2-research` branch. Inspect status and refs before switching an existing worktree; do not force checkout over local work. For a fresh checkout:
 
 ```sh
-python -m Tools.PreservePacmanTimeBaselines
-python -m Tools.TrainPacmanTime --episodes 100 --output Artifacts/PacmanTimeRuns/PilotSeed21000
+git clone --branch v2-research https://github.com/frankdso/COMP-4900-FInalProject.git
 ```
 
-Use a new output directory for every run. Local checkpoints and comparisons are
-Git-ignored. Development results do not establish superiority; frozen, matched
-held-out evaluation is a separate step.
+Use Python 3.11; create environments locally. [requirements.txt](requirements.txt) contains platform-aware PyTorch pins.
 
-[Three successful replay examples](Docs/PacmanSuccessfulCases.html) are included
-as a self-contained HTML gallery. Download/open it in a browser to play the clips.
-These selected successes do not establish overall superiority; all three final
-training seeds failed the improvement gate. See the full results in the learning
-documentation.
-
-The playable Pac-Man baseline is in `Game/`.
-
-The new two-exit environment spike is in `Source/Environment/`. It runs without a window and accepts actions for Pac-Man and all four ghosts. See [environment rules and API](Docs/EnvironmentSpecification.md).
-
-From the repository root in PowerShell:
+Windows with the existing conda environment:
 
 ```powershell
-.\.venv\Scripts\python.exe -m Tools.RunEnvironmentSpike --episodes 10 --seed 42
-.\.venv\Scripts\python.exe -m Tools.RunEnvironmentSpike --episodes 1 --render
+conda activate comp4900
+python -m pip install -r requirements.txt
+python -m unittest discover -s Tests -p "Test*.py"
 ```
 
-On macOS with the virtual environment activated:
-
-```bash
-python -m Tools.RunEnvironmentSpike --episodes 10 --seed 42
-python -m Tools.RunEnvironmentSpike --episodes 1 --render
-```
-
-The viewer runs automatic heuristic Pac-Man against random legal ghosts. Each episode samples two exits and stops on escape, final-life loss, or timeout. This tests the environment; it does not train a model. Add `--no-ghosts` to check solo navigation or `--output Artifacts/SpikeResults.json` to record results.
-
-The following commands launch the older single-exit keyboard demo:
-
-From the repository root in PowerShell:
+Windows venv alternative:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install pygame==2.6.1 numpy==2.4.6
-Set-Location Game
-..\.venv\Scripts\python.exe run.py
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover -s Tests -p "Test*.py"
 ```
 
-Press Space to start or pause. Use the arrow keys to move.
+macOS:
 
-Reach the gap in the top outer wall to immediately start the next round. Pellets, power pellets, fruit bonuses, and score collection are disabled. The HUD shows active round time and round number. Normal ghost collisions still cost a life; time is preserved across life-loss resets and excludes pauses and death animations.
-
-The game must run with `Game/` as the working directory because it loads assets using relative paths.
-
-On macOS, from the repository root (Python 3.11):
-
-```bash
-python3 -m venv .venv
+```sh
+python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install pygame==2.6.1 numpy==2.4.6
-cd Game
-python run.py
+python -m pip install -r requirements.txt
+python -m unittest discover -s Tests -p 'Test*.py'
 ```
 
-Run the automated scenarios from the repository root:
+The modified suite passed **90 tests** on Windows/conda Python3.11.18, torch2.5.1+cpu, NumPy2.4.6, Pygame2.6.1. Current V2 changes have not been runtime-tested on macOS; earlier macOS results are historical.
 
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s Tests -p 'Test*.py'
-```
+Check current documentation links, P0 identity and recorded test count with `python -m Tools.CheckVersion2Docs --check-help`. This is a consistency check, not empirical evidence of cooperation or adaptation.
 
-On macOS with the virtual environment activated, use `python -m unittest discover -s Tests -p 'Test*.py'`.
+## Short G1 smoke test — not a learning experiment
 
-Reward-design checks (inside your activated virtual environment on Windows or macOS):
+Run from the repository root with the environment activated:
 
 ```sh
-python -m Tools.RunRewardSpike
+python -m Tools.SmokeGhostV2 --pacman Artifacts/PacmanTimeRuns/PilotV3Seed21000/FinalPacman.pt --output Artifacts/VisualTests/GhostV2SmokeLocal --episodes 2 --max-steps 30
 ```
 
-See `Docs/EnvironmentSpecification.md` for the terminal reward objective and its limitations. This spike checks incentives; it does not train agents.
+Choose a new output directory each time. Outputs are `SmokeReport.json`, `GhostSmoke.pt` and `SmokeSource.zip`. Inspect actor/critic changes, unchanged sender/P0, finite-parameter/reload checks, source hashes and `metrics`. These ignored local outputs are not in a fresh clone.
 
-Matched baseline evaluation (600 total episodes by default):
+The verified November14 smoke used60 frames,6 movement-choice frames,10 individual ghost choices and6 optimizer updates. Actor and critic changed; sender and P0 did not; no teacher data was collected. This establishes pipeline execution, not learned cooperation. Git provenance uses only a command-local trust exception for this repository; no global Git trust setting changes.
+
+## P0 and next work
+
+P0 is time-trained seed21000, `time-objective-double-dqn-v1`, not the planning-assisted family. [P0Version2.json](Docs/P0Version2.json) records all three candidates, metadata, hashes and limitations. Selection retains the previously declared first seed rather than picking the strongest consumed test result. Training was demonstration-assisted; deployment has no planner/safety override. It is not proven optimal.
+
+The [first G1 learning pilot](Docs/Experiments/G1TeacherFreePilot.json) is **proposed, not launched**. A bounded runner with scheduled development checkpoints still needs implementation/verification after protocol approval. The smoke tool is not that experiment runner. Do not launch historical `TrainCommunicatingGhosts` defaults: they enable teacher assistance and messages.
+
+The Pac-Man frozen-opponent and initialization API is verified, but the historical `Tools.TrainPacmanTime` CLI does not expose it yet. It is not a ready P1 experiment command. Equal120-frame integration checks produced9 vs10 DQN updates because the update clock is decision-based. A fair paired runner must match interactions and learning updates, not just episodes. No exact P0 `.Training.pt` exists locally; any paired start is a fresh-state weight-only warm-start.
+
+## Environment checks and historical evidence
 
 ```sh
-python -m Tools.RunBaselineEvaluation --episodes 200
+python -m Tools.RunEnvironmentSpike --episodes 2 --seed 42 --output Artifacts/VisualTests/V2EnvironmentLocal.json
+python -m Tools.RunRewardSpike --output Artifacts/VisualTests/V2RewardLocal.json
 ```
 
-See [baseline evaluation](Docs/BaselineEvaluation.md) for Windows/macOS commands, metrics, reproducibility, and larger suites.
+These commands were checked. The spike uses heuristic Pac-Man, not P0; the reward spike tests historical terminal scores. Add `--render` to the environment spike for a window. `Game/` remains a legacy single-exit keyboard demo, separate from the research environment.
 
-First shared-policy ghost-learning experiment:
+- [Environment rules](Docs/EnvironmentSpecification.md)
+- [Historical communication study](Docs/CommunicationMilestone.md)
+- [Historical time-objective/navigation study](Docs/PacmanTimeLearning.md)
+- [Original qualification](Artifacts/PacmanTimeRuns/V3Qualification.md)
+- [Current verification](Docs/Version2Verification.json)
+- [Documentation audit](Docs/Version2Research.md#documentation-reconciliation-audit)
+- [Previous README, preserved verbatim](Docs/History/README.PreV2.20261114.txt)
 
-```sh
-python -m Tools.TrainGhostSpike --episodes 1000 --eval-episodes 200
-```
-
-See [ghost learning spike](Docs/GhostLearningSpike.md) for the frozen opponent, algorithm, checkpoint files, evaluation and limitations.
-
-Watch the saved learned ghosts (opens the game window):
-
-```sh
-python -m Tools.ReplayGhostPolicy
-```
-
-The first experiment trained for1,000 episodes and evaluated four policies over4,000 separate-seed rounds. Recorded results and limitations are in [GhostLearningSpike.md](Docs/GhostLearningSpike.md).
-
-Replicate ghost learning across independent training seeds:
-
-```sh
-python -m Tools.RunGhostReplication
-```
-
-See [replication protocol](Docs/GhostReplication.md) for seed settings, worker processes, behavior measurements and result interpretation.
-
-The next controlled feature experiment is documented in [RouteGhostExperiment](Docs/RouteGhostExperiment.md); run `python -m Tools.RunRouteGhostExperiment` from an activated local virtual environment. [CourseConcepts](Docs/CourseConcepts.md) connects the current implementation to the supplied MARL lectures. [PacmanDQNAssessment](Docs/PacmanDQNAssessment.md) explains why the external DQN repository is a useful reference for a future learned escaping Pac-Man, rather than a compatible checkpoint for the current environment.
-
-The [communication milestone](Docs/CommunicationMilestone.md) documents the capture-cost comparison, demonstration-assisted Double DQN opponent, shared neural movement/message actors, centralized critic and PPO controls. Install `requirements.txt` for these neural experiments. Qualification and communication results are recorded separately from infrastructure smoke checks; the historical replay above still uses its original checkpoint.
+Historical local audits, campus handoffs, design PDFs and result files are retained. Some are untracked/ignored and unavailable in a clone. They are not current experiment authorization.

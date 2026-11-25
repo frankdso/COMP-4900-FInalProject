@@ -1,0 +1,182 @@
+COMP 4900 VERSION 2 TAKEOVER PROMPT -- 2026-11-24
+
+You are taking over an existing Carleton University MARL research project.
+Inspect the repository before making claims or changes. Preserve existing work.
+Repository: https://github.com/frankdso/COMP-4900-FInalProject
+Development branch: v2-research. Inspect current refs/upstream and open PRs;
+do not assume this branch has been merged into main.
+Francis D Souza leads ghost learning, experiments, integration and documentation.
+Khush Golani leads Pac-Man adaptation. Work must not depend on his availability.
+
+READ FIRST, IN ORDER
+1. Root brain.MD if present (ignored local context, not shared authorization).
+2. AGENTS.md, including engineering, cross-platform and Git safety rules.
+3. Docs/Version2Research.md -- authoritative current research specification.
+4. pickuphere.MD -- engineering handoff; distinguish dated observations.
+5. Docs/P0Version2.json and Docs/Version2Verification.json.
+6. Docs/Experiments/G1TeacherFreePilot.json.
+7. README.md, Docs/EnvironmentSpecification.md and relevant tests/source.
+Historical communication/navigation documentation does not override V2.
+
+WHAT WE ARE BUILDING AND WHY WE PIVOTED
+Four cooperative ghosts learn to delay Pac-Man reaching either of two exits,
+without making final-life elimination their objective. This is an adapted
+exit-navigation environment, not ordinary pellet-clearing Pac-Man.
+
+Original submitted proposal: communicating versus silent ghost teams against
+frozen Pac-Man, with a handwritten teacher and predefined exit intentions.
+Professor feedback questioned teacher-derived behavior being called discovery,
+communication adding information under full visibility, capture incentives,
+frame-level credit assignment, provenance, and experimental controls.
+
+We briefly considered P0 -> G1 -> P1 -> G2 alternating adaptation, plus possible
+power pellets. We narrowed it to avoid dependent learning stages, confounded
+claims, excessive training and an unfinished study.
+
+CURRENT QUESTION:
+Does training Pac-Man against a learned cooperative ghost team improve its
+escape performance compared with equal-budget training against a fixed,
+rule-based ghost team?
+
+MANDATORY EXPERIMENT: G1 -> P1 versus P1-Control.
+- P0: existing frozen, provenance-checked time-trained Pac-Man.
+- G1: teacher-free, communication-free shared-reward ghost PPO against P0.
+- Freeze G1 after verification.
+- P1: Pac-Man initialized from P0 and trained against frozen G1.
+- P1-Control: identical initialization and matched training budgets, trained
+  against predeclared rule-based CoordinatedGhostTeam.
+- Evaluate BOTH Pac-Man policies against BOTH opponents on matched cases.
+Supporting question: does G1 develop useful cooperative behavior? Four ghosts,
+higher reward or one attractive replay alone do not establish cooperation.
+Professor approval of this pivot remains pending unless new evidence confirms it.
+No mandatory G2, explicit messaging, pellets, new mazes, recurrent policies,
+partial observations, forced defender roles or endless self-play.
+
+ENVIRONMENT AND REWARDS
+Two existing mazes, seven maze/exit configurations, two exits sampled at reset
+and fixed during the round/respawns, five lives, 30 simulation frames/second,
+120-second horizon. Side tunnels are intentional. Environment owns movement
+legality, captures and termination. Do not change mechanics during the pilot.
+Ghost score: escape T - lambda*C; alive timeout H - lambda*C;
+final-life elimination -lambda*C. Main lambda=2 seconds. A separate future
+2/5/10-second sensitivity study must not contaminate the main comparison.
+Pac-Man score: successful escape -T; timeout/elimination -2H. Nonfinal captures
+have no additional task-score cost. Older life-preservation priorities are
+superseded. Training scaling/shaping is distinct from evaluation task score.
+
+P0 IDENTITY -- VERIFY BYTES BEFORE USE
+Artifacts/PacmanTimeRuns/PilotV3Seed21000/FinalPacman.pt
+SHA-256: b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548
+Version: time-objective-double-dqn-v1.
+100 candidate features -> 128 ReLU -> 128 ReLU -> 1 Q-value.
+Neural deployment with engineered features; no planning/safety override.
+Training was demonstration-assisted: 72 demonstrations, 2500 warm-start updates,
+500 RL episodes and a mixed opponent population. Do not call P0 teacher-free.
+Selection preserves the declared first seed, not retrospective best-test choice.
+All three historical final models failed their original replacement gate;
+this P0 has limitations and is not claimed optimal. See provenance JSON.
+Only policy weights are available: future paired training is a matched fresh-state
+warm-start, not exact continuation of missing replay/optimizer/RNG states.
+Do not substitute the older planning-assisted Pac-Man family silently.
+
+VERIFIED ENGINEERING STATUS
+Remote V2 foundation was 6be2e6b6b067d7877b2e8f52665a28fa8d1303dc.
+This handoff accompanies additional engineering/docs work on v2-research.
+Fetch/read actual HEAD rather than assuming the foundation is still branch tip.
+On 2026-11-24, the full suite passed: 90 tests in 21.882 seconds.
+python -m unittest discover -s Tests -p "Test*.py"
+python -m Tools.CheckVersion2Docs --check-help
+Both commands passed. Windows Python 3.11.18/Pygame 2.6.1; Mac execution has not
+been verified in this session. Preserve Windows/macOS portability.
+
+Historical November 14 short smoke passed: two episodes of 30 frames, actor and
+critic changed, sender unchanged, no demonstrations, finite parameters, checkpoint
+reload, P0 bytes and in-memory weights unchanged. 60 frames, 6 choice frames,
+10 individual ghost choices, 6 optimizer updates. This is infrastructure evidence,
+NOT evidence of learned cooperation or a completed G1 experiment.
+Underlying smoke outputs/source archives are ignored local artifacts, not promised
+to exist on a new checkout. Compact verification is tracked in documentation.
+
+IMPLEMENTATION MAP
+Source/Training/CommunicationPPOTrainer.py: shared movement actor, centralized
+critic, joint PPO/GAE; supports zero demonstrations, time-P0 loading/reset,
+frozen P0 and frame/choice/update accounting. Historical defaults still enable
+teacher/messages, so explicitly disable both. Not the older REINFORCE GhostTrainer.
+Source/Policies/CommunicatingGhostTeam.py: compatibility sender remains, but
+silent actor/critic receive constant no-reservation features; sender probabilities
+are excluded from training. Always explicitly load G1 in silent mode.
+Tools/SmokeGhostV2.py: short infrastructure verification with hashes/source audit.
+Tests/TestCommunication.py: teacher bypass, silent invariance, frozen/reset P0,
+reward identity for all outcomes and capture costs.
+Source/Evaluation/PacmanTimeEvaluation.py: frozenLearned opponent factory loads
+specified ghost checkpoint silently, eval mode and gradients disabled.
+Source/Training/PacmanTimeTrainer.py: frozenGhostCheckpoint configuration and
+initializeFromPolicyCheckpoint for fresh-state matched initialization.
+Tests/TestVersion2Integration.py: frozen opponent, warm-start, actual DQN updates,
+checkpoint identities and rejection cases.
+Tools/CheckVersion2Docs.py: current question, links, P0 hash, paths, suite count,
+pilot scope checks. Its proposed-status assertion needs an honest update when
+the pilot advances; do not change history to satisfy the checker.
+
+P1 IS NOT READY TO CLAIM AS A CONTROLLED EXPERIMENT
+The new APIs were tested with an OLD teacher-assisted ghost checkpoint, not G1.
+Equal 120-frame integration arms produced 9 versus 10 DQN updates because the
+update clock follows policy decisions. A paired runner must match interaction,
+update and exploration budgets, handle partial episodes correctly and record
+both checkpoint hashes. Historical CLI does not expose all new APIs.
+Do not start adaptation training before G1 review and a fair paired protocol.
+
+NEXT TASK: FIRST CONTROLLED G1 PILOT, NOT A LARGE SWEEP
+The human explicitly requested this bounded pilot in chat, but it has NOT run.
+The JSON still records its original proposed/pending status; reconcile it with
+that explicit authorization while preserving the original proposal as provenance.
+First inspect current code/configuration, rerun verification, verify exact P0 hash
+and demonstrate no overlap between the 28 development cases and training cases.
+Development seed 119000000 is within the training RNG's possible range: different
+labels/seeds alone do not prove scenario disjointness. Record actual case identity
+and define/test exclusion without silently changing algorithm/reward/opponent.
+
+Implement/test the smallest bounded runner; none was verified as of this handoff.
+Existing trainer callback is every 100 episodes, so scheduled evaluations need
+explicit support. Follow Docs/Experiments/G1TeacherFreePilot.json:
+- training seed 18001; frozen P0 above; lambda2; zero teacher/demo updates;
+  communication=False; unchanged PPO configuration in JSON.
+- Save initial checkpoint and evaluate episode 0 BEFORE training.
+- Stop at FIRST of 100 episodes, 360,000 simulation frames or 30 minutes wall time.
+  Enforce wall time during work, including evaluation; preserve progress on stop.
+- Evaluate checkpoints 25, 50 and 100 if reached, using the SAME 28 development
+  cases and identical scenario seeds as random, pursuit and coordinated references.
+- Record score, successful escape time with success counts, escape/capture/final
+  elimination/timeout rates, meaningful movement-choice density, PPO updates,
+  runtime, all cases/configs/hashes and interruptions. No final-test selection.
+- New output directory only. Preserve initial/intermediate/interrupted checkpoints.
+- Report per-checkpoint changes versus own initial policy, paired uncertainty,
+  both mazes and references. The proposed practical threshold is +0.5 seconds
+  mean penalized delay with no increase in elimination; uncertain differences
+  remain inconclusive. A one-seed feasibility pilot is not a final study.
+- If poor, diagnose choice density, gradients, exploration, GAE, features and
+  opponent difficulty. Frame-level GAE's roughly 1.67-second decay scale is an
+  unresolved concern. Do not alter algorithm or reward inside this pilot.
+- No multi-seed sweep, teacher fallback, P1/P1-Control or G2 until human review.
+  Teacher fallback requires a separate approved teacher/imitation/PPO comparison.
+
+PRESERVATION, DOCUMENTATION AND DATES
+Historical docs are retained under Docs/History and marked historical elsewhere.
+Do not edit old scores, checkpoints, source-protection manifests or reported runs.
+Private/untracked audits, campus handoff evidence, preliminary LaTeX design and
+toolchain binaries were deliberately excluded from this PR. Do not delete/stage
+them wholesale. Never reset --hard, clean, force checkout or force-push.
+No large training was run as part of publishing this handoff.
+AI assisted implementation; automated checks do not constitute human code review.
+The Nov15 feasibility and Nov23 scope-cut dates have passed as of this handoff;
+do not imply those milestones were met. Dec6 defence deadline was team-supplied;
+verify the final-report deadline and actual professor approval.
+
+REFERENCES (previously inaccessible; do not claim to have read them)
+Central log: https://docs.google.com/document/d/1RYip01l11TRF7lUNS8pFX4pwpGKc112yQmWT9ZRTP1U/edit
+Earlier handoff: https://docs.google.com/document/d/1dNVX0tZyZlLnitfXe6h5Knb8MzlF55pbScOC11oSMIk/edit
+Defence script: https://docs.google.com/document/d/1-ONx5FIri6tNPL97n3ckjecmKWQkksD4arJinuyVah8/edit
+
+Start by reporting actual branch/worktree/test/config/P0 status and the remaining
+pilot-runner gaps. Then complete authorized small engineering steps and the
+bounded pilot, preserving failures and reporting what the evidence supports.

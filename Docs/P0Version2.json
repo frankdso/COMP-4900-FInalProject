@@ -1,0 +1,203 @@
+{
+  "selectedSeed": 21000,
+  "selectionRationale": "Previously declared first seed of the three-seed time-objective family; retain that identity rather than rank/select a best seed using consumed test suites. All candidates are documented, none passed the historical replacement gate.",
+  "candidateInventory": {
+    "21000": {
+      "checkpoint": "Artifacts/PacmanTimeRuns/PilotV3Seed21000/FinalPacman.pt",
+      "sha256": "b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548",
+      "policyVersion": "time-objective-double-dqn-v1",
+      "metadata": {
+        "config": {
+          "seed": 21000,
+          "episodes": 500,
+          "demonstrationEpisodes": 72,
+          "warmStartUpdates": 2500,
+          "maxEpisodeSteps": 3600,
+          "decisionSteps": 3,
+          "returnDecisions": 32,
+          "learningRate": 5e-05,
+          "batchSize": 64,
+          "replayCapacity": 50000,
+          "trainEveryDecisions": 4,
+          "targetEveryUpdates": 200,
+          "epsilonStart": 0.08,
+          "epsilonEnd": 0.02,
+          "rewardScale": 10.0,
+          "potentialWeight": 1.0,
+          "imitationWeight": 0.1,
+          "demonstrationReplayFraction": 0.25,
+          "curriculumFraction": 0.25,
+          "checkpointEveryEpisodes": 100,
+          "device": "cpu",
+          "opponents": [
+            "solo",
+            "random",
+            "pursuit",
+            "coordinated",
+            "communicating12000",
+            "communicating12001"
+          ]
+        },
+        "episodes": 500,
+        "updates": 24036,
+        "steps": 300031,
+        "discount": 1.0,
+        "control": "Learned nodes and corridor decisions; no safety override",
+        "reward": "negative escape seconds; failure fixed negative twice horizon; potential shaping"
+      },
+      "recordedSourceCommit": "52215e7d0890e53757aef039cabcc56fcaaa26ba",
+      "sourceManifest": "Artifacts/PacmanTimeRuns/PilotV3Seed21000/Plan.json",
+      "publishedQualificationEscapes": 485,
+      "publishedQualificationEpisodes": 504,
+      "allWeightsFinite": true,
+      "publishedHashMatches": true
+    },
+    "21001": {
+      "checkpoint": "Artifacts/PacmanTimeRuns/PilotV3Seed21001/FinalPacman.pt",
+      "sha256": "726dab13b148840c82c398108c59fe1c3d728e6f12f96cc1d6a7a4267b7d1afa",
+      "policyVersion": "time-objective-double-dqn-v1",
+      "metadata": {
+        "config": {
+          "seed": 21001,
+          "episodes": 500,
+          "demonstrationEpisodes": 72,
+          "warmStartUpdates": 2500,
+          "maxEpisodeSteps": 3600,
+          "decisionSteps": 3,
+          "returnDecisions": 32,
+          "learningRate": 5e-05,
+          "batchSize": 64,
+          "replayCapacity": 50000,
+          "trainEveryDecisions": 4,
+          "targetEveryUpdates": 200,
+          "epsilonStart": 0.08,
+          "epsilonEnd": 0.02,
+          "rewardScale": 10.0,
+          "potentialWeight": 1.0,
+          "imitationWeight": 0.1,
+          "demonstrationReplayFraction": 0.25,
+          "curriculumFraction": 0.25,
+          "checkpointEveryEpisodes": 100,
+          "device": "cpu",
+          "opponents": [
+            "solo",
+            "random",
+            "pursuit",
+            "coordinated",
+            "communicating12000",
+            "communicating12001"
+          ]
+        },
+        "episodes": 500,
+        "updates": 24034,
+        "steps": 304568,
+        "discount": 1.0,
+        "control": "Learned nodes and corridor decisions; no safety override",
+        "reward": "negative escape seconds; failure fixed negative twice horizon; potential shaping"
+      },
+      "recordedSourceCommit": "52215e7d0890e53757aef039cabcc56fcaaa26ba",
+      "sourceManifest": "Artifacts/PacmanTimeRuns/PilotV3Seed21001/Plan.json",
+      "publishedQualificationEscapes": 485,
+      "publishedQualificationEpisodes": 504,
+      "allWeightsFinite": true,
+      "publishedHashMatches": true
+    },
+    "21002": {
+      "checkpoint": "Artifacts/PacmanTimeRuns/PilotV3Seed21002/FinalPacman.pt",
+      "sha256": "b9ede41d26d67394ab6e2743c0393d97dd2d894ada9d16d5d594262a6f219872",
+      "policyVersion": "time-objective-double-dqn-v1",
+      "metadata": {
+        "config": {
+          "seed": 21002,
+          "episodes": 500,
+          "demonstrationEpisodes": 72,
+          "warmStartUpdates": 2500,
+          "maxEpisodeSteps": 3600,
+          "decisionSteps": 3,
+          "returnDecisions": 32,
+          "learningRate": 5e-05,
+          "batchSize": 64,
+          "replayCapacity": 50000,
+          "trainEveryDecisions": 4,
+          "targetEveryUpdates": 200,
+          "epsilonStart": 0.08,
+          "epsilonEnd": 0.02,
+          "rewardScale": 10.0,
+          "potentialWeight": 1.0,
+          "imitationWeight": 0.1,
+          "demonstrationReplayFraction": 0.25,
+          "curriculumFraction": 0.25,
+          "checkpointEveryEpisodes": 100,
+          "device": "cpu",
+          "opponents": [
+            "solo",
+            "random",
+            "pursuit",
+            "coordinated",
+            "communicating12000",
+            "communicating12001"
+          ]
+        },
+        "episodes": 500,
+        "updates": 23843,
+        "steps": 299583,
+        "discount": 1.0,
+        "control": "Learned nodes and corridor decisions; no safety override",
+        "reward": "negative escape seconds; failure fixed negative twice horizon; potential shaping"
+      },
+      "recordedSourceCommit": "52215e7d0890e53757aef039cabcc56fcaaa26ba",
+      "sourceManifest": "Artifacts/PacmanTimeRuns/PilotV3Seed21002/Plan.json",
+      "publishedQualificationEscapes": 435,
+      "publishedQualificationEpisodes": 504,
+      "allWeightsFinite": true,
+      "publishedHashMatches": true
+    }
+  },
+  "family": "time-objective-double-dqn-v1",
+  "architecture": "100 candidate-action features -> 128 ReLU -> 128 ReLU -> 1 Q value; five legal candidates",
+  "deployment": "All movement choices use network values and fixed legal/decision-interval control. No planner or safety override. Demonstration-assisted training and engineered geometry features must still be disclosed.",
+  "policyOnly": true,
+  "exactTrainingStatesPresent": false,
+  "warmStartRule": "P1 and control must start with identical online weights, copied target, fresh optimizer/replay/RNG/counters, zero demonstration/navigation stages; not exact training continuation.",
+  "legalAndDeterminismChecks": [
+    {
+      "mazeIndex": 0,
+      "case": {
+        "episodeId": 0,
+        "mazeIndex": 0,
+        "environmentSeed": 118000006,
+        "ghostSeed": 119000000,
+        "exitColumns": [
+          6,
+          15
+        ]
+      },
+      "deterministicRepeatedEvaluation": true,
+      "steps": 120,
+      "scope": "legal-action/frozen-policy check only, not performance qualification"
+    },
+    {
+      "mazeIndex": 1,
+      "case": {
+        "episodeId": 1,
+        "mazeIndex": 1,
+        "environmentSeed": 118000006,
+        "ghostSeed": 119000001,
+        "exitColumns": [
+          6,
+          18
+        ]
+      },
+      "deterministicRepeatedEvaluation": true,
+      "steps": 120,
+      "scope": "legal-action/frozen-policy check only, not performance qualification"
+    }
+  ],
+  "weightsUnchanged": true,
+  "limitations": [
+    "No candidate proven optimal.",
+    "P0 learned against random, pursuit, coordinated, and two historical communicating teams, plus solo.",
+    "Weaknesses include captures, waiting and placement-specific failures.",
+    "Original source commit alone omits uncommitted training sources; consult Plan workingTreeSources."
+  ]
+}

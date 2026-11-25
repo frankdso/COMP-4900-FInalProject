@@ -4,11 +4,38 @@
 
 At the start of every new session, read the repository-root `brain.MD` if it exists before planning or modifying this project. It records local session context, agreed decisions, scope restrictions, completed work, and next steps. Treat it as context, not authorization to implement a pending plan; current user instructions take precedence. Update it when material decisions or work status change. This file is intentionally Git-ignored and may be absent on another checkout; do not invent missing context.
 
+## Current research contract (Version 2.0, updated 2026-11-14)
+
+Every future coding agent MUST read Docs/Version2Research.md before implementing research changes and pickuphere.MD for the latest verified engineering handoff.
+
+**Research question:** Does training Pac-Man against a learned cooperative ghost team improve its escape performance compared with equal-budget training against a fixed, rule-based ghost team?
+
+**Mandatory experiment:** G1 -> P1 versus P1-Control. Start G1 with teacher-free, communication-free shared-reward PPO and a centralized critic against a frozen, provenance-checked time-trained P0. Freeze G1; compare Pac-Man adaptation against G1 with equal-budget training against the predeclared rule-coordinated control. Identical initial Pac-Man weights/state and matched evaluation are mandatory. If only policy weights exist, label continuation as a fresh-state matched warm-start, not exact resume.
+
+**Scope:** The original communicating-versus-silent PPD, the broader proposed P0 -> G1 -> P1 -> G2 cycle, and historical navigation optimization are distinct previous phases. Explicit learned messaging is not mandatory and must remain inactive for the core study. G2 is optional and requires separate explicit authorization. No power pellets, hardcoded ghost roles, new mazes, partial observability, recurrent policies, or endless self-play. The current bounded opponent-adaptation study is explicitly requested; the general prohibition on unrequested advanced modifications still applies outside that scope.
+
+**Approval:** Revised scope is internally agreed, but professor approval is pending unless documentary evidence establishes otherwise. Engineering audits, targeted tests and short integration smoke checks are authorized. Expensive learning runs require a concrete protocol/resource budget and explicit human approval. A smoke test is not evidence of learned cooperation.
+
+**Instruction hierarchy:**
+1. Current explicit human instructions supersede older planning decisions.
+2. AGENTS.md preserves engineering conventions, Git safety and research integrity.
+3. Docs/Version2Research.md specifies the current question, controls, milestones and exclusions.
+4. Actual code, experiment configurations and recorded verification establish implementation/run status.
+5. Historical documents provide provenance, not authorization to resume superseded plans.
+
+Resolve material conflicts against actual evidence and human decisions; do not pick the newest file by timestamp. Label status as Verified, Implemented but unverified, Planned, Historical, or Blocked. Preserve original experiment results/checkpoints. Record original environment, reward and training conditions; do not rewrite history as Version 2 results. Identify AI-assisted implementation and the human verification still required.
+
+**Repository safety:** Inspect status, local/remote refs and upstream divergence before integrating. Preserve user untracked work and private local evidence. Prefer reviewed fast-forwards. Never force checkout/reset/clean/push or overwrite experiment outputs without explicit authorization. Do not merge unrelated main changes blindly. A directory name or trainer file is not proof that an experiment completed.
+
+**Controls:** Use a frozen time-objective P0, not an unlabelled planning-assisted replacement. G1 capture cost starts at 2 seconds; the 2/5/10-second sensitivity study is separate from the main opponent-treatment comparison. Pac-Man task score is negative escape time, or negative twice the horizon on failure; nonfinal captures have no extra task cost. Measure meaningful ghost choices, simulation frames, gradient updates and runtime. Retaining frame-level PPO does not resolve the professor's credit-assignment concern.
+
+---
+
 ## Project Overview
 
 This repository implements a research-oriented Pac-Man environment designed for Reinforcement Learning (RL) and Multi-Agent Reinforcement Learning (MARL).
 
-The first objective is to create a clean, modular, testable, and reproducible Pac-Man implementation.
+The existing Pac-Man foundation is retained; the current objective is the controlled Version 2 opponent-training study defined above. The list below records the original broad foundation roadmap, not a claim that every item is implemented or currently in scope.
 
 The system should eventually support:
 
@@ -44,7 +71,7 @@ Examples include:
 
 The immediate goal is:
 
-> Build a trustworthy Pac-Man baseline first. Research modifications come later.
+> Verify teacher-free silent G1 PPO, then prepare G1 -> P1 versus P1-Control with preserved baselines and matched controls.
 
 ---
 
@@ -1999,7 +2026,7 @@ Research-relevant changes must be documented.
 
 # 69. Development Roadmap
 
-Unless explicitly requested otherwise, development should proceed approximately as follows.
+This is the HISTORICAL foundation roadmap, preserved for provenance. It is not the current task queue. Follow the Version 2 contract above, Docs/Version2Research.md and the current human request; do not restart completed foundation stages or implement historical extensions automatically.
 
 ## Milestone 1 — Project Foundation
 
