@@ -1,0 +1,29 @@
+[
+  {
+    "actorLoss": -0.005704635754227638,
+    "valueLoss": 0.012453080154955387,
+    "meanEntropy": 0.15212441980838776,
+    "unclippedGradientNorm": 0.35442349314689636,
+    "clipFraction": 0.0,
+    "activeSamples": 4,
+    "samples": 30
+  },
+  {
+    "actorLoss": -0.008744941093027592,
+    "valueLoss": 0.006599691696465015,
+    "meanEntropy": 0.15212060511112213,
+    "unclippedGradientNorm": 0.29648563265800476,
+    "clipFraction": 0.0,
+    "activeSamples": 4,
+    "samples": 30
+  },
+  {
+    "actorLoss": -0.011791369877755642,
+    "valueLoss": 0.0030696813482791185,
+    "meanEntropy": 0.15211480855941772,
+    "unclippedGradientNorm": 0.25604248046875,
+    "clipFraction": 0.0,
+    "activeSamples": 4,
+    "samples": 30
+  }
+]

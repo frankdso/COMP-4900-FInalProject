@@ -1,0 +1,14 @@
+{
+  "episodes": 318,
+  "metrics": {
+    "simulationFrames": 129548,
+    "movementChoiceFrames": 16534,
+    "ghostMovementChoices": 20647,
+    "messageDecisionFrames": 0,
+    "gradientUpdates": 3099,
+    "actorGradientUpdates": 3081,
+    "criticGradientUpdates": 3099
+  },
+  "wallSeconds": 856.2659999998286,
+  "checkpoint": "Episode318.pt"
+}

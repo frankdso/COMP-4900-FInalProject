@@ -63,7 +63,7 @@ class CoordinatedGhostTeam:
                 clearance = HeuristicPacmanPolicy.distanceToSegment((0, 0), start, end)
                 corridorClearance = HeuristicPacmanPolicy.distanceToSegment(pacman.position, actor.position, destination)
                 danger = 10 * max(0, 24 - clearance) + 2 * max(0, 32 - corridorClearance)
-                # Separation reduces clumping; contact avoidance discourages sacrifice.
+
                 return route.get(destination, 1792) + max(0, 32 - nearest) + danger
             actions.append(min(legal, key=cost))
         return actions

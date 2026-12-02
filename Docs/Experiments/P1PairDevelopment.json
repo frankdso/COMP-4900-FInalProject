@@ -1,0 +1,32 @@
+{
+  "trainingSeed": 22001,
+  "episodeSteps": 3600,
+  "p0": {
+    "checkpoint": "Artifacts/PacmanTimeRuns/PilotV3Seed21000/FinalPacman.pt",
+    "sha256": "b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548"
+  },
+  "g1": {
+    "checkpoint": "Pivot/Runs/G1LongerTrainingSeed18002/Episode300.pt",
+    "sha256": "2f452e6e6f0aa6984f824518451c35f02c5aca0ba1637a1b6fa8b0de08a8fdf5",
+    "selection": "Development candidate for its larger increase in first-event time with fewer eliminations across the two G1 seeds. See G1 budget check."
+  },
+  "purpose": "development",
+  "wallSeconds": 1800,
+  "schedule": {
+    "frames": 100000,
+    "firstUpdateFrame": 600,
+    "updateEveryFrames": 12
+  },
+  "evaluation": {
+    "cases": 28,
+    "seed": 119000000,
+    "purpose": "known development suite; keep final test separate"
+  },
+  "owner": "COMP 4900 Pac-Man MARL project",
+  "hypothesis": "Equal-budget adaptation against frozen G1 changes Pac-Man escape performance relative to adaptation against the coordinated rule-based team.",
+  "status": "development_evaluation_complete",
+  "comparison": "Report P1 minus P1-Control objective mean on each opponent and the equally weighted mean across opponents. Check escapes and paired successful times. Include both versus P0.",
+  "localRun": "Pivot/Runs/P1PairDevelopment22001",
+  "report": "Pivot/Reports/P1PairDevelopment22001/Evaluation.md",
+  "localEvaluationRun": "Pivot/Runs/P1PairDevelopment22001Evaluation"
+}

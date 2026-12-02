@@ -1,0 +1,34 @@
+{
+  "episodeId": 13,
+  "mazeIndex": 1,
+  "environmentSeed": 186260007,
+  "ghostSeed": 187260013,
+  "exitColumns": [
+    9,
+    18
+  ],
+  "opponent": "frozenLearned",
+  "seed": 186260007,
+  "outcome": "escaped",
+  "captures": 0,
+  "lifeLost": false,
+  "stepCount": 276,
+  "elapsedSeconds": 9.2,
+  "behavior": {
+    "traveledPixels": 830.0000000000028,
+    "stationarySteps": 21,
+    "reversals": 13,
+    "captureFreeSteps": 0
+  },
+  "exits": [
+    [
+      144,
+      48
+    ],
+    [
+      288,
+      48
+    ]
+  ],
+  "objectiveSeconds": -9.2
+}

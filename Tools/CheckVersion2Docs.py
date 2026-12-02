@@ -45,12 +45,14 @@ def checkCurrentGuidance(root: Path) -> list[str]:
             issues.append(f'Claimed component missing: {name}')
     verification = json.loads((root / 'Docs/Version2Verification.json').read_text(encoding='utf-8'))
     count = unittest.TestLoader().discover(str(root / 'Tests'), pattern='Test*.py').countTestCases()
-    if count != verification['fullSuite']['tests']:
+    if count != verification.get('currentSuite', verification['fullSuite'])['tests']:
         issues.append(f'Recorded suite count stale: recorded {verification["fullSuite"]["tests"]}, discovered {count}')
     proposal = json.loads((root / 'Docs/Experiments/G1TeacherFreePilot.json').read_text(encoding='utf-8'))
     if proposal['config']['communication'] or proposal['config']['demonstrationEpisodes'] or proposal['config']['demonstrationUpdates']:
         issues.append('Core pilot unexpectedly enables messages or demonstrations')
-    if proposal['status'] != 'proposed_not_launched_requires_human_approval_and_bounded_runner':
+    if proposal['status'] not in ('proposed_not_launched_requires_human_approval_and_bounded_runner',
+                                  'authorized_bounded_runner_validation_in_progress',
+                                  'pilot_completed_pending_human_review', 'pilot_interrupted_pending_human_review', 'pilot_running'):
         issues.append('Update this consistency check when pilot implementation/run status changes')
     return issues
 

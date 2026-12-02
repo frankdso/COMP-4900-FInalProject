@@ -1,0 +1,56 @@
+{
+  "experimentId": "Independent-Ghosts-Seed18003",
+  "status": "authorized",
+  "owner": "COMP 4900 Pac-Man MARL project",
+  "hypothesis": "A frozen ghost team trained only against a separately trained Pac-Man gives a new opponent for comparing the two saved adaptation pairs.",
+  "trainingPacman": {
+    "checkpoint": "Artifacts/PacmanTimeRuns/PilotV3Seed21001/FinalPacman.pt",
+    "sha256": "726dab13b148840c82c398108c59fe1c3d728e6f12f96cc1d6a7a4267b7d1afa",
+    "seed": 21001,
+    "policyFamily": "time-objective-double-dqn-v1",
+    "lineagePlan": "Artifacts/PacmanTimeRuns/PilotV3Seed21001/Plan.json",
+    "lineagePlanSha256": "1d0b8d0c690090d9046bfde529e463807e4959f58d1629b3617c796f88e895e9"
+  },
+  "reservedHoldout": {
+    "path": "Docs/Experiments/P1IndependentGhostTestSuite.json",
+    "sha256": "d84985b14fb53b70537ad9640fc7359d67b7e08cffc4a2ef4d82bb7f9943f7c5"
+  },
+  "config": {
+    "seed": 18003,
+    "episodes": 300,
+    "demonstrationEpisodes": 0,
+    "demonstrationUpdates": 0,
+    "communication": false,
+    "maxEpisodeSteps": 3600,
+    "capturePenaltySeconds": 2.0,
+    "batchEpisodes": 4,
+    "epochs": 3,
+    "minibatchSize": 128,
+    "learningRate": 0.0003,
+    "clipRatio": 0.2,
+    "gaeLambda": 0.98,
+    "entropyWeight": 0.005
+  },
+  "budget": {
+    "maximumTrainingFrames": 360000,
+    "expectedCpuMinutes": "Approximately 10?20 elapsed minutes per seed. Hard cap is 30 minutes per seed including evaluation.",
+    "wallLimitMinutesIncludingEvaluations": 30,
+    "workers": 1,
+    "torchThreads": 1,
+    "onLimit": "Save an interrupted, non-final run after a safe episode/update boundary; do not label a partial budget as completed."
+  },
+  "developmentEvaluation": {
+    "suiteSeed": 184260000,
+    "cases": 28,
+    "checkpointEpisodes": [
+      0,
+      100,
+      300
+    ],
+    "references": [],
+    "primaryMetric": "Paired score change and elimination rate against the training Pac-Man, with time before first capture or round end."
+  },
+  "outputDirectory": "Pivot/Runs/IndependentGhostTraining18003",
+  "checkpointSelection": "Fixed 300-episode endpoint if the run completes and the integrity checks pass. Report the development comparison regardless of its sign. Preserve interrupted work; no result-dependent fallback checkpoint.",
+  "approval": "User explicitly authorized training and testing after discussing a separate seed-21001 Pac-Man. Use the prior G1 fixed budget for comparable training."
+}

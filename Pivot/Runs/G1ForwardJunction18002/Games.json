@@ -1,0 +1,3357 @@
+[
+  {
+    "episodeId": 0,
+    "mazeIndex": 0,
+    "environmentSeed": 381527003,
+    "ghostSeed": 382527000,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 30,
+        "ghost": "clyde",
+        "from": "DOWN",
+        "to": "LEFT",
+        "base": {
+          "frames": 119,
+          "event": "escaped",
+          "pixels": 386.66666666666686,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ]
+          ],
+          "reversals": 0
+        },
+        "changed": {
+          "frames": 113,
+          "event": "capture",
+          "pixels": 369.33333333333354,
+          "nodes": [
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ]
+          ],
+          "reversals": 0
+        },
+        "extraFrames": -6,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 113,
+          "event": "capture",
+          "pixels": 369.33333333333354,
+          "nodes": [
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ]
+          ],
+          "reversals": 0
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 0,
+    "frames": 149
+  },
+  {
+    "episodeId": 1,
+    "mazeIndex": 1,
+    "environmentSeed": 381527002,
+    "ghostSeed": 382527001,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 35,
+        "ghost": "inky",
+        "from": "RIGHT",
+        "to": "LEFT",
+        "base": {
+          "frames": 261,
+          "event": "escaped",
+          "pixels": 847.3333333333359,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              112
+            ],
+            [
+              144,
+              112
+            ],
+            [
+              144,
+              160
+            ],
+            [
+              144,
+              224
+            ],
+            [
+              144,
+              288
+            ],
+            [
+              144,
+              320
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              416
+            ],
+            [
+              256,
+              320
+            ],
+            [
+              256,
+              368
+            ],
+            [
+              256,
+              416
+            ]
+          ],
+          "reversals": 10
+        },
+        "changed": {
+          "frames": 75,
+          "event": "capture",
+          "pixels": 240.66666666666788,
+          "nodes": [
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ]
+          ],
+          "reversals": 4
+        },
+        "extraFrames": -186,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 75,
+          "event": "capture",
+          "pixels": 240.66666666666788,
+          "nodes": [
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ]
+          ],
+          "reversals": 4
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 0,
+    "frames": 296
+  },
+  {
+    "episodeId": 2,
+    "mazeIndex": 0,
+    "environmentSeed": 381527000,
+    "ghostSeed": 382527002,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 30,
+        "ghost": "clyde",
+        "from": "DOWN",
+        "to": "LEFT",
+        "base": {
+          "frames": 119,
+          "event": "escaped",
+          "pixels": 386.66666666666686,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ]
+          ],
+          "reversals": 0
+        },
+        "changed": {
+          "frames": 119,
+          "event": "escaped",
+          "pixels": 386.66666666666686,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ]
+          ],
+          "reversals": 0
+        },
+        "extraFrames": 0,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 119,
+          "event": "escaped",
+          "pixels": 386.66666666666686,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ]
+          ],
+          "reversals": 0
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 0,
+    "frames": 149
+  },
+  {
+    "episodeId": 3,
+    "mazeIndex": 1,
+    "environmentSeed": 381527001,
+    "ghostSeed": 382527003,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 35,
+        "ghost": "inky",
+        "from": "RIGHT",
+        "to": "LEFT",
+        "base": {
+          "frames": 813,
+          "event": "capture",
+          "pixels": 2419.999999999998,
+          "nodes": [
+            [
+              144,
+              416
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ],
+            [
+              256,
+              320
+            ],
+            [
+              288,
+              224
+            ],
+            [
+              288,
+              288
+            ],
+            [
+              288,
+              320
+            ]
+          ],
+          "reversals": 195
+        },
+        "changed": {
+          "frames": 332,
+          "event": "capture",
+          "pixels": 1008.0000000000045,
+          "nodes": [
+            [
+              144,
+              112
+            ],
+            [
+              144,
+              160
+            ],
+            [
+              144,
+              224
+            ],
+            [
+              144,
+              288
+            ],
+            [
+              144,
+              320
+            ],
+            [
+              144,
+              416
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ]
+          ],
+          "reversals": 63
+        },
+        "extraFrames": -481,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 332,
+          "event": "capture",
+          "pixels": 1008.0000000000045,
+          "nodes": [
+            [
+              144,
+              112
+            ],
+            [
+              144,
+              160
+            ],
+            [
+              144,
+              224
+            ],
+            [
+              144,
+              288
+            ],
+            [
+              144,
+              320
+            ],
+            [
+              144,
+              416
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ]
+          ],
+          "reversals": 63
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 4,
+    "frames": 2345
+  },
+  {
+    "episodeId": 4,
+    "mazeIndex": 0,
+    "environmentSeed": 381527001,
+    "ghostSeed": 382527004,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 30,
+        "ghost": "clyde",
+        "from": "UP",
+        "to": "LEFT",
+        "base": {
+          "frames": 138,
+          "event": "capture",
+          "pixels": 449.99999999999983,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ],
+            [
+              144,
+              416
+            ]
+          ],
+          "reversals": 0
+        },
+        "changed": {
+          "frames": 138,
+          "event": "capture",
+          "pixels": 449.99999999999983,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ],
+            [
+              144,
+              416
+            ]
+          ],
+          "reversals": 0
+        },
+        "extraFrames": 0,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 138,
+          "event": "capture",
+          "pixels": 449.99999999999983,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ],
+            [
+              144,
+              416
+            ]
+          ],
+          "reversals": 0
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 2,
+    "frames": 548
+  },
+  {
+    "episodeId": 5,
+    "mazeIndex": 1,
+    "environmentSeed": 381527013,
+    "ghostSeed": 382527005,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 35,
+        "ghost": "inky",
+        "from": "RIGHT",
+        "to": "LEFT",
+        "base": {
+          "frames": 288,
+          "event": "capture",
+          "pixels": 900.0000000000036,
+          "nodes": [
+            [
+              64,
+              160
+            ],
+            [
+              64,
+              208
+            ],
+            [
+              96,
+              208
+            ],
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              288
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              144,
+              160
+            ],
+            [
+              144,
+              416
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ]
+          ],
+          "reversals": 27
+        },
+        "changed": {
+          "frames": 336,
+          "event": "escaped",
+          "pixels": 1050.000000000004,
+          "nodes": [
+            [
+              144,
+              64
+            ],
+            [
+              144,
+              112
+            ],
+            [
+              144,
+              160
+            ],
+            [
+              144,
+              224
+            ],
+            [
+              144,
+              288
+            ],
+            [
+              144,
+              320
+            ],
+            [
+              144,
+              416
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ],
+            [
+              256,
+              320
+            ]
+          ],
+          "reversals": 38
+        },
+        "extraFrames": 48,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 336,
+          "event": "escaped",
+          "pixels": 1050.000000000004,
+          "nodes": [
+            [
+              144,
+              64
+            ],
+            [
+              144,
+              112
+            ],
+            [
+              144,
+              160
+            ],
+            [
+              144,
+              224
+            ],
+            [
+              144,
+              288
+            ],
+            [
+              144,
+              320
+            ],
+            [
+              144,
+              416
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ],
+            [
+              256,
+              320
+            ]
+          ],
+          "reversals": 38
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 3,
+    "frames": 938
+  },
+  {
+    "episodeId": 6,
+    "mazeIndex": 0,
+    "environmentSeed": 381527009,
+    "ghostSeed": 382527006,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "extraFrames": 0,
+        "detour": false,
+        "shortening": false
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 1,
+    "frames": 200
+  },
+  {
+    "episodeId": 7,
+    "mazeIndex": 1,
+    "environmentSeed": 381527000,
+    "ghostSeed": 382527007,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 35,
+        "ghost": "inky",
+        "from": "RIGHT",
+        "to": "LEFT",
+        "base": {
+          "frames": 63,
+          "event": "capture",
+          "pixels": 205.333333333334,
+          "nodes": [
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              288
+            ],
+            [
+              96,
+              368
+            ]
+          ],
+          "reversals": 0
+        },
+        "changed": {
+          "frames": 63,
+          "event": "capture",
+          "pixels": 205.333333333334,
+          "nodes": [
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              288
+            ],
+            [
+              96,
+              368
+            ]
+          ],
+          "reversals": 0
+        },
+        "extraFrames": 0,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 63,
+          "event": "capture",
+          "pixels": 205.333333333334,
+          "nodes": [
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              288
+            ],
+            [
+              96,
+              368
+            ]
+          ],
+          "reversals": 0
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 1,
+    "frames": 233
+  },
+  {
+    "episodeId": 8,
+    "mazeIndex": 0,
+    "environmentSeed": 381527013,
+    "ghostSeed": 382527008,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 97,
+        "ghost": "blinky",
+        "from": "UP",
+        "to": "RIGHT",
+        "base": {
+          "frames": 41,
+          "event": "capture",
+          "pixels": 133.99999999999966,
+          "nodes": [
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ]
+          ],
+          "reversals": 0
+        },
+        "changed": {
+          "frames": 58,
+          "event": "escaped",
+          "pixels": 187.99999999999991,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ]
+          ],
+          "reversals": 0
+        },
+        "extraFrames": 17,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "RIGHT",
+        "arbitrary": {
+          "frames": 58,
+          "event": "escaped",
+          "pixels": 187.99999999999991,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ]
+          ],
+          "reversals": 0
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 1,
+    "frames": 403
+  },
+  {
+    "episodeId": 9,
+    "mazeIndex": 1,
+    "environmentSeed": 381527003,
+    "ghostSeed": 382527009,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 42,
+        "ghost": "blinky",
+        "from": "LEFT",
+        "to": "DOWN",
+        "base": {
+          "frames": 85,
+          "event": "capture",
+          "pixels": 277.33333333333405,
+          "nodes": [
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ],
+            [
+              256,
+              368
+            ],
+            [
+              256,
+              416
+            ]
+          ],
+          "reversals": 5
+        },
+        "changed": {
+          "frames": 40,
+          "event": "capture",
+          "pixels": 128.00000000000037,
+          "nodes": [
+            [
+              144,
+              320
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ]
+          ],
+          "reversals": 0
+        },
+        "extraFrames": -45,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "DOWN",
+        "arbitrary": {
+          "frames": 40,
+          "event": "capture",
+          "pixels": 128.00000000000037,
+          "nodes": [
+            [
+              144,
+              320
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ]
+          ],
+          "reversals": 0
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 3,
+    "frames": 824
+  },
+  {
+    "episodeId": 10,
+    "mazeIndex": 0,
+    "environmentSeed": 381527002,
+    "ghostSeed": 382527010,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 30,
+        "ghost": "clyde",
+        "from": "UP",
+        "to": "LEFT",
+        "base": {
+          "frames": 84,
+          "event": "capture",
+          "pixels": 270.00000000000085,
+          "nodes": [
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ],
+            [
+              144,
+              416
+            ],
+            [
+              192,
+              416
+            ]
+          ],
+          "reversals": 2
+        },
+        "changed": {
+          "frames": 152,
+          "event": "capture",
+          "pixels": 493.9999999999993,
+          "nodes": [
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ],
+            [
+              144,
+              416
+            ],
+            [
+              192,
+              416
+            ]
+          ],
+          "reversals": 3
+        },
+        "extraFrames": 68,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 152,
+          "event": "capture",
+          "pixels": 493.9999999999993,
+          "nodes": [
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ],
+            [
+              144,
+              416
+            ],
+            [
+              192,
+              416
+            ]
+          ],
+          "reversals": 3
+        }
+      }
+    ],
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 775
+  },
+  {
+    "episodeId": 11,
+    "mazeIndex": 1,
+    "environmentSeed": 381527004,
+    "ghostSeed": 382527011,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 55,
+        "ghost": "clyde",
+        "from": "RIGHT",
+        "to": "LEFT",
+        "base": {
+          "frames": 17,
+          "event": "capture",
+          "pixels": 54.66666666666694,
+          "nodes": [
+            [
+              176,
+              320
+            ]
+          ],
+          "reversals": 0
+        },
+        "changed": {
+          "frames": 109,
+          "event": "capture",
+          "pixels": 356.0000000000001,
+          "nodes": [
+            [
+              144,
+              224
+            ],
+            [
+              144,
+              288
+            ],
+            [
+              144,
+              320
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ]
+          ],
+          "reversals": 2
+        },
+        "extraFrames": 92,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 109,
+          "event": "capture",
+          "pixels": 356.0000000000001,
+          "nodes": [
+            [
+              144,
+              224
+            ],
+            [
+              144,
+              288
+            ],
+            [
+              144,
+              320
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ]
+          ],
+          "reversals": 2
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 1,
+    "frames": 364
+  },
+  {
+    "episodeId": 12,
+    "mazeIndex": 0,
+    "environmentSeed": 381527010,
+    "ghostSeed": 382527012,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 30,
+        "ghost": "clyde",
+        "from": "DOWN",
+        "to": "LEFT",
+        "base": {
+          "frames": 119,
+          "event": "escaped",
+          "pixels": 386.66666666666686,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ]
+          ],
+          "reversals": 0
+        },
+        "changed": {
+          "frames": 119,
+          "event": "escaped",
+          "pixels": 386.66666666666686,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ]
+          ],
+          "reversals": 0
+        },
+        "extraFrames": 0,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 119,
+          "event": "escaped",
+          "pixels": 386.66666666666686,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ]
+          ],
+          "reversals": 0
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 0,
+    "frames": 149
+  },
+  {
+    "episodeId": 13,
+    "mazeIndex": 1,
+    "environmentSeed": 381527019,
+    "ghostSeed": 382527013,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 42,
+        "ghost": "blinky",
+        "from": "LEFT",
+        "to": "DOWN",
+        "base": {
+          "frames": 40,
+          "event": "capture",
+          "pixels": 128.00000000000037,
+          "nodes": [
+            [
+              144,
+              320
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ]
+          ],
+          "reversals": 0
+        },
+        "changed": {
+          "frames": 120,
+          "event": "escaped",
+          "pixels": 384.00000000000006,
+          "nodes": [
+            [
+              144,
+              64
+            ],
+            [
+              144,
+              112
+            ],
+            [
+              144,
+              160
+            ],
+            [
+              144,
+              224
+            ],
+            [
+              144,
+              288
+            ],
+            [
+              144,
+              320
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ]
+          ],
+          "reversals": 0
+        },
+        "extraFrames": 80,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "DOWN",
+        "arbitrary": {
+          "frames": 120,
+          "event": "escaped",
+          "pixels": 384.00000000000006,
+          "nodes": [
+            [
+              144,
+              64
+            ],
+            [
+              144,
+              112
+            ],
+            [
+              144,
+              160
+            ],
+            [
+              144,
+              224
+            ],
+            [
+              144,
+              288
+            ],
+            [
+              144,
+              320
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ]
+          ],
+          "reversals": 0
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 1,
+    "frames": 293
+  },
+  {
+    "episodeId": 14,
+    "mazeIndex": 0,
+    "environmentSeed": 381527019,
+    "ghostSeed": 382527014,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 35,
+        "ghost": "inky",
+        "from": "RIGHT",
+        "to": "LEFT",
+        "base": {
+          "frames": 16,
+          "event": "capture",
+          "pixels": 51.33333333333321,
+          "nodes": [
+            [
+              144,
+              368
+            ]
+          ],
+          "reversals": 0
+        },
+        "changed": {
+          "frames": 16,
+          "event": "capture",
+          "pixels": 51.33333333333321,
+          "nodes": [
+            [
+              144,
+              368
+            ]
+          ],
+          "reversals": 0
+        },
+        "extraFrames": 0,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 16,
+          "event": "capture",
+          "pixels": 51.33333333333321,
+          "nodes": [
+            [
+              144,
+              368
+            ]
+          ],
+          "reversals": 0
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 1,
+    "frames": 207
+  },
+  {
+    "episodeId": 15,
+    "mazeIndex": 1,
+    "environmentSeed": 381527008,
+    "ghostSeed": 382527015,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 42,
+        "ghost": "blinky",
+        "from": "RIGHT",
+        "to": "DOWN",
+        "base": {
+          "frames": 198,
+          "event": "capture",
+          "pixels": 640.0000000000006,
+          "nodes": [
+            [
+              16,
+              256
+            ],
+            [
+              16,
+              304
+            ],
+            [
+              48,
+              304
+            ],
+            [
+              48,
+              368
+            ],
+            [
+              64,
+              160
+            ],
+            [
+              64,
+              208
+            ],
+            [
+              96,
+              208
+            ],
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              144,
+              160
+            ]
+          ],
+          "reversals": 12
+        },
+        "changed": {
+          "frames": 126,
+          "event": "capture",
+          "pixels": 409.333333333333,
+          "nodes": [
+            [
+              16,
+              112
+            ],
+            [
+              16,
+              208
+            ],
+            [
+              64,
+              208
+            ],
+            [
+              96,
+              208
+            ],
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              288
+            ],
+            [
+              96,
+              368
+            ]
+          ],
+          "reversals": 4
+        },
+        "extraFrames": -72,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "DOWN",
+        "arbitrary": {
+          "frames": 126,
+          "event": "capture",
+          "pixels": 409.333333333333,
+          "nodes": [
+            [
+              16,
+              112
+            ],
+            [
+              16,
+              208
+            ],
+            [
+              64,
+              208
+            ],
+            [
+              96,
+              208
+            ],
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              288
+            ],
+            [
+              96,
+              368
+            ]
+          ],
+          "reversals": 4
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 1,
+    "frames": 574
+  },
+  {
+    "episodeId": 16,
+    "mazeIndex": 0,
+    "environmentSeed": 381527004,
+    "ghostSeed": 382527016,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 35,
+        "ghost": "inky",
+        "from": "RIGHT",
+        "to": "LEFT",
+        "base": {
+          "frames": 160,
+          "event": "capture",
+          "pixels": 520.666666666666,
+          "nodes": [
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ],
+            [
+              144,
+              416
+            ]
+          ],
+          "reversals": 14
+        },
+        "changed": {
+          "frames": 145,
+          "event": "capture",
+          "pixels": 467.99999999999955,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ],
+            [
+              144,
+              416
+            ]
+          ],
+          "reversals": 3
+        },
+        "extraFrames": -15,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 145,
+          "event": "capture",
+          "pixels": 467.99999999999955,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ],
+            [
+              144,
+              416
+            ]
+          ],
+          "reversals": 3
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 3,
+    "frames": 767
+  },
+  {
+    "episodeId": 17,
+    "mazeIndex": 1,
+    "environmentSeed": 381527005,
+    "ghostSeed": 382527017,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 35,
+        "ghost": "inky",
+        "from": "RIGHT",
+        "to": "LEFT",
+        "base": {
+          "frames": 295,
+          "event": "capture",
+          "pixels": 932.6666666666707,
+          "nodes": [
+            [
+              16,
+              112
+            ],
+            [
+              16,
+              208
+            ],
+            [
+              64,
+              208
+            ],
+            [
+              96,
+              208
+            ],
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              288
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              144,
+              416
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ]
+          ],
+          "reversals": 25
+        },
+        "changed": {
+          "frames": 487,
+          "event": "capture",
+          "pixels": 1496.6666666666613,
+          "nodes": [
+            [
+              144,
+              64
+            ],
+            [
+              144,
+              112
+            ],
+            [
+              144,
+              160
+            ],
+            [
+              144,
+              224
+            ],
+            [
+              144,
+              288
+            ],
+            [
+              144,
+              320
+            ],
+            [
+              144,
+              416
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ]
+          ],
+          "reversals": 74
+        },
+        "extraFrames": 192,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 487,
+          "event": "capture",
+          "pixels": 1496.6666666666613,
+          "nodes": [
+            [
+              144,
+              64
+            ],
+            [
+              144,
+              112
+            ],
+            [
+              144,
+              160
+            ],
+            [
+              144,
+              224
+            ],
+            [
+              144,
+              288
+            ],
+            [
+              144,
+              320
+            ],
+            [
+              144,
+              416
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ]
+          ],
+          "reversals": 74
+        }
+      }
+    ],
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 1423
+  },
+  {
+    "episodeId": 18,
+    "mazeIndex": 0,
+    "environmentSeed": 381527011,
+    "ghostSeed": 382527018,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 38,
+        "ghost": "blinky",
+        "from": "RIGHT",
+        "to": "DOWN",
+        "base": {
+          "frames": 111,
+          "event": "escaped",
+          "pixels": 362.0000000000003,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ]
+          ],
+          "reversals": 0
+        },
+        "changed": {
+          "frames": 111,
+          "event": "escaped",
+          "pixels": 362.0000000000003,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ]
+          ],
+          "reversals": 0
+        },
+        "extraFrames": 0,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "DOWN",
+        "arbitrary": {
+          "frames": 111,
+          "event": "escaped",
+          "pixels": 362.0000000000003,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ]
+          ],
+          "reversals": 0
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 0,
+    "frames": 149
+  },
+  {
+    "episodeId": 19,
+    "mazeIndex": 1,
+    "environmentSeed": 381527006,
+    "ghostSeed": 382527019,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 35,
+        "ghost": "inky",
+        "from": "RIGHT",
+        "to": "LEFT",
+        "base": {
+          "frames": 160,
+          "event": "escaped",
+          "pixels": 513.9999999999993,
+          "nodes": [
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              112
+            ],
+            [
+              144,
+              112
+            ],
+            [
+              144,
+              160
+            ],
+            [
+              144,
+              224
+            ],
+            [
+              144,
+              288
+            ],
+            [
+              144,
+              320
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ]
+          ],
+          "reversals": 4
+        },
+        "changed": {
+          "frames": 342,
+          "event": "capture",
+          "pixels": 1076.0000000000039,
+          "nodes": [
+            [
+              16,
+              112
+            ],
+            [
+              16,
+              208
+            ],
+            [
+              16,
+              256
+            ],
+            [
+              16,
+              304
+            ],
+            [
+              48,
+              304
+            ],
+            [
+              48,
+              368
+            ],
+            [
+              64,
+              208
+            ],
+            [
+              96,
+              208
+            ],
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ]
+          ],
+          "reversals": 28
+        },
+        "extraFrames": 182,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 342,
+          "event": "capture",
+          "pixels": 1076.0000000000039,
+          "nodes": [
+            [
+              16,
+              112
+            ],
+            [
+              16,
+              208
+            ],
+            [
+              16,
+              256
+            ],
+            [
+              16,
+              304
+            ],
+            [
+              48,
+              304
+            ],
+            [
+              48,
+              368
+            ],
+            [
+              64,
+              208
+            ],
+            [
+              96,
+              208
+            ],
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ]
+          ],
+          "reversals": 28
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 0,
+    "frames": 195
+  },
+  {
+    "episodeId": 20,
+    "mazeIndex": 0,
+    "environmentSeed": 381527020,
+    "ghostSeed": 382527020,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 35,
+        "ghost": "inky",
+        "from": "RIGHT",
+        "to": "LEFT",
+        "base": {
+          "frames": 100,
+          "event": "capture",
+          "pixels": 326.0,
+          "nodes": [
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              144,
+              368
+            ]
+          ],
+          "reversals": 0
+        },
+        "changed": {
+          "frames": 101,
+          "event": "capture",
+          "pixels": 326.0,
+          "nodes": [
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              144,
+              272
+            ],
+            [
+              144,
+              320
+            ],
+            [
+              144,
+              368
+            ]
+          ],
+          "reversals": 0
+        },
+        "extraFrames": 1,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 101,
+          "event": "capture",
+          "pixels": 326.0,
+          "nodes": [
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              144,
+              272
+            ],
+            [
+              144,
+              320
+            ],
+            [
+              144,
+              368
+            ]
+          ],
+          "reversals": 0
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 4,
+    "frames": 1056
+  },
+  {
+    "episodeId": 21,
+    "mazeIndex": 1,
+    "environmentSeed": 381527024,
+    "ghostSeed": 382527021,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 35,
+        "ghost": "inky",
+        "from": "RIGHT",
+        "to": "LEFT",
+        "base": {
+          "frames": 117,
+          "event": "capture",
+          "pixels": 339.99999999999983,
+          "nodes": [
+            [
+              144,
+              416
+            ]
+          ],
+          "reversals": 30
+        },
+        "changed": {
+          "frames": 576,
+          "event": "capture",
+          "pixels": 1723.3333333333228,
+          "nodes": [
+            [
+              144,
+              160
+            ],
+            [
+              144,
+              224
+            ],
+            [
+              144,
+              288
+            ],
+            [
+              144,
+              320
+            ],
+            [
+              144,
+              416
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ]
+          ],
+          "reversals": 134
+        },
+        "extraFrames": 459,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 576,
+          "event": "capture",
+          "pixels": 1723.3333333333228,
+          "nodes": [
+            [
+              144,
+              160
+            ],
+            [
+              144,
+              224
+            ],
+            [
+              144,
+              288
+            ],
+            [
+              144,
+              320
+            ],
+            [
+              144,
+              416
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ]
+          ],
+          "reversals": 134
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 3,
+    "frames": 984
+  },
+  {
+    "episodeId": 22,
+    "mazeIndex": 0,
+    "environmentSeed": 381527005,
+    "ghostSeed": 382527022,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 30,
+        "ghost": "clyde",
+        "from": "DOWN",
+        "to": "LEFT",
+        "base": {
+          "frames": 168,
+          "event": "capture",
+          "pixels": 550.6666666666664,
+          "nodes": [
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ],
+            [
+              144,
+              416
+            ]
+          ],
+          "reversals": 5
+        },
+        "changed": {
+          "frames": 162,
+          "event": "capture",
+          "pixels": 530.6666666666661,
+          "nodes": [
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ],
+            [
+              144,
+              416
+            ]
+          ],
+          "reversals": 5
+        },
+        "extraFrames": -6,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 162,
+          "event": "capture",
+          "pixels": 530.6666666666661,
+          "nodes": [
+            [
+              96,
+              128
+            ],
+            [
+              96,
+              176
+            ],
+            [
+              96,
+              272
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              96,
+              416
+            ],
+            [
+              144,
+              416
+            ]
+          ],
+          "reversals": 5
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 2,
+    "frames": 576
+  },
+  {
+    "episodeId": 23,
+    "mazeIndex": 1,
+    "environmentSeed": 381527012,
+    "ghostSeed": 382527023,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 57,
+        "ghost": "pinky",
+        "from": "LEFT",
+        "to": "DOWN",
+        "base": {
+          "frames": 41,
+          "event": "capture",
+          "pixels": 132.00000000000057,
+          "nodes": [
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              288
+            ]
+          ],
+          "reversals": 0
+        },
+        "changed": {
+          "frames": 199,
+          "event": "escaped",
+          "pixels": 646.0000000000013,
+          "nodes": [
+            [
+              16,
+              112
+            ],
+            [
+              16,
+              208
+            ],
+            [
+              64,
+              208
+            ],
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              112
+            ],
+            [
+              96,
+              208
+            ],
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              288
+            ],
+            [
+              336,
+              64
+            ],
+            [
+              432,
+              64
+            ]
+          ],
+          "reversals": 0
+        },
+        "extraFrames": 158,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "DOWN",
+        "arbitrary": {
+          "frames": 199,
+          "event": "escaped",
+          "pixels": 646.0000000000013,
+          "nodes": [
+            [
+              16,
+              112
+            ],
+            [
+              16,
+              208
+            ],
+            [
+              64,
+              208
+            ],
+            [
+              96,
+              64
+            ],
+            [
+              96,
+              112
+            ],
+            [
+              96,
+              208
+            ],
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              288
+            ],
+            [
+              336,
+              64
+            ],
+            [
+              432,
+              64
+            ]
+          ],
+          "reversals": 0
+        }
+      }
+    ],
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 1428
+  },
+  {
+    "episodeId": 25,
+    "mazeIndex": 1,
+    "environmentSeed": 381527010,
+    "ghostSeed": 382527025,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 42,
+        "ghost": "blinky",
+        "from": "LEFT",
+        "to": "DOWN",
+        "base": {
+          "frames": 447,
+          "event": "capture",
+          "pixels": 1404.6666666666633,
+          "nodes": [
+            [
+              16,
+              256
+            ],
+            [
+              16,
+              304
+            ],
+            [
+              48,
+              304
+            ],
+            [
+              48,
+              368
+            ],
+            [
+              64,
+              160
+            ],
+            [
+              64,
+              208
+            ],
+            [
+              96,
+              208
+            ],
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              144,
+              160
+            ],
+            [
+              176,
+              368
+            ]
+          ],
+          "reversals": 64
+        },
+        "changed": {
+          "frames": 40,
+          "event": "capture",
+          "pixels": 128.00000000000037,
+          "nodes": [
+            [
+              144,
+              320
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ]
+          ],
+          "reversals": 0
+        },
+        "extraFrames": -407,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "DOWN",
+        "arbitrary": {
+          "frames": 40,
+          "event": "capture",
+          "pixels": 128.00000000000037,
+          "nodes": [
+            [
+              144,
+              320
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ]
+          ],
+          "reversals": 0
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 2,
+    "frames": 1020
+  },
+  {
+    "episodeId": 27,
+    "mazeIndex": 1,
+    "environmentSeed": 381527007,
+    "ghostSeed": 382527027,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 42,
+        "ghost": "blinky",
+        "from": "LEFT",
+        "to": "DOWN",
+        "base": {
+          "frames": 46,
+          "event": "capture",
+          "pixels": 149.33333333333385,
+          "nodes": [
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ]
+          ],
+          "reversals": 4
+        },
+        "changed": {
+          "frames": 40,
+          "event": "capture",
+          "pixels": 128.00000000000037,
+          "nodes": [
+            [
+              144,
+              320
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ]
+          ],
+          "reversals": 0
+        },
+        "extraFrames": -6,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "DOWN",
+        "arbitrary": {
+          "frames": 40,
+          "event": "capture",
+          "pixels": 128.00000000000037,
+          "nodes": [
+            [
+              144,
+              320
+            ],
+            [
+              176,
+              320
+            ],
+            [
+              176,
+              368
+            ]
+          ],
+          "reversals": 0
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 4,
+    "frames": 1717
+  },
+  {
+    "episodeId": 29,
+    "mazeIndex": 1,
+    "environmentSeed": 381527025,
+    "ghostSeed": 382527029,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 35,
+        "ghost": "inky",
+        "from": "RIGHT",
+        "to": "LEFT",
+        "base": {
+          "frames": 58,
+          "event": "capture",
+          "pixels": 180.00000000000026,
+          "nodes": [
+            [
+              144,
+              416
+            ],
+            [
+              176,
+              368
+            ],
+            [
+              176,
+              416
+            ]
+          ],
+          "reversals": 6
+        },
+        "changed": {
+          "frames": 71,
+          "event": "capture",
+          "pixels": 215.33333333333343,
+          "nodes": [
+            [
+              144,
+              416
+            ],
+            [
+              176,
+              416
+            ]
+          ],
+          "reversals": 12
+        },
+        "extraFrames": 13,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 71,
+          "event": "capture",
+          "pixels": 215.33333333333343,
+          "nodes": [
+            [
+              144,
+              416
+            ],
+            [
+              176,
+              416
+            ]
+          ],
+          "reversals": 12
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 2,
+    "frames": 412
+  },
+  {
+    "episodeId": 31,
+    "mazeIndex": 1,
+    "environmentSeed": 381527016,
+    "ghostSeed": 382527031,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "rows": [
+      {
+        "trigger": 30,
+        "rule": "junction",
+        "step": 35,
+        "ghost": "inky",
+        "from": "RIGHT",
+        "to": "LEFT",
+        "base": {
+          "frames": 149,
+          "event": "escaped",
+          "pixels": 479.33333333333275,
+          "nodes": [
+            [
+              64,
+              160
+            ],
+            [
+              64,
+              208
+            ],
+            [
+              96,
+              208
+            ],
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              288
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              144,
+              64
+            ],
+            [
+              144,
+              112
+            ],
+            [
+              144,
+              160
+            ]
+          ],
+          "reversals": 0
+        },
+        "changed": {
+          "frames": 226,
+          "event": "capture",
+          "pixels": 733.3333333333351,
+          "nodes": [
+            [
+              16,
+              256
+            ],
+            [
+              16,
+              304
+            ],
+            [
+              48,
+              304
+            ],
+            [
+              48,
+              368
+            ],
+            [
+              64,
+              160
+            ],
+            [
+              64,
+              208
+            ],
+            [
+              96,
+              208
+            ],
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              144,
+              160
+            ]
+          ],
+          "reversals": 14
+        },
+        "extraFrames": 77,
+        "detour": false,
+        "shortening": false,
+        "arbitraryMove": "LEFT",
+        "arbitrary": {
+          "frames": 226,
+          "event": "capture",
+          "pixels": 733.3333333333351,
+          "nodes": [
+            [
+              16,
+              256
+            ],
+            [
+              16,
+              304
+            ],
+            [
+              48,
+              304
+            ],
+            [
+              48,
+              368
+            ],
+            [
+              64,
+              160
+            ],
+            [
+              64,
+              208
+            ],
+            [
+              96,
+              208
+            ],
+            [
+              96,
+              256
+            ],
+            [
+              96,
+              368
+            ],
+            [
+              144,
+              160
+            ]
+          ],
+          "reversals": 14
+        }
+      }
+    ],
+    "outcome": "escaped",
+    "captures": 0,
+    "frames": 184
+  }
+]

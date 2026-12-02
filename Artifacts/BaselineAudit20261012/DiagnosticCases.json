@@ -1,0 +1,1259 @@
+[
+  {
+    "reason": "firstFailure",
+    "policy": "time21000",
+    "result": {
+      "episodeId": 20,
+      "mazeIndex": 0,
+      "environmentSeed": 92011012,
+      "ghostSeed": 93011020,
+      "exitColumns": [
+        6,
+        21
+      ],
+      "opponent": "communicating12000",
+      "seed": 92011012,
+      "outcome": "lives_exhausted",
+      "captures": 5,
+      "lifeLost": true,
+      "stepCount": 945,
+      "elapsedSeconds": 31.5,
+      "behavior": {
+        "traveledPixels": 3044.0000000000273,
+        "stationarySteps": 4,
+        "reversals": 85,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "objectiveSeconds": -240.0
+    },
+    "captures": [
+      {
+        "step": 186,
+        "seconds": 6.2,
+        "livesRemaining": 4,
+        "previousPacman": [
+          96.0,
+          268.6666666666667
+        ]
+      },
+      {
+        "step": 408,
+        "seconds": 13.6,
+        "livesRemaining": 3,
+        "previousPacman": [
+          96.0,
+          334.66666666666686
+        ]
+      },
+      {
+        "step": 624,
+        "seconds": 20.8,
+        "livesRemaining": 2,
+        "previousPacman": [
+          96.0,
+          252.00000000000006
+        ]
+      },
+      {
+        "step": 840,
+        "seconds": 28.0,
+        "livesRemaining": 1,
+        "previousPacman": [
+          336.0,
+          91.33333333333339
+        ]
+      },
+      {
+        "step": 945,
+        "seconds": 31.5,
+        "livesRemaining": 0,
+        "previousPacman": [
+          336,
+          368
+        ]
+      }
+    ],
+    "pacmanTunnelWraps": [],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "firstFailure",
+    "policy": "planning",
+    "result": {
+      "episodeId": 20,
+      "mazeIndex": 0,
+      "environmentSeed": 92011012,
+      "ghostSeed": 93011020,
+      "exitColumns": [
+        6,
+        21
+      ],
+      "opponent": "communicating12000",
+      "seed": 92011012,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 310,
+      "elapsedSeconds": 10.333333333333334,
+      "behavior": {
+        "traveledPixels": 988.6666666666707,
+        "stationarySteps": 3,
+        "reversals": 3,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "objectiveSeconds": -10.333333333333334
+    },
+    "captures": [],
+    "pacmanTunnelWraps": [],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "slowestEscape",
+    "policy": "time21000",
+    "result": {
+      "episodeId": 65,
+      "mazeIndex": 1,
+      "environmentSeed": 92011021,
+      "ghostSeed": 93011065,
+      "exitColumns": [
+        6,
+        18
+      ],
+      "opponent": "communicating12000",
+      "seed": 92011021,
+      "outcome": "escaped",
+      "captures": 4,
+      "lifeLost": false,
+      "stepCount": 1909,
+      "elapsedSeconds": 63.63333333333333,
+      "behavior": {
+        "traveledPixels": 6139.999999999891,
+        "stationarySteps": 3,
+        "reversals": 156,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "objectiveSeconds": -63.63333333333333
+    },
+    "captures": [
+      {
+        "step": 393,
+        "seconds": 13.1,
+        "livesRemaining": 4,
+        "previousPacman": [
+          67.33333333333333,
+          160.0
+        ]
+      },
+      {
+        "step": 601,
+        "seconds": 20.03333333333333,
+        "livesRemaining": 3,
+        "previousPacman": [
+          256.0,
+          402.66666666666674
+        ]
+      },
+      {
+        "step": 978,
+        "seconds": 32.6,
+        "livesRemaining": 2,
+        "previousPacman": [
+          144.0,
+          113.33333333333327
+        ]
+      },
+      {
+        "step": 1406,
+        "seconds": 46.86666666666667,
+        "livesRemaining": 1,
+        "previousPacman": [
+          96.0,
+          102.00000000000001
+        ]
+      }
+    ],
+    "pacmanTunnelWraps": [
+      {
+        "step": 1877,
+        "seconds": 62.56666666666666,
+        "from": [
+          429.3333333333328,
+          64.0
+        ],
+        "to": [
+          0,
+          64
+        ],
+        "nearestGhostAtLandingPixels": 159.46716833811834
+      }
+    ],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "slowestEscape",
+    "policy": "planning",
+    "result": {
+      "episodeId": 65,
+      "mazeIndex": 1,
+      "environmentSeed": 92011021,
+      "ghostSeed": 93011065,
+      "exitColumns": [
+        6,
+        18
+      ],
+      "opponent": "communicating12000",
+      "seed": 92011021,
+      "outcome": "escaped",
+      "captures": 1,
+      "lifeLost": false,
+      "stepCount": 618,
+      "elapsedSeconds": 20.6,
+      "behavior": {
+        "traveledPixels": 1993.3333333333173,
+        "stationarySteps": 0,
+        "reversals": 21,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "objectiveSeconds": -20.6
+    },
+    "captures": [
+      {
+        "step": 118,
+        "seconds": 3.933333333333333,
+        "livesRemaining": 4,
+        "previousPacman": [
+          336,
+          256
+        ]
+      }
+    ],
+    "pacmanTunnelWraps": [],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "mostCapturesEscape",
+    "policy": "time21000",
+    "result": {
+      "episodeId": 65,
+      "mazeIndex": 1,
+      "environmentSeed": 92011021,
+      "ghostSeed": 93011065,
+      "exitColumns": [
+        6,
+        18
+      ],
+      "opponent": "communicating12000",
+      "seed": 92011021,
+      "outcome": "escaped",
+      "captures": 4,
+      "lifeLost": false,
+      "stepCount": 1909,
+      "elapsedSeconds": 63.63333333333333,
+      "behavior": {
+        "traveledPixels": 6139.999999999891,
+        "stationarySteps": 3,
+        "reversals": 156,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "objectiveSeconds": -63.63333333333333
+    },
+    "captures": [
+      {
+        "step": 393,
+        "seconds": 13.1,
+        "livesRemaining": 4,
+        "previousPacman": [
+          67.33333333333333,
+          160.0
+        ]
+      },
+      {
+        "step": 601,
+        "seconds": 20.03333333333333,
+        "livesRemaining": 3,
+        "previousPacman": [
+          256.0,
+          402.66666666666674
+        ]
+      },
+      {
+        "step": 978,
+        "seconds": 32.6,
+        "livesRemaining": 2,
+        "previousPacman": [
+          144.0,
+          113.33333333333327
+        ]
+      },
+      {
+        "step": 1406,
+        "seconds": 46.86666666666667,
+        "livesRemaining": 1,
+        "previousPacman": [
+          96.0,
+          102.00000000000001
+        ]
+      }
+    ],
+    "pacmanTunnelWraps": [
+      {
+        "step": 1877,
+        "seconds": 62.56666666666666,
+        "from": [
+          429.3333333333328,
+          64.0
+        ],
+        "to": [
+          0,
+          64
+        ],
+        "nearestGhostAtLandingPixels": 159.46716833811834
+      }
+    ],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "mostCapturesEscape",
+    "policy": "planning",
+    "result": {
+      "episodeId": 65,
+      "mazeIndex": 1,
+      "environmentSeed": 92011021,
+      "ghostSeed": 93011065,
+      "exitColumns": [
+        6,
+        18
+      ],
+      "opponent": "communicating12000",
+      "seed": 92011021,
+      "outcome": "escaped",
+      "captures": 1,
+      "lifeLost": false,
+      "stepCount": 618,
+      "elapsedSeconds": 20.6,
+      "behavior": {
+        "traveledPixels": 1993.3333333333173,
+        "stationarySteps": 0,
+        "reversals": 21,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "objectiveSeconds": -20.6
+    },
+    "captures": [
+      {
+        "step": 118,
+        "seconds": 3.933333333333333,
+        "livesRemaining": 4,
+        "previousPacman": [
+          336,
+          256
+        ]
+      }
+    ],
+    "pacmanTunnelWraps": [],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "firstFailure",
+    "policy": "time21001",
+    "result": {
+      "episodeId": 2,
+      "mazeIndex": 0,
+      "environmentSeed": 92011001,
+      "ghostSeed": 93011002,
+      "exitColumns": [
+        6,
+        21
+      ],
+      "opponent": "communicating12000",
+      "seed": 92011001,
+      "outcome": "lives_exhausted",
+      "captures": 5,
+      "lifeLost": true,
+      "stepCount": 1231,
+      "elapsedSeconds": 41.03333333333333,
+      "behavior": {
+        "traveledPixels": 3700.6666666667224,
+        "stationarySteps": 93,
+        "reversals": 53,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "objectiveSeconds": -240.0
+    },
+    "captures": [
+      {
+        "step": 212,
+        "seconds": 7.066666666666666,
+        "livesRemaining": 4,
+        "previousPacman": [
+          96.0,
+          301.3333333333337
+        ]
+      },
+      {
+        "step": 395,
+        "seconds": 13.166666666666666,
+        "livesRemaining": 3,
+        "previousPacman": [
+          96.0,
+          258.66666666666674
+        ]
+      },
+      {
+        "step": 688,
+        "seconds": 22.933333333333334,
+        "livesRemaining": 2,
+        "previousPacman": [
+          336.0,
+          81.3333333333334
+        ]
+      },
+      {
+        "step": 894,
+        "seconds": 29.8,
+        "livesRemaining": 1,
+        "previousPacman": [
+          96.0,
+          281.3333333333338
+        ]
+      },
+      {
+        "step": 1231,
+        "seconds": 41.03333333333333,
+        "livesRemaining": 0,
+        "previousPacman": [
+          96.0,
+          121.33333333333334
+        ]
+      }
+    ],
+    "pacmanTunnelWraps": [],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "firstFailure",
+    "policy": "planning",
+    "result": {
+      "episodeId": 2,
+      "mazeIndex": 0,
+      "environmentSeed": 92011001,
+      "ghostSeed": 93011002,
+      "exitColumns": [
+        6,
+        21
+      ],
+      "opponent": "communicating12000",
+      "seed": 92011001,
+      "outcome": "escaped",
+      "captures": 4,
+      "lifeLost": false,
+      "stepCount": 1280,
+      "elapsedSeconds": 42.666666666666664,
+      "behavior": {
+        "traveledPixels": 4014.0000000000696,
+        "stationarySteps": 47,
+        "reversals": 41,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "objectiveSeconds": -42.666666666666664
+    },
+    "captures": [
+      {
+        "step": 203,
+        "seconds": 6.766666666666667,
+        "livesRemaining": 4,
+        "previousPacman": [
+          96,
+          272
+        ]
+      },
+      {
+        "step": 514,
+        "seconds": 17.133333333333333,
+        "livesRemaining": 3,
+        "previousPacman": [
+          96.0,
+          104.6666666666667
+        ]
+      },
+      {
+        "step": 717,
+        "seconds": 23.9,
+        "livesRemaining": 2,
+        "previousPacman": [
+          96,
+          272
+        ]
+      },
+      {
+        "step": 873,
+        "seconds": 29.099999999999998,
+        "livesRemaining": 1,
+        "previousPacman": [
+          96.0,
+          118.00000000000001
+        ]
+      }
+    ],
+    "pacmanTunnelWraps": [
+      {
+        "step": 1184,
+        "seconds": 39.46666666666667,
+        "from": [
+          2.6666666666666896,
+          272.0
+        ],
+        "to": [
+          432,
+          272
+        ],
+        "nearestGhostAtLandingPixels": 174.1774318842078
+      }
+    ],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "slowestEscape",
+    "policy": "time21001",
+    "result": {
+      "episodeId": 75,
+      "mazeIndex": 1,
+      "environmentSeed": 92011032,
+      "ghostSeed": 93011075,
+      "exitColumns": [
+        6,
+        21
+      ],
+      "opponent": "random",
+      "seed": 92011032,
+      "outcome": "escaped",
+      "captures": 4,
+      "lifeLost": false,
+      "stepCount": 2030,
+      "elapsedSeconds": 67.66666666666667,
+      "behavior": {
+        "traveledPixels": 4616.666666666692,
+        "stationarySteps": 615,
+        "reversals": 70,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "objectiveSeconds": -67.66666666666667
+    },
+    "captures": [
+      {
+        "step": 63,
+        "seconds": 2.1,
+        "livesRemaining": 4,
+        "previousPacman": [
+          144,
+          288
+        ]
+      },
+      {
+        "step": 128,
+        "seconds": 4.266666666666667,
+        "livesRemaining": 3,
+        "previousPacman": [
+          96.0,
+          324.6666666666669
+        ]
+      },
+      {
+        "step": 191,
+        "seconds": 6.366666666666666,
+        "livesRemaining": 2,
+        "previousPacman": [
+          144,
+          288
+        ]
+      },
+      {
+        "step": 1639,
+        "seconds": 54.63333333333333,
+        "livesRemaining": 1,
+        "previousPacman": [
+          144,
+          64
+        ]
+      }
+    ],
+    "pacmanTunnelWraps": [],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "slowestEscape",
+    "policy": "planning",
+    "result": {
+      "episodeId": 75,
+      "mazeIndex": 1,
+      "environmentSeed": 92011032,
+      "ghostSeed": 93011075,
+      "exitColumns": [
+        6,
+        21
+      ],
+      "opponent": "random",
+      "seed": 92011032,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 244,
+      "elapsedSeconds": 8.133333333333333,
+      "behavior": {
+        "traveledPixels": 790.000000000002,
+        "stationarySteps": 0,
+        "reversals": 2,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "objectiveSeconds": -8.133333333333333
+    },
+    "captures": [],
+    "pacmanTunnelWraps": [],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "mostCapturesEscape",
+    "policy": "time21001",
+    "result": {
+      "episodeId": 75,
+      "mazeIndex": 1,
+      "environmentSeed": 92011032,
+      "ghostSeed": 93011075,
+      "exitColumns": [
+        6,
+        21
+      ],
+      "opponent": "random",
+      "seed": 92011032,
+      "outcome": "escaped",
+      "captures": 4,
+      "lifeLost": false,
+      "stepCount": 2030,
+      "elapsedSeconds": 67.66666666666667,
+      "behavior": {
+        "traveledPixels": 4616.666666666692,
+        "stationarySteps": 615,
+        "reversals": 70,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "objectiveSeconds": -67.66666666666667
+    },
+    "captures": [
+      {
+        "step": 63,
+        "seconds": 2.1,
+        "livesRemaining": 4,
+        "previousPacman": [
+          144,
+          288
+        ]
+      },
+      {
+        "step": 128,
+        "seconds": 4.266666666666667,
+        "livesRemaining": 3,
+        "previousPacman": [
+          96.0,
+          324.6666666666669
+        ]
+      },
+      {
+        "step": 191,
+        "seconds": 6.366666666666666,
+        "livesRemaining": 2,
+        "previousPacman": [
+          144,
+          288
+        ]
+      },
+      {
+        "step": 1639,
+        "seconds": 54.63333333333333,
+        "livesRemaining": 1,
+        "previousPacman": [
+          144,
+          64
+        ]
+      }
+    ],
+    "pacmanTunnelWraps": [],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "mostCapturesEscape",
+    "policy": "planning",
+    "result": {
+      "episodeId": 75,
+      "mazeIndex": 1,
+      "environmentSeed": 92011032,
+      "ghostSeed": 93011075,
+      "exitColumns": [
+        6,
+        21
+      ],
+      "opponent": "random",
+      "seed": 92011032,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 244,
+      "elapsedSeconds": 8.133333333333333,
+      "behavior": {
+        "traveledPixels": 790.000000000002,
+        "stationarySteps": 0,
+        "reversals": 2,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "objectiveSeconds": -8.133333333333333
+    },
+    "captures": [],
+    "pacmanTunnelWraps": [],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "firstFailure",
+    "policy": "time21002",
+    "result": {
+      "episodeId": 0,
+      "mazeIndex": 0,
+      "environmentSeed": 92011004,
+      "ghostSeed": 93011000,
+      "exitColumns": [
+        6,
+        15
+      ],
+      "opponent": "communicating12000",
+      "seed": 92011004,
+      "outcome": "lives_exhausted",
+      "captures": 5,
+      "lifeLost": true,
+      "stepCount": 948,
+      "elapsedSeconds": 31.599999999999998,
+      "behavior": {
+        "traveledPixels": 2888.0000000000227,
+        "stationarySteps": 61,
+        "reversals": 33,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          240,
+          48
+        ]
+      ],
+      "objectiveSeconds": -240.0
+    },
+    "captures": [
+      {
+        "step": 168,
+        "seconds": 5.6,
+        "livesRemaining": 4,
+        "previousPacman": [
+          345.3333333333338,
+          272.0
+        ]
+      },
+      {
+        "step": 338,
+        "seconds": 11.266666666666666,
+        "livesRemaining": 3,
+        "previousPacman": [
+          96.0,
+          211.99999999999994
+        ]
+      },
+      {
+        "step": 479,
+        "seconds": 15.966666666666667,
+        "livesRemaining": 2,
+        "previousPacman": [
+          96.0,
+          121.33333333333334
+        ]
+      },
+      {
+        "step": 668,
+        "seconds": 22.266666666666666,
+        "livesRemaining": 1,
+        "previousPacman": [
+          336,
+          64
+        ]
+      },
+      {
+        "step": 948,
+        "seconds": 31.599999999999998,
+        "livesRemaining": 0,
+        "previousPacman": [
+          336.0,
+          74.66666666666674
+        ]
+      }
+    ],
+    "pacmanTunnelWraps": [
+      {
+        "step": 141,
+        "seconds": 4.7,
+        "from": [
+          2.6666666666666896,
+          272.0
+        ],
+        "to": [
+          432,
+          272
+        ],
+        "nearestGhostAtLandingPixels": 145.49837723417326
+      }
+    ],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "firstFailure",
+    "policy": "planning",
+    "result": {
+      "episodeId": 0,
+      "mazeIndex": 0,
+      "environmentSeed": 92011004,
+      "ghostSeed": 93011000,
+      "exitColumns": [
+        6,
+        15
+      ],
+      "opponent": "communicating12000",
+      "seed": 92011004,
+      "outcome": "lives_exhausted",
+      "captures": 5,
+      "lifeLost": true,
+      "stepCount": 941,
+      "elapsedSeconds": 31.366666666666667,
+      "behavior": {
+        "traveledPixels": 2904.0000000000186,
+        "stationarySteps": 44,
+        "reversals": 27,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          240,
+          48
+        ]
+      ],
+      "objectiveSeconds": -240.0
+    },
+    "captures": [
+      {
+        "step": 188,
+        "seconds": 6.266666666666667,
+        "livesRemaining": 4,
+        "previousPacman": [
+          96,
+          272
+        ]
+      },
+      {
+        "step": 362,
+        "seconds": 12.066666666666666,
+        "livesRemaining": 3,
+        "previousPacman": [
+          96.0,
+          176.0
+        ]
+      },
+      {
+        "step": 550,
+        "seconds": 18.333333333333332,
+        "livesRemaining": 2,
+        "previousPacman": [
+          96,
+          272
+        ]
+      },
+      {
+        "step": 738,
+        "seconds": 24.6,
+        "livesRemaining": 1,
+        "previousPacman": [
+          96,
+          272
+        ]
+      },
+      {
+        "step": 941,
+        "seconds": 31.366666666666667,
+        "livesRemaining": 0,
+        "previousPacman": [
+          96,
+          272
+        ]
+      }
+    ],
+    "pacmanTunnelWraps": [],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "slowestEscape",
+    "policy": "time21002",
+    "result": {
+      "episodeId": 217,
+      "mazeIndex": 1,
+      "environmentSeed": 92011085,
+      "ghostSeed": 93011217,
+      "exitColumns": [
+        6,
+        18
+      ],
+      "opponent": "communicating12000",
+      "seed": 92011085,
+      "outcome": "escaped",
+      "captures": 4,
+      "lifeLost": false,
+      "stepCount": 2070,
+      "elapsedSeconds": 69.0,
+      "behavior": {
+        "traveledPixels": 6496.666666666529,
+        "stationarySteps": 48,
+        "reversals": 134,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "objectiveSeconds": -69.0
+    },
+    "captures": [
+      {
+        "step": 284,
+        "seconds": 9.466666666666667,
+        "livesRemaining": 4,
+        "previousPacman": [
+          144.0,
+          113.33333333333327
+        ]
+      },
+      {
+        "step": 1115,
+        "seconds": 37.166666666666664,
+        "livesRemaining": 3,
+        "previousPacman": [
+          100.66666666666667,
+          112.0
+        ]
+      },
+      {
+        "step": 1388,
+        "seconds": 46.266666666666666,
+        "livesRemaining": 2,
+        "previousPacman": [
+          144.0,
+          98.66666666666669
+        ]
+      },
+      {
+        "step": 1672,
+        "seconds": 55.733333333333334,
+        "livesRemaining": 1,
+        "previousPacman": [
+          144.0,
+          133.33333333333326
+        ]
+      }
+    ],
+    "pacmanTunnelWraps": [],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "slowestEscape",
+    "policy": "planning",
+    "result": {
+      "episodeId": 217,
+      "mazeIndex": 1,
+      "environmentSeed": 92011085,
+      "ghostSeed": 93011217,
+      "exitColumns": [
+        6,
+        18
+      ],
+      "opponent": "communicating12000",
+      "seed": 92011085,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 355,
+      "elapsedSeconds": 11.833333333333334,
+      "behavior": {
+        "traveledPixels": 1139.3333333333353,
+        "stationarySteps": 0,
+        "reversals": 7,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "objectiveSeconds": -11.833333333333334
+    },
+    "captures": [],
+    "pacmanTunnelWraps": [],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "mostCapturesEscape",
+    "policy": "time21002",
+    "result": {
+      "episodeId": 217,
+      "mazeIndex": 1,
+      "environmentSeed": 92011085,
+      "ghostSeed": 93011217,
+      "exitColumns": [
+        6,
+        18
+      ],
+      "opponent": "communicating12000",
+      "seed": 92011085,
+      "outcome": "escaped",
+      "captures": 4,
+      "lifeLost": false,
+      "stepCount": 2070,
+      "elapsedSeconds": 69.0,
+      "behavior": {
+        "traveledPixels": 6496.666666666529,
+        "stationarySteps": 48,
+        "reversals": 134,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "objectiveSeconds": -69.0
+    },
+    "captures": [
+      {
+        "step": 284,
+        "seconds": 9.466666666666667,
+        "livesRemaining": 4,
+        "previousPacman": [
+          144.0,
+          113.33333333333327
+        ]
+      },
+      {
+        "step": 1115,
+        "seconds": 37.166666666666664,
+        "livesRemaining": 3,
+        "previousPacman": [
+          100.66666666666667,
+          112.0
+        ]
+      },
+      {
+        "step": 1388,
+        "seconds": 46.266666666666666,
+        "livesRemaining": 2,
+        "previousPacman": [
+          144.0,
+          98.66666666666669
+        ]
+      },
+      {
+        "step": 1672,
+        "seconds": 55.733333333333334,
+        "livesRemaining": 1,
+        "previousPacman": [
+          144.0,
+          133.33333333333326
+        ]
+      }
+    ],
+    "pacmanTunnelWraps": [],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  },
+  {
+    "reason": "mostCapturesEscape",
+    "policy": "planning",
+    "result": {
+      "episodeId": 217,
+      "mazeIndex": 1,
+      "environmentSeed": 92011085,
+      "ghostSeed": 93011217,
+      "exitColumns": [
+        6,
+        18
+      ],
+      "opponent": "communicating12000",
+      "seed": 92011085,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 355,
+      "elapsedSeconds": 11.833333333333334,
+      "behavior": {
+        "traveledPixels": 1139.3333333333353,
+        "stationarySteps": 0,
+        "reversals": 7,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "objectiveSeconds": -11.833333333333334
+    },
+    "captures": [],
+    "pacmanTunnelWraps": [],
+    "interpretation": "Selected illustrative failures and extreme successes; no representative-frequency or intentional-sacrifice claim"
+  }
+]

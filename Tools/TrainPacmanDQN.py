@@ -73,7 +73,7 @@ def main():
     evaluation = evaluatePacman(checkpoint, args.eval_episodes, 110000)
     if {row['seed'] for row in training}.intersection(case['environmentSeed'] for case in evaluation['suite']):
         raise RuntimeError('Training/evaluation reset overlap')
-    # Existing sources are immutable; new later-stage files may be added concurrently.
+
     for path, digest in sources.items():
         if hashlib.sha256(Path(path).read_bytes()).hexdigest() != digest:
             raise RuntimeError(f'Pac-Man experiment source changed: {path}')

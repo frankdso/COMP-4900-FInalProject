@@ -1,0 +1,707 @@
+{
+  "Episode0": {
+    "all": {
+      "cases": 2,
+      "meanPenalizedDelaySeconds": 0.9999999999999999,
+      "meanDurationSeconds": 1.0,
+      "medianDurationSeconds": 1.0,
+      "successfulEscapes": 0,
+      "meanSuccessfulEscapeSeconds": null,
+      "escapeRate": 0.0,
+      "eliminationRate": 0.0,
+      "timeoutRate": 1.0,
+      "meanCaptures": 0,
+      "meanRemainingLives": 5,
+      "simulationFrames": 60,
+      "movementChoiceDensity": 0.1,
+      "individualChoicesPerGhostFrame": 0.041666666666666664,
+      "wallSeconds": 0.17199999978765845
+    },
+    "byMaze": {
+      "0": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.04699999978765845
+      },
+      "1": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.125
+      }
+    },
+    "byExitPair": {
+      "(0, (6, 15))": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.04699999978765845
+      },
+      "(1, (6, 18))": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.125
+      }
+    },
+    "episodes": [
+      {
+        "episodeId": 0,
+        "mazeIndex": 0,
+        "environmentSeed": 119000000,
+        "ghostSeed": 120000000,
+        "exitColumns": [
+          6,
+          15
+        ],
+        "seed": 119000000,
+        "outcome": "timeout",
+        "captures": 0,
+        "lifeLost": false,
+        "stepCount": 30,
+        "elapsedSeconds": 1.0,
+        "score": 0.9999999999999999,
+        "choiceFrames": 3,
+        "ghostChoices": 5,
+        "wallSeconds": 0.04699999978765845
+      },
+      {
+        "episodeId": 1,
+        "mazeIndex": 1,
+        "environmentSeed": 119000004,
+        "ghostSeed": 120000001,
+        "exitColumns": [
+          6,
+          18
+        ],
+        "seed": 119000004,
+        "outcome": "timeout",
+        "captures": 0,
+        "lifeLost": false,
+        "stepCount": 30,
+        "elapsedSeconds": 1.0,
+        "score": 0.9999999999999999,
+        "choiceFrames": 3,
+        "ghostChoices": 5,
+        "wallSeconds": 0.125
+      }
+    ]
+  },
+  "random": {
+    "all": {
+      "cases": 2,
+      "meanPenalizedDelaySeconds": 0.9999999999999999,
+      "meanDurationSeconds": 1.0,
+      "medianDurationSeconds": 1.0,
+      "successfulEscapes": 0,
+      "meanSuccessfulEscapeSeconds": null,
+      "escapeRate": 0.0,
+      "eliminationRate": 0.0,
+      "timeoutRate": 1.0,
+      "meanCaptures": 0,
+      "meanRemainingLives": 5,
+      "simulationFrames": 60,
+      "movementChoiceDensity": 0.1,
+      "individualChoicesPerGhostFrame": 0.041666666666666664,
+      "wallSeconds": 0.1720000000204891
+    },
+    "byMaze": {
+      "0": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.07800000021234155
+      },
+      "1": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.09399999980814755
+      }
+    },
+    "byExitPair": {
+      "(0, (6, 15))": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.07800000021234155
+      },
+      "(1, (6, 18))": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.09399999980814755
+      }
+    },
+    "episodes": [
+      {
+        "episodeId": 0,
+        "mazeIndex": 0,
+        "environmentSeed": 119000000,
+        "ghostSeed": 120000000,
+        "exitColumns": [
+          6,
+          15
+        ],
+        "seed": 119000000,
+        "outcome": "timeout",
+        "captures": 0,
+        "lifeLost": false,
+        "stepCount": 30,
+        "elapsedSeconds": 1.0,
+        "score": 0.9999999999999999,
+        "choiceFrames": 3,
+        "ghostChoices": 5,
+        "wallSeconds": 0.07800000021234155
+      },
+      {
+        "episodeId": 1,
+        "mazeIndex": 1,
+        "environmentSeed": 119000004,
+        "ghostSeed": 120000001,
+        "exitColumns": [
+          6,
+          18
+        ],
+        "seed": 119000004,
+        "outcome": "timeout",
+        "captures": 0,
+        "lifeLost": false,
+        "stepCount": 30,
+        "elapsedSeconds": 1.0,
+        "score": 0.9999999999999999,
+        "choiceFrames": 3,
+        "ghostChoices": 5,
+        "wallSeconds": 0.09399999980814755
+      }
+    ],
+    "versusInitial": {
+      "pairedCases": 2,
+      "meanScoreGainSeconds": 0.0,
+      "descriptivePairedBootstrap95": [
+        0.0,
+        0.0
+      ],
+      "eliminationRateChange": 0,
+      "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+    }
+  },
+  "pursuit": {
+    "all": {
+      "cases": 2,
+      "meanPenalizedDelaySeconds": 0.9999999999999999,
+      "meanDurationSeconds": 1.0,
+      "medianDurationSeconds": 1.0,
+      "successfulEscapes": 0,
+      "meanSuccessfulEscapeSeconds": null,
+      "escapeRate": 0.0,
+      "eliminationRate": 0.0,
+      "timeoutRate": 1.0,
+      "meanCaptures": 0,
+      "meanRemainingLives": 5,
+      "simulationFrames": 60,
+      "movementChoiceDensity": 0.1,
+      "individualChoicesPerGhostFrame": 0.041666666666666664,
+      "wallSeconds": 0.14000000013038516
+    },
+    "byMaze": {
+      "0": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.0779999999795109
+      },
+      "1": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.06200000015087426
+      }
+    },
+    "byExitPair": {
+      "(0, (6, 15))": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.0779999999795109
+      },
+      "(1, (6, 18))": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.06200000015087426
+      }
+    },
+    "episodes": [
+      {
+        "episodeId": 0,
+        "mazeIndex": 0,
+        "environmentSeed": 119000000,
+        "ghostSeed": 120000000,
+        "exitColumns": [
+          6,
+          15
+        ],
+        "seed": 119000000,
+        "outcome": "timeout",
+        "captures": 0,
+        "lifeLost": false,
+        "stepCount": 30,
+        "elapsedSeconds": 1.0,
+        "score": 0.9999999999999999,
+        "choiceFrames": 3,
+        "ghostChoices": 5,
+        "wallSeconds": 0.0779999999795109
+      },
+      {
+        "episodeId": 1,
+        "mazeIndex": 1,
+        "environmentSeed": 119000004,
+        "ghostSeed": 120000001,
+        "exitColumns": [
+          6,
+          18
+        ],
+        "seed": 119000004,
+        "outcome": "timeout",
+        "captures": 0,
+        "lifeLost": false,
+        "stepCount": 30,
+        "elapsedSeconds": 1.0,
+        "score": 0.9999999999999999,
+        "choiceFrames": 3,
+        "ghostChoices": 5,
+        "wallSeconds": 0.06200000015087426
+      }
+    ],
+    "versusInitial": {
+      "pairedCases": 2,
+      "meanScoreGainSeconds": 0.0,
+      "descriptivePairedBootstrap95": [
+        0.0,
+        0.0
+      ],
+      "eliminationRateChange": 0,
+      "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+    }
+  },
+  "coordinated": {
+    "all": {
+      "cases": 2,
+      "meanPenalizedDelaySeconds": 0.9999999999999999,
+      "meanDurationSeconds": 1.0,
+      "medianDurationSeconds": 1.0,
+      "successfulEscapes": 0,
+      "meanSuccessfulEscapeSeconds": null,
+      "escapeRate": 0.0,
+      "eliminationRate": 0.0,
+      "timeoutRate": 1.0,
+      "meanCaptures": 0,
+      "meanRemainingLives": 5,
+      "simulationFrames": 60,
+      "movementChoiceDensity": 0.1,
+      "individualChoicesPerGhostFrame": 0.041666666666666664,
+      "wallSeconds": 0.2190000000409782
+    },
+    "byMaze": {
+      "0": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.10900000017136335
+      },
+      "1": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.10999999986961484
+      }
+    },
+    "byExitPair": {
+      "(0, (6, 15))": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.10900000017136335
+      },
+      "(1, (6, 18))": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.10999999986961484
+      }
+    },
+    "episodes": [
+      {
+        "episodeId": 0,
+        "mazeIndex": 0,
+        "environmentSeed": 119000000,
+        "ghostSeed": 120000000,
+        "exitColumns": [
+          6,
+          15
+        ],
+        "seed": 119000000,
+        "outcome": "timeout",
+        "captures": 0,
+        "lifeLost": false,
+        "stepCount": 30,
+        "elapsedSeconds": 1.0,
+        "score": 0.9999999999999999,
+        "choiceFrames": 3,
+        "ghostChoices": 5,
+        "wallSeconds": 0.10900000017136335
+      },
+      {
+        "episodeId": 1,
+        "mazeIndex": 1,
+        "environmentSeed": 119000004,
+        "ghostSeed": 120000001,
+        "exitColumns": [
+          6,
+          18
+        ],
+        "seed": 119000004,
+        "outcome": "timeout",
+        "captures": 0,
+        "lifeLost": false,
+        "stepCount": 30,
+        "elapsedSeconds": 1.0,
+        "score": 0.9999999999999999,
+        "choiceFrames": 3,
+        "ghostChoices": 5,
+        "wallSeconds": 0.10999999986961484
+      }
+    ],
+    "versusInitial": {
+      "pairedCases": 2,
+      "meanScoreGainSeconds": 0.0,
+      "descriptivePairedBootstrap95": [
+        0.0,
+        0.0
+      ],
+      "eliminationRateChange": 0,
+      "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+    }
+  },
+  "Episode1": {
+    "all": {
+      "cases": 2,
+      "meanPenalizedDelaySeconds": 0.9999999999999999,
+      "meanDurationSeconds": 1.0,
+      "medianDurationSeconds": 1.0,
+      "successfulEscapes": 0,
+      "meanSuccessfulEscapeSeconds": null,
+      "escapeRate": 0.0,
+      "eliminationRate": 0.0,
+      "timeoutRate": 1.0,
+      "meanCaptures": 0,
+      "meanRemainingLives": 5,
+      "simulationFrames": 60,
+      "movementChoiceDensity": 0.1,
+      "individualChoicesPerGhostFrame": 0.041666666666666664,
+      "wallSeconds": 0.2339999999385327
+    },
+    "byMaze": {
+      "0": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.125
+      },
+      "1": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.10899999993853271
+      }
+    },
+    "byExitPair": {
+      "(0, (6, 15))": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.125
+      },
+      "(1, (6, 18))": {
+        "cases": 1,
+        "meanPenalizedDelaySeconds": 0.9999999999999999,
+        "meanDurationSeconds": 1.0,
+        "medianDurationSeconds": 1.0,
+        "successfulEscapes": 0,
+        "meanSuccessfulEscapeSeconds": null,
+        "escapeRate": 0.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 1.0,
+        "meanCaptures": 0,
+        "meanRemainingLives": 5,
+        "simulationFrames": 30,
+        "movementChoiceDensity": 0.1,
+        "individualChoicesPerGhostFrame": 0.041666666666666664,
+        "wallSeconds": 0.10899999993853271
+      }
+    },
+    "episodes": [
+      {
+        "episodeId": 0,
+        "mazeIndex": 0,
+        "environmentSeed": 119000000,
+        "ghostSeed": 120000000,
+        "exitColumns": [
+          6,
+          15
+        ],
+        "seed": 119000000,
+        "outcome": "timeout",
+        "captures": 0,
+        "lifeLost": false,
+        "stepCount": 30,
+        "elapsedSeconds": 1.0,
+        "score": 0.9999999999999999,
+        "choiceFrames": 3,
+        "ghostChoices": 5,
+        "wallSeconds": 0.125
+      },
+      {
+        "episodeId": 1,
+        "mazeIndex": 1,
+        "environmentSeed": 119000004,
+        "ghostSeed": 120000001,
+        "exitColumns": [
+          6,
+          18
+        ],
+        "seed": 119000004,
+        "outcome": "timeout",
+        "captures": 0,
+        "lifeLost": false,
+        "stepCount": 30,
+        "elapsedSeconds": 1.0,
+        "score": 0.9999999999999999,
+        "choiceFrames": 3,
+        "ghostChoices": 5,
+        "wallSeconds": 0.10899999993853271
+      }
+    ],
+    "versusInitial": {
+      "pairedCases": 2,
+      "meanScoreGainSeconds": 0.0,
+      "descriptivePairedBootstrap95": [
+        0.0,
+        0.0
+      ],
+      "eliminationRateChange": 0,
+      "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+    }
+  }
+}

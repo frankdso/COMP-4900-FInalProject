@@ -76,6 +76,7 @@ class CommunicationPPOTrainer:
                                           + list(self.team.critic.parameters()), lr=config.learningRate)
         self.rng = np.random.default_rng(config.seed + 10)
         self.history = []
+        self.updateHistory = []
         self.demonstrations = []
         self.demonstrationHistory = []
         self.metrics = {'simulationFrames': 0, 'movementChoiceFrames': 0,
@@ -131,7 +132,9 @@ class CommunicationPPOTrainer:
             loss.backward()
             self.optimizer.step()
 
-    def update(self, rows):
+    def update(self, rows, stopCheck=None):
+        if stopCheck:
+            stopCheck()
         features = torch.tensor(np.stack([row['actorFeatures'] for row in rows]).tolist(), dtype=torch.float32)
         masks = torch.tensor(np.stack([row['masks'] for row in rows]).tolist(), dtype=torch.bool)
         actions = torch.tensor(np.stack([row['actions'] for row in rows]).tolist(), dtype=torch.long)
@@ -148,6 +151,8 @@ class CommunicationPPOTrainer:
         for _ in range(self.config.epochs):
             order = self.rng.permutation(len(rows))
             for start in range(0, len(rows), self.config.minibatchSize):
+                if stopCheck:
+                    stopCheck()
                 indexes = torch.tensor(order[start:start + self.config.minibatchSize].tolist(), dtype=torch.long)
                 actionLogits = self.team.actor(features[indexes]).squeeze(-1).masked_fill(~masks[indexes], -1e9)
                 actionDistribution = torch.distributions.Categorical(logits=actionLogits)
@@ -167,19 +172,34 @@ class CommunicationPPOTrainer:
                 self.optimizer.zero_grad()
                 loss.backward()
                 parameters = list(self.team.actor.parameters()) + list(self.team.sender.parameters()) + list(self.team.critic.parameters())
-                torch.nn.utils.clip_grad_norm_(parameters, 1)
+                gradientNorm = torch.nn.utils.clip_grad_norm_(parameters, 1)
                 self.optimizer.step()
+                self.updateHistory.append({'actorLoss': float(actorLoss.detach()),
+                    'valueLoss': float(functional.mse_loss(values, targets[indexes]).detach()),
+                    'meanEntropy': float(entropy.detach().mean()),
+                    'unclippedGradientNorm': float(gradientNorm),
+                    'clipFraction': float(((ratio.detach() - 1).abs() > self.config.clipRatio).float().mean()),
+                    'activeSamples': int(selected.sum()), 'samples': len(indexes)})
                 self.metrics['gradientUpdates'] += 1
                 self.metrics['criticGradientUpdates'] += 1
                 self.metrics['actorGradientUpdates'] += int(selected.any())
 
-    def train(self, progress=None):
+    def train(self, progress=None, *, stopCheck=None, progressEvery=100, reservedScenarios=(),
+              resumeBatch=None, episodeSeeds=None, potentialSeconds=None):
+        if resumeBatch is not None and (self.config.demonstrationEpisodes or self.config.communication):
+            raise ValueError('Batch recovery is limited to teacher-free silent training')
         if self.config.demonstrationEpisodes:
             self.warmStart()
             if progress:
                 progress(self, 'warmStart')
-        batch = []
-        for episode in range(self.config.episodes):
+        if progressEvery < 1:
+            raise ValueError("progressEvery must be positive")
+        self.pendingBatch = batch = [] if resumeBatch is None else resumeBatch
+        firstEpisode = 0 if resumeBatch is None else len(self.history)
+        self.partialEpisode = None
+        for episode in range(firstEpisode, self.config.episodes):
+            if stopCheck:
+                stopCheck()
             started = time.perf_counter()
             config = EnvironmentConfig(mazeIndex=episode % 2, maxEpisodeSteps=self.config.maxEpisodeSteps,
                                        ghostCapturePenaltySeconds=self.config.capturePenaltySeconds)
@@ -188,15 +208,39 @@ class CommunicationPPOTrainer:
             rows = []
             rewards = []
             seed = int(self.rng.integers(0, 2**31))
+            if episodeSeeds is None:
+                while (config.mazeIndex, seed) in reservedScenarios:
+                    seed = int(self.rng.integers(0, 2**31))
+            else:
+                seed = episodeSeeds[episode]
+                if (config.mazeIndex, seed) in reservedScenarios:
+                    raise ValueError('Scheduled training reset overlaps a reserved scenario')
+            self.partialEpisode = {'episode': episode, 'mazeIndex': config.mazeIndex,
+                                   'environmentSeed': seed, 'rows': rows, 'rewards': rewards}
             try:
                 observations, _ = environment.reset(seed)
                 if isinstance(self.pacman, PacmanTimePolicy):
                     self.pacman.reset()
+                previousPotential = initialPotential = potentialSeconds(observations['pacman'], config) if potentialSeconds else 0.0
+                totalBonus = 0.0
+                respawnBonuses = []
                 while True:
+                    if stopCheck:
+                        stopCheck()
                     actions = self.team.selectActions(observations)
                     rows.append(self.team.lastDecision)
                     observations, _, terminated, truncated, info = environment.step(self.pacman.selectAction(observations['pacman']), actions)
-                    rewards.append(getGhostLearningReward(info, config) / 10)
+                    taskReward = getGhostLearningReward(info, config)
+                    if potentialSeconds:
+                        following = 0.0 if terminated or truncated else potentialSeconds(observations['pacman'], config)
+                        bonus = following - previousPotential
+                        totalBonus += bonus
+                        previousPotential = following
+                        taskReward += bonus
+                        if info.lifeLost and not (terminated or truncated):
+                            respawnBonuses.append(bonus)
+                    rewards.append(taskReward / 10)
+                    self.partialEpisode['state'] = observations['pacman'].state
                     if terminated or truncated:
                         break
                 advantages, targets = getAdvantages(rewards, [row['value'] for row in rows], self.config.gaeLambda)
@@ -211,16 +255,22 @@ class CommunicationPPOTrainer:
                                   'messageDecisionFrames': sum(bool(row['messageReady']) for row in rows)}
                 for name, count in episodeMetrics.items():
                     self.metrics[name] += count
-                self.history.append({'episode': episode, 'mazeIndex': config.mazeIndex, **asdict(info),
-                                     'teamScoreSeconds': sum(rewards) * 10,
+                self.history.append({'episode': episode, 'mazeIndex': config.mazeIndex, 'environmentSeed': seed, **asdict(info),
+                                     'teamScoreSeconds': sum(rewards) * 10 - totalBonus,
                                      **episodeMetrics,
                                      'episodeWallSeconds': time.perf_counter() - started})
+                if potentialSeconds:
+                    if not math.isclose(totalBonus, -initialPotential, abs_tol=1e-8):
+                        raise ArithmeticError('Position bonuses did not telescope over the episode')
+                    self.history[-1].update(initialPotentialSeconds=initialPotential, shapingSeconds=totalBonus,
+                                            respawnBonusesSeconds=respawnBonuses)
             finally:
                 environment.close()
+            self.partialEpisode = None
             if (episode + 1) % self.config.batchEpisodes == 0 or episode + 1 == self.config.episodes:
-                self.update(batch)
+                self.update(batch, stopCheck=stopCheck)
                 batch.clear()
-            if progress and (episode + 1) % 100 == 0:
+            if progress and (episode + 1) % progressEvery == 0:
                 progress(self, 'ppo')
         if hashlib.sha256(self.pacmanCheckpoint.read_bytes()).hexdigest() != self.pacmanHash:
             raise RuntimeError('Frozen Pac-Man checkpoint changed')

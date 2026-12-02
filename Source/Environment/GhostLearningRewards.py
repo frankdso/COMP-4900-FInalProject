@@ -6,5 +6,5 @@ def getGhostLearningReward(info, config):
     if info.lifeLost:
         reward -= config.ghostCapturePenaltySeconds
     if info.outcome == 'lives_exhausted':
-        reward -= info.elapsedSeconds  # Forfeit all delay on the last-life kill.
+        reward -= info.elapsedSeconds
     return reward

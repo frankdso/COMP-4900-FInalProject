@@ -41,7 +41,7 @@ def getGhostActionFeatures(observation, messages):
             rows.append(np.zeros(ACTOR_FEATURE_COUNT, dtype=np.float32))
             continue
         base = core.getFeatures(observation, action)
-        # The actor can learn to pursue its announced exit, spread out or ignore it.
+
         extras = [*[float(own == intent) for intent in range(3)], *counts,
                   base[25] * float(own == 0), base[26] * float(own == 1), base[24] * float(own == 2),
                   counts[0] * base[25], counts[1] * base[26]]

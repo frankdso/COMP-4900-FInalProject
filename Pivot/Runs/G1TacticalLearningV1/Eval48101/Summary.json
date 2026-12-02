@@ -1,0 +1,14 @@
+{
+  "games": 28,
+  "escapes": 28,
+  "violations": 3,
+  "aliveTimeouts": 0,
+  "compliantTimeouts": 0,
+  "eliminations": 0,
+  "meanCaptures": 0.8571428571428571,
+  "firstLifeSeconds": 4.333333333333333,
+  "meanSuccessfulSeconds": 9.21547619047619,
+  "meanScore": -0.04523809523810919,
+  "meanHistoricalScore": 7.501190476190477,
+  "evaluationSeconds": 21.625
+}

@@ -1,0 +1,10 @@
+{
+  "pairedCases": 28,
+  "meanScoreGainSeconds": 3.000000000000192,
+  "descriptivePairedBootstrap95": [
+    -4.949047619047349,
+    10.729017857143129
+  ],
+  "eliminationRateChange": 0,
+  "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+}

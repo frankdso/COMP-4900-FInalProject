@@ -104,7 +104,7 @@ def main():
         if seed in configs:
             if metadata["trainingConfig"] != asdict(configs[seed]) or metadata["pacmanHash"] != pacmanHash:
                 parser.error("Reused checkpoint differs from replication protocol")
-            # Compare actual environment/policy/training source with the old experiment.
+
             oldReportPath=args.reuse_checkpoint.parent/"Report.json"
             if oldReportPath.exists():
                 old=json.loads(oldReportPath.read_text(encoding="utf-8"))

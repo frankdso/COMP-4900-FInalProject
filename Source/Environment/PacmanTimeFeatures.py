@@ -66,7 +66,7 @@ def getPacmanTimeFeatures(observation: AgentObservation) -> tuple[np.ndarray, np
     currentDistance = getExitDistance(observation)
     mask = np.array(observation.actionMask, dtype=bool)
     if not actor.decisionReady:
-        mask[-1] = False  # Existing STAY means continue in a corridor.
+        mask[-1] = False
     rows = []
     for action in ACTION_ORDER:
         destination: Position = (edges.get((actor.node, int(action)), actor.position)

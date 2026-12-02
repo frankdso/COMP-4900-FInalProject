@@ -1,0 +1,12 @@
+{
+  "episode": 328,
+  "metrics": {
+    "simulationFrames": 135897,
+    "movementChoiceFrames": 17295,
+    "ghostMovementChoices": 21578,
+    "messageDecisionFrames": 0,
+    "gradientUpdates": 3303,
+    "actorGradientUpdates": 3285,
+    "criticGradientUpdates": 3303
+  }
+}

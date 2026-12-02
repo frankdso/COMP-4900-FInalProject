@@ -1,0 +1,16 @@
+{
+  "latex-workshop.latex.tools": [
+    {
+      "name": "project-tectonic",
+      "command": "python",
+      "args": ["%DIR%/BuildReport.py", "%DOC_EXT%"]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {"name": "Build preliminary design (Tectonic)", "tools": ["project-tectonic"]}
+  ],
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.view.pdf.tab.editorGroup": "right",
+  "latex-workshop.view.pdf.zoom": "page-width"
+}

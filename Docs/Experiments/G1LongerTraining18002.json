@@ -1,0 +1,99 @@
+{
+  "experimentId": "G1-LongerTraining-Seed18002",
+  "status": "completed_pending_p1_decision",
+  "owner": "Francis D Souza",
+  "hypothesis": "Extending training from 100 to 300 episodes improves penalized delay while maintaining delay before capture or escape.",
+  "p0Checkpoint": "Artifacts/PacmanTimeRuns/PilotV3Seed21000/FinalPacman.pt",
+  "p0Sha256": "b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548",
+  "policyFamily": "time-objective-double-dqn-v1",
+  "config": {
+    "seed": 18002,
+    "episodes": 300,
+    "demonstrationEpisodes": 0,
+    "demonstrationUpdates": 0,
+    "communication": false,
+    "maxEpisodeSteps": 3600,
+    "capturePenaltySeconds": 2.0,
+    "batchEpisodes": 4,
+    "epochs": 3,
+    "minibatchSize": 128,
+    "learningRate": 0.0003,
+    "clipRatio": 0.2,
+    "gaeLambda": 0.98,
+    "entropyWeight": 0.005
+  },
+  "budget": {
+    "maximumTrainingFrames": 360000,
+    "expectedCpuMinutes": "Approximately 10?20 elapsed minutes per seed. Hard cap is 30 minutes per seed including evaluation.",
+    "wallLimitMinutesIncludingEvaluations": 30,
+    "workers": 1,
+    "torchThreads": 1,
+    "onLimit": "Save an interrupted, non-final run after a safe episode/update boundary; do not label a partial budget as completed."
+  },
+  "developmentEvaluation": {
+    "suiteSeed": 119000000,
+    "cases": 28,
+    "horizonSeconds": 120,
+    "checkpointEpisodes": [
+      0,
+      100,
+      300
+    ],
+    "ghostModes": "silent explicitly, including reload",
+    "baselines": [
+      "same initial shared neural policy",
+      "RandomGhostPolicy",
+      "PursuitGhostPolicy",
+      "CoordinatedGhostTeam"
+    ],
+    "primaryMetrics": [
+      "paired penalized team-score gain seconds",
+      "elimination rate",
+      "alive timeout rate",
+      "captures",
+      "escape rate"
+    ],
+    "diagnostics": [
+      "per-maze and exit-pair scores",
+      "meaningful choice frames",
+      "individual ghost choices",
+      "optimizer updates",
+      "training returns",
+      "wall time",
+      "finite parameters",
+      "selected traces"
+    ],
+    "interpretation": "Two matched training-budget checks on the original development suite. Report both seeds and preserve the final test."
+  },
+  "progressCriterionProposed": {
+    "candidate": "Episode300 for both seeds",
+    "meanScoreGainVsInitializationSecondsAtLeastPerSeed": 0.5,
+    "meanScoreGainVsEpisode100PositivePerSeed": true,
+    "noAdditionalEliminationsVsInitializationPerSeed": true,
+    "preCaptureOrEpisodeEndTimeGainVsEpisode100PositivePerSeed": true,
+    "checkCaptureFreeEscapeTimesAndRouteEvidence": true,
+    "stopRule": "Stop G1 tuning after these two runs. Report mixed or incomplete evidence if the condition fails or a cap interrupts a run. Decide the P1 scope after review."
+  },
+  "fallbackGate": "Report both final checkpoints and reassess P1. Any further training or fallback requires a new decision.",
+  "outputDirectoryProposed": "Pivot/Runs/G1LongerTrainingSeed18002",
+  "outputDirectoryMustBeNew": true,
+  "requiredArtifacts": [
+    "plan and exact cases",
+    "Git base/source hashes/patch identity",
+    "initial/scheduled/final or interrupted checkpoints",
+    "training and development histories",
+    "frames/choices/updates/runtime",
+    "P0 and output hashes",
+    "failures and limitations",
+    "AI-assistance/human-review record"
+  ],
+  "captureSensitivity": "lambda2/5/10 is separate; no sweep in this pilot or main P1/control contrast",
+  "finalHoldout": "Not used by this pilot; reserve and document a fresh suite only after checking experiment history.",
+  "runnerStatus": "Use the explicit --max-episodes 300 option.",
+  "professorApproval": "pending; no documentary confirmation accessible",
+  "humanTrainingApproval": "Approved in chat after the proposal for two fresh runs of up to 300 episodes using the original seeds.",
+  "scenarioSeparation": "Reject training (mazeIndex, environmentSeed) pairs reserved by development evaluation. Same seven layouts/exit pairs remain shared; this is not unseen-maze evaluation.",
+  "extendsExperimentId": "G1-TeacherFree-Replication-Seed18002",
+  "completedReport": "Pivot/Reports/G1LongerTraining/Report.md",
+  "completedOutputDirectory": "Pivot/Runs/G1LongerTrainingSeed18002"
+}

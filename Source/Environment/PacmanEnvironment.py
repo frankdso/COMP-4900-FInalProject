@@ -64,7 +64,7 @@ class PacmanEnvironment:
         for agentId, name, start in zip(AGENT_IDS, (PACMAN, BLINKY, PINKY, INKY, CLYDE), starts):
             node = self._maze.getNode(*start)
             self._actors.append(Actor(agentId, name, node, node, node.position.asTuple()))
-        # Preserve the imported Pac-Man start between nodes, facing left.
+
         pacman = self._actors[0]
         pacman.direction = Action.LEFT
         pacman.target = pacman.node.neighbors[LEFT]
@@ -118,7 +118,7 @@ class PacmanEnvironment:
         captured = False
         if self.config.ghostsEnabled:
             for index, ghost in enumerate(self._actors[1:], 1):
-                # A portal jumps between edges; never sweep a collision through the maze.
+
                 if teleported[0] or teleported[index]:
                     contact = CollisionManager.isContact(pacman.position, pacman.position, ghost.position, ghost.position)
                 else:

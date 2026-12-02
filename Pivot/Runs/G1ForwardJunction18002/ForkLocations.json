@@ -1,0 +1,381 @@
+[
+  {
+    "case": 0,
+    "maze": 0,
+    "step": 30,
+    "ghost": "clyde",
+    "tile": [
+      15.5,
+      17.0
+    ],
+    "legalActions": [
+      "DOWN",
+      "LEFT"
+    ]
+  },
+  {
+    "case": 1,
+    "maze": 1,
+    "step": 35,
+    "ghost": "inky",
+    "tile": [
+      13.5,
+      14.0
+    ],
+    "legalActions": [
+      "LEFT",
+      "RIGHT"
+    ]
+  },
+  {
+    "case": 2,
+    "maze": 0,
+    "step": 30,
+    "ghost": "clyde",
+    "tile": [
+      15.5,
+      17.0
+    ],
+    "legalActions": [
+      "DOWN",
+      "LEFT"
+    ]
+  },
+  {
+    "case": 3,
+    "maze": 1,
+    "step": 35,
+    "ghost": "inky",
+    "tile": [
+      13.5,
+      14.0
+    ],
+    "legalActions": [
+      "LEFT",
+      "RIGHT"
+    ]
+  },
+  {
+    "case": 4,
+    "maze": 0,
+    "step": 30,
+    "ghost": "clyde",
+    "tile": [
+      15.5,
+      17.0
+    ],
+    "legalActions": [
+      "UP",
+      "LEFT"
+    ]
+  },
+  {
+    "case": 5,
+    "maze": 1,
+    "step": 35,
+    "ghost": "inky",
+    "tile": [
+      13.5,
+      14.0
+    ],
+    "legalActions": [
+      "LEFT",
+      "RIGHT"
+    ]
+  },
+  {
+    "case": 7,
+    "maze": 1,
+    "step": 35,
+    "ghost": "inky",
+    "tile": [
+      13.5,
+      14.0
+    ],
+    "legalActions": [
+      "LEFT",
+      "RIGHT"
+    ]
+  },
+  {
+    "case": 8,
+    "maze": 0,
+    "step": 97,
+    "ghost": "blinky",
+    "tile": [
+      6.0,
+      8.0
+    ],
+    "legalActions": [
+      "UP",
+      "LEFT",
+      "RIGHT"
+    ]
+  },
+  {
+    "case": 9,
+    "maze": 1,
+    "step": 42,
+    "ghost": "blinky",
+    "tile": [
+      9.0,
+      18.0
+    ],
+    "legalActions": [
+      "DOWN",
+      "LEFT"
+    ]
+  },
+  {
+    "case": 10,
+    "maze": 0,
+    "step": 30,
+    "ghost": "clyde",
+    "tile": [
+      15.5,
+      17.0
+    ],
+    "legalActions": [
+      "UP",
+      "LEFT"
+    ]
+  },
+  {
+    "case": 11,
+    "maze": 1,
+    "step": 55,
+    "ghost": "clyde",
+    "tile": [
+      13.5,
+      14.0
+    ],
+    "legalActions": [
+      "LEFT",
+      "RIGHT"
+    ]
+  },
+  {
+    "case": 12,
+    "maze": 0,
+    "step": 30,
+    "ghost": "clyde",
+    "tile": [
+      15.5,
+      17.0
+    ],
+    "legalActions": [
+      "DOWN",
+      "LEFT"
+    ]
+  },
+  {
+    "case": 13,
+    "maze": 1,
+    "step": 42,
+    "ghost": "blinky",
+    "tile": [
+      9.0,
+      18.0
+    ],
+    "legalActions": [
+      "DOWN",
+      "LEFT"
+    ]
+  },
+  {
+    "case": 14,
+    "maze": 0,
+    "step": 35,
+    "ghost": "inky",
+    "tile": [
+      13.5,
+      14.0
+    ],
+    "legalActions": [
+      "LEFT",
+      "RIGHT"
+    ]
+  },
+  {
+    "case": 15,
+    "maze": 1,
+    "step": 42,
+    "ghost": "blinky",
+    "tile": [
+      18.0,
+      18.0
+    ],
+    "legalActions": [
+      "DOWN",
+      "RIGHT"
+    ]
+  },
+  {
+    "case": 16,
+    "maze": 0,
+    "step": 35,
+    "ghost": "inky",
+    "tile": [
+      13.5,
+      14.0
+    ],
+    "legalActions": [
+      "LEFT",
+      "RIGHT"
+    ]
+  },
+  {
+    "case": 17,
+    "maze": 1,
+    "step": 35,
+    "ghost": "inky",
+    "tile": [
+      13.5,
+      14.0
+    ],
+    "legalActions": [
+      "LEFT",
+      "RIGHT"
+    ]
+  },
+  {
+    "case": 18,
+    "maze": 0,
+    "step": 38,
+    "ghost": "blinky",
+    "tile": [
+      18.0,
+      17.0
+    ],
+    "legalActions": [
+      "DOWN",
+      "RIGHT"
+    ]
+  },
+  {
+    "case": 19,
+    "maze": 1,
+    "step": 35,
+    "ghost": "inky",
+    "tile": [
+      13.5,
+      14.0
+    ],
+    "legalActions": [
+      "LEFT",
+      "RIGHT"
+    ]
+  },
+  {
+    "case": 20,
+    "maze": 0,
+    "step": 35,
+    "ghost": "inky",
+    "tile": [
+      13.5,
+      14.0
+    ],
+    "legalActions": [
+      "LEFT",
+      "RIGHT"
+    ]
+  },
+  {
+    "case": 21,
+    "maze": 1,
+    "step": 35,
+    "ghost": "inky",
+    "tile": [
+      13.5,
+      14.0
+    ],
+    "legalActions": [
+      "LEFT",
+      "RIGHT"
+    ]
+  },
+  {
+    "case": 22,
+    "maze": 0,
+    "step": 30,
+    "ghost": "clyde",
+    "tile": [
+      15.5,
+      17.0
+    ],
+    "legalActions": [
+      "DOWN",
+      "LEFT"
+    ]
+  },
+  {
+    "case": 23,
+    "maze": 1,
+    "step": 57,
+    "ghost": "pinky",
+    "tile": [
+      9.0,
+      18.0
+    ],
+    "legalActions": [
+      "DOWN",
+      "LEFT"
+    ]
+  },
+  {
+    "case": 25,
+    "maze": 1,
+    "step": 42,
+    "ghost": "blinky",
+    "tile": [
+      9.0,
+      18.0
+    ],
+    "legalActions": [
+      "DOWN",
+      "LEFT"
+    ]
+  },
+  {
+    "case": 27,
+    "maze": 1,
+    "step": 42,
+    "ghost": "blinky",
+    "tile": [
+      9.0,
+      18.0
+    ],
+    "legalActions": [
+      "DOWN",
+      "LEFT"
+    ]
+  },
+  {
+    "case": 29,
+    "maze": 1,
+    "step": 35,
+    "ghost": "inky",
+    "tile": [
+      13.5,
+      14.0
+    ],
+    "legalActions": [
+      "LEFT",
+      "RIGHT"
+    ]
+  },
+  {
+    "case": 31,
+    "maze": 1,
+    "step": 35,
+    "ghost": "inky",
+    "tile": [
+      13.5,
+      14.0
+    ],
+    "legalActions": [
+      "LEFT",
+      "RIGHT"
+    ]
+  }
+]

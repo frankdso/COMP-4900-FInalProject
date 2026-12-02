@@ -31,7 +31,7 @@ class TestHeuristicPacmanPolicy(unittest.TestCase):
 
     def testThreatInsideLongCorridorTriggersDetour(self):
         observation = self.makeCorridorObservation()
-        # Threats are 150 pixels from the endpoint; endpoint-only risk misses them.
+
         self.assertEqual(HeuristicPacmanPolicy().selectAction(observation), Action.UP)
 
     def testGhostDisabledOrZeroRiskKeepsDirectRoute(self):

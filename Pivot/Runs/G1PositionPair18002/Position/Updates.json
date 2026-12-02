@@ -1,0 +1,4295 @@
+[
+  {
+    "actorLoss": -0.22145840525627136,
+    "valueLoss": 0.047914959490299225,
+    "meanEntropy": 0.025328459218144417,
+    "unclippedGradientNorm": 0.4873363971710205,
+    "clipFraction": 0.0,
+    "activeSamples": 10,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.055193942040205,
+    "valueLoss": 0.0565691813826561,
+    "meanEntropy": 0.04521631821990013,
+    "unclippedGradientNorm": 0.2603515684604645,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.08356121182441711,
+    "valueLoss": 0.04352603852748871,
+    "meanEntropy": 0.04947611689567566,
+    "unclippedGradientNorm": 0.4913107454776764,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.02782558836042881,
+    "valueLoss": 0.03812682256102562,
+    "meanEntropy": 0.015163067728281021,
+    "unclippedGradientNorm": 0.3418101370334625,
+    "clipFraction": 0.0,
+    "activeSamples": 11,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.43595290184020996,
+    "valueLoss": 0.0408078171312809,
+    "meanEntropy": 0.06697143614292145,
+    "unclippedGradientNorm": 0.2573230564594269,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.06497680395841599,
+    "valueLoss": 0.03790245205163956,
+    "meanEntropy": 0.03850305825471878,
+    "unclippedGradientNorm": 0.40082061290740967,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.16426557302474976,
+    "valueLoss": 0.03663074970245361,
+    "meanEntropy": 0.01399762649089098,
+    "unclippedGradientNorm": 1.2403714656829834,
+    "clipFraction": 0.0,
+    "activeSamples": 10,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.05091904476284981,
+    "valueLoss": 0.03999548405408859,
+    "meanEntropy": 0.07548963278532028,
+    "unclippedGradientNorm": 0.2701314389705658,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.022948769852519035,
+    "valueLoss": 0.047003455460071564,
+    "meanEntropy": 0.059365127235651016,
+    "unclippedGradientNorm": 0.6762590408325195,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.05531129986047745,
+    "valueLoss": 0.03300275653600693,
+    "meanEntropy": 0.09643516689538956,
+    "unclippedGradientNorm": 0.7925391793251038,
+    "clipFraction": 0.0,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.11664070188999176,
+    "valueLoss": 0.03497802093625069,
+    "meanEntropy": 0.0513148158788681,
+    "unclippedGradientNorm": 0.8922516107559204,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.03610096871852875,
+    "valueLoss": 0.026487139984965324,
+    "meanEntropy": 0.054134611040353775,
+    "unclippedGradientNorm": 0.24531438946723938,
+    "clipFraction": 0.0,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.3141845464706421,
+    "valueLoss": 0.0331169068813324,
+    "meanEntropy": 0.045529190450906754,
+    "unclippedGradientNorm": 0.39247971773147583,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.26174449920654297,
+    "valueLoss": 0.03031095117330551,
+    "meanEntropy": 0.02524362877011299,
+    "unclippedGradientNorm": 0.8398744463920593,
+    "clipFraction": 0.0,
+    "activeSamples": 8,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.4824526309967041,
+    "valueLoss": 0.03177681192755699,
+    "meanEntropy": 0.04776668921113014,
+    "unclippedGradientNorm": 0.9548768401145935,
+    "clipFraction": 0.0,
+    "activeSamples": 11,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.3586731553077698,
+    "valueLoss": 0.030712537467479706,
+    "meanEntropy": 0.039807047694921494,
+    "unclippedGradientNorm": 0.557856559753418,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1608908474445343,
+    "valueLoss": 0.025310175493359566,
+    "meanEntropy": 0.04092138260602951,
+    "unclippedGradientNorm": 0.32974451780319214,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.42524656653404236,
+    "valueLoss": 0.038493700325489044,
+    "meanEntropy": 0.07066181302070618,
+    "unclippedGradientNorm": 0.2643647789955139,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.05689259245991707,
+    "valueLoss": 0.03307885304093361,
+    "meanEntropy": 0.047913167625665665,
+    "unclippedGradientNorm": 0.20857739448547363,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.29844924807548523,
+    "valueLoss": 0.03414679318666458,
+    "meanEntropy": 0.025128360837697983,
+    "unclippedGradientNorm": 0.1973738819360733,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2814444601535797,
+    "valueLoss": 0.024601735174655914,
+    "meanEntropy": 0.061482369899749756,
+    "unclippedGradientNorm": 0.778018593788147,
+    "clipFraction": 0.0078125,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.4049038887023926,
+    "valueLoss": 0.03657402843236923,
+    "meanEntropy": 0.039540573954582214,
+    "unclippedGradientNorm": 0.7021777629852295,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.42049074172973633,
+    "valueLoss": 0.032132066786289215,
+    "meanEntropy": 0.04007391259074211,
+    "unclippedGradientNorm": 0.2502783238887787,
+    "clipFraction": 0.0,
+    "activeSamples": 8,
+    "samples": 95
+  },
+  {
+    "actorLoss": -0.3643995523452759,
+    "valueLoss": 0.02739507332444191,
+    "meanEntropy": 0.06029965728521347,
+    "unclippedGradientNorm": 0.3660968542098999,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.14446212351322174,
+    "valueLoss": 0.03124108724296093,
+    "meanEntropy": 0.029418256133794785,
+    "unclippedGradientNorm": 0.4506947100162506,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.02732013165950775,
+    "valueLoss": 0.02580942213535309,
+    "meanEntropy": 0.06618545949459076,
+    "unclippedGradientNorm": 0.2638963460922241,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1389526128768921,
+    "valueLoss": 0.024540947750210762,
+    "meanEntropy": 0.06481167674064636,
+    "unclippedGradientNorm": 0.46704334020614624,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.3356936573982239,
+    "valueLoss": 0.023620961233973503,
+    "meanEntropy": 0.04575110599398613,
+    "unclippedGradientNorm": 0.2893421947956085,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.4767152965068817,
+    "valueLoss": 0.02393864467740059,
+    "meanEntropy": 0.04637766629457474,
+    "unclippedGradientNorm": 0.5638216137886047,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.31152257323265076,
+    "valueLoss": 0.025405319407582283,
+    "meanEntropy": 0.030378371477127075,
+    "unclippedGradientNorm": 0.19966275990009308,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.5929352641105652,
+    "valueLoss": 0.03272312134504318,
+    "meanEntropy": 0.04872240871191025,
+    "unclippedGradientNorm": 0.5181483030319214,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.233032688498497,
+    "valueLoss": 0.02937152236700058,
+    "meanEntropy": 0.034796953201293945,
+    "unclippedGradientNorm": 0.13854141533374786,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.19959449768066406,
+    "valueLoss": 0.025063812732696533,
+    "meanEntropy": 0.049793537706136703,
+    "unclippedGradientNorm": 0.34986940026283264,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.3483857810497284,
+    "valueLoss": 0.0208966676145792,
+    "meanEntropy": 0.06006430462002754,
+    "unclippedGradientNorm": 0.7030887603759766,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.037938814610242844,
+    "valueLoss": 0.027545448392629623,
+    "meanEntropy": 0.07268229126930237,
+    "unclippedGradientNorm": 0.5307077169418335,
+    "clipFraction": 0.0078125,
+    "activeSamples": 23,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.29319289326667786,
+    "valueLoss": 0.02432248555123806,
+    "meanEntropy": 0.054762933403253555,
+    "unclippedGradientNorm": 0.916886031627655,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.3526090085506439,
+    "valueLoss": 0.022642210125923157,
+    "meanEntropy": 0.045480478554964066,
+    "unclippedGradientNorm": 0.6178311109542847,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.08745235204696655,
+    "valueLoss": 0.02682352438569069,
+    "meanEntropy": 0.03696771338582039,
+    "unclippedGradientNorm": 0.13648277521133423,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.16325464844703674,
+    "valueLoss": 0.02451883628964424,
+    "meanEntropy": 0.04941831901669502,
+    "unclippedGradientNorm": 0.6582008004188538,
+    "clipFraction": 0.0078125,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.17196637392044067,
+    "valueLoss": 0.028094623237848282,
+    "meanEntropy": 0.03993922472000122,
+    "unclippedGradientNorm": 0.15223197638988495,
+    "clipFraction": 0.0078125,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.14197860658168793,
+    "valueLoss": 0.029862668365240097,
+    "meanEntropy": 0.03289955481886864,
+    "unclippedGradientNorm": 0.30323463678359985,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.4556956887245178,
+    "valueLoss": 0.021318506449460983,
+    "meanEntropy": 0.026990391314029694,
+    "unclippedGradientNorm": 0.20163443684577942,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.22505460679531097,
+    "valueLoss": 0.025440962985157967,
+    "meanEntropy": 0.040140487253665924,
+    "unclippedGradientNorm": 0.652459979057312,
+    "clipFraction": 0.0078125,
+    "activeSamples": 10,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.17127448320388794,
+    "valueLoss": 0.02441105619072914,
+    "meanEntropy": 0.06535797566175461,
+    "unclippedGradientNorm": 0.346560001373291,
+    "clipFraction": 0.0,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.27814844250679016,
+    "valueLoss": 0.028876643627882004,
+    "meanEntropy": 0.0632564127445221,
+    "unclippedGradientNorm": 0.6205044984817505,
+    "clipFraction": 0.0078125,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.5277007818222046,
+    "valueLoss": 0.024437637999653816,
+    "meanEntropy": 0.04829620569944382,
+    "unclippedGradientNorm": 0.4593846797943115,
+    "clipFraction": 0.021052632480859756,
+    "activeSamples": 11,
+    "samples": 95
+  },
+  {
+    "actorLoss": -0.1358591467142105,
+    "valueLoss": 0.02678353525698185,
+    "meanEntropy": 0.0484459362924099,
+    "unclippedGradientNorm": 0.3003268539905548,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.09298102557659149,
+    "valueLoss": 0.023771438747644424,
+    "meanEntropy": 0.055146474391222,
+    "unclippedGradientNorm": 0.21200913190841675,
+    "clipFraction": 0.0078125,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.034055013209581375,
+    "valueLoss": 0.018320124596357346,
+    "meanEntropy": 0.04805172234773636,
+    "unclippedGradientNorm": 0.23519718647003174,
+    "clipFraction": 0.0078125,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.17123213410377502,
+    "valueLoss": 0.019389912486076355,
+    "meanEntropy": 0.06609725207090378,
+    "unclippedGradientNorm": 0.6390268802642822,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.096967414021492,
+    "valueLoss": 0.029199182987213135,
+    "meanEntropy": 0.06330718100070953,
+    "unclippedGradientNorm": 0.32177647948265076,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.2779349684715271,
+    "valueLoss": 0.028159096837043762,
+    "meanEntropy": 0.06825188547372818,
+    "unclippedGradientNorm": 0.15559309720993042,
+    "clipFraction": 0.0,
+    "activeSamples": 24,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.3161602020263672,
+    "valueLoss": 0.02173505537211895,
+    "meanEntropy": 0.041516534984111786,
+    "unclippedGradientNorm": 0.4821353554725647,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.23143954575061798,
+    "valueLoss": 0.029498295858502388,
+    "meanEntropy": 0.04954982176423073,
+    "unclippedGradientNorm": 0.332093745470047,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1479206681251526,
+    "valueLoss": 0.023526329547166824,
+    "meanEntropy": 0.06171473115682602,
+    "unclippedGradientNorm": 0.3724324703216553,
+    "clipFraction": 0.0078125,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2659739851951599,
+    "valueLoss": 0.02869546040892601,
+    "meanEntropy": 0.05129028856754303,
+    "unclippedGradientNorm": 0.6447167992591858,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.9104292392730713,
+    "valueLoss": 0.020363297313451767,
+    "meanEntropy": 0.04692690819501877,
+    "unclippedGradientNorm": 1.4010655879974365,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.07082162797451019,
+    "valueLoss": 0.022886469960212708,
+    "meanEntropy": 0.02173462137579918,
+    "unclippedGradientNorm": 0.28332972526550293,
+    "clipFraction": 0.0,
+    "activeSamples": 10,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.427713543176651,
+    "valueLoss": 0.020790882408618927,
+    "meanEntropy": 0.05849798768758774,
+    "unclippedGradientNorm": 0.395841121673584,
+    "clipFraction": 0.0078125,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.21967148780822754,
+    "valueLoss": 0.020546117797493935,
+    "meanEntropy": 0.028919517993927002,
+    "unclippedGradientNorm": 0.7843862175941467,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.15593834221363068,
+    "valueLoss": 0.022724665701389313,
+    "meanEntropy": 0.0742231160402298,
+    "unclippedGradientNorm": 0.351035475730896,
+    "clipFraction": 0.0078125,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.2055114209651947,
+    "valueLoss": 0.022536374628543854,
+    "meanEntropy": 0.03460810333490372,
+    "unclippedGradientNorm": 0.49684977531433105,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.07226019352674484,
+    "valueLoss": 0.02674071677029133,
+    "meanEntropy": 0.05787060409784317,
+    "unclippedGradientNorm": 0.2881815731525421,
+    "clipFraction": 0.0078125,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.4803977608680725,
+    "valueLoss": 0.02407871000468731,
+    "meanEntropy": 0.037643831223249435,
+    "unclippedGradientNorm": 0.1742457151412964,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.008859788998961449,
+    "valueLoss": 0.02235010825097561,
+    "meanEntropy": 0.03765614330768585,
+    "unclippedGradientNorm": 0.3624327778816223,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.11211229115724564,
+    "valueLoss": 0.019719338044524193,
+    "meanEntropy": 0.028769858181476593,
+    "unclippedGradientNorm": 0.6617817878723145,
+    "clipFraction": 0.0,
+    "activeSamples": 9,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.014974964782595634,
+    "valueLoss": 0.019720464944839478,
+    "meanEntropy": 0.02584196627140045,
+    "unclippedGradientNorm": 1.0802708864212036,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.21541301906108856,
+    "valueLoss": 0.026380296796560287,
+    "meanEntropy": 0.04634193331003189,
+    "unclippedGradientNorm": 0.9809635877609253,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.15837638080120087,
+    "valueLoss": 0.02589271403849125,
+    "meanEntropy": 0.0569455660879612,
+    "unclippedGradientNorm": 0.5371982455253601,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 95
+  },
+  {
+    "actorLoss": -0.11862003803253174,
+    "valueLoss": 0.013814272359013557,
+    "meanEntropy": 0.05263255909085274,
+    "unclippedGradientNorm": 0.3312954008579254,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.7006499171257019,
+    "valueLoss": 0.023456484079360962,
+    "meanEntropy": 0.053492672741413116,
+    "unclippedGradientNorm": 0.6642531156539917,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.03410367667675018,
+    "valueLoss": 0.026088671758770943,
+    "meanEntropy": 0.06743445247411728,
+    "unclippedGradientNorm": 0.19395947456359863,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.06569503247737885,
+    "valueLoss": 0.024998532608151436,
+    "meanEntropy": 0.052197426557540894,
+    "unclippedGradientNorm": 1.9327627420425415,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2316564917564392,
+    "valueLoss": 0.02485157549381256,
+    "meanEntropy": 0.04500693082809448,
+    "unclippedGradientNorm": 0.7343599200248718,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1598091572523117,
+    "valueLoss": 0.02758203074336052,
+    "meanEntropy": 0.06701300293207169,
+    "unclippedGradientNorm": 1.0012507438659668,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.06268984824419022,
+    "valueLoss": 0.017951849848031998,
+    "meanEntropy": 0.07059995830059052,
+    "unclippedGradientNorm": 0.30463460087776184,
+    "clipFraction": 0.0,
+    "activeSamples": 24,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.03618445619940758,
+    "valueLoss": 0.04275279864668846,
+    "meanEntropy": 0.045655615627765656,
+    "unclippedGradientNorm": 0.6254810094833374,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.021733619272708893,
+    "valueLoss": 0.024713730439543724,
+    "meanEntropy": 0.047098830342292786,
+    "unclippedGradientNorm": 0.27834028005599976,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.06032222881913185,
+    "valueLoss": 0.017747577279806137,
+    "meanEntropy": 0.07133090496063232,
+    "unclippedGradientNorm": 0.3498428165912628,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.2942591607570648,
+    "valueLoss": 0.026112737134099007,
+    "meanEntropy": 0.08771880716085434,
+    "unclippedGradientNorm": 0.5940027832984924,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.16888248920440674,
+    "valueLoss": 0.020245768129825592,
+    "meanEntropy": 0.06458958983421326,
+    "unclippedGradientNorm": 0.582558810710907,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.0034386166371405125,
+    "valueLoss": 0.016616640612483025,
+    "meanEntropy": 0.03978344425559044,
+    "unclippedGradientNorm": 0.5677940845489502,
+    "clipFraction": 0.0,
+    "activeSamples": 11,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.0657048299908638,
+    "valueLoss": 0.015307961031794548,
+    "meanEntropy": 0.04021919518709183,
+    "unclippedGradientNorm": 1.5602271556854248,
+    "clipFraction": 0.0,
+    "activeSamples": 11,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.34602582454681396,
+    "valueLoss": 0.014559071511030197,
+    "meanEntropy": 0.0413057841360569,
+    "unclippedGradientNorm": 0.2823539078235626,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.04694633558392525,
+    "valueLoss": 0.020303158089518547,
+    "meanEntropy": 0.06862210482358932,
+    "unclippedGradientNorm": 0.23268906772136688,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.17525535821914673,
+    "valueLoss": 0.012814480811357498,
+    "meanEntropy": 0.05394473671913147,
+    "unclippedGradientNorm": 0.6413809061050415,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.10515643656253815,
+    "valueLoss": 0.0177743062376976,
+    "meanEntropy": 0.04485097527503967,
+    "unclippedGradientNorm": 0.268349826335907,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.31032153964042664,
+    "valueLoss": 0.015249687246978283,
+    "meanEntropy": 0.051514580845832825,
+    "unclippedGradientNorm": 0.44409993290901184,
+    "clipFraction": 0.0,
+    "activeSamples": 8,
+    "samples": 55
+  },
+  {
+    "actorLoss": -0.04335019364953041,
+    "valueLoss": 0.02355130761861801,
+    "meanEntropy": 0.06786762923002243,
+    "unclippedGradientNorm": 0.626795768737793,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.14989161491394043,
+    "valueLoss": 0.016988035291433334,
+    "meanEntropy": 0.04438267648220062,
+    "unclippedGradientNorm": 0.6612054109573364,
+    "clipFraction": 0.0078125,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.8361914753913879,
+    "valueLoss": 0.016662098467350006,
+    "meanEntropy": 0.040647972375154495,
+    "unclippedGradientNorm": 0.8537348508834839,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.18104662001132965,
+    "valueLoss": 0.017802933230996132,
+    "meanEntropy": 0.05786287784576416,
+    "unclippedGradientNorm": 0.4497378170490265,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.21967069804668427,
+    "valueLoss": 0.01726788654923439,
+    "meanEntropy": 0.022351088002324104,
+    "unclippedGradientNorm": 0.24571475386619568,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.34903672337532043,
+    "valueLoss": 0.010626530274748802,
+    "meanEntropy": 0.03364770859479904,
+    "unclippedGradientNorm": 0.30323922634124756,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.28882840275764465,
+    "valueLoss": 0.012946686707437038,
+    "meanEntropy": 0.09770406037569046,
+    "unclippedGradientNorm": 0.3092415928840637,
+    "clipFraction": 0.0,
+    "activeSamples": 26,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.24600322544574738,
+    "valueLoss": 0.02138444595038891,
+    "meanEntropy": 0.05211608111858368,
+    "unclippedGradientNorm": 0.4621066749095917,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.3617067039012909,
+    "valueLoss": 0.021218888461589813,
+    "meanEntropy": 0.0707983449101448,
+    "unclippedGradientNorm": 0.2393801361322403,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.23826435208320618,
+    "valueLoss": 0.01821916736662388,
+    "meanEntropy": 0.062328487634658813,
+    "unclippedGradientNorm": 0.26796069741249084,
+    "clipFraction": 0.0,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.11147160828113556,
+    "valueLoss": 0.01603623293340206,
+    "meanEntropy": 0.0591752827167511,
+    "unclippedGradientNorm": 0.2774014472961426,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.05020797252655029,
+    "valueLoss": 0.021451283246278763,
+    "meanEntropy": 0.03014523908495903,
+    "unclippedGradientNorm": 0.40836381912231445,
+    "clipFraction": 0.0078125,
+    "activeSamples": 11,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.07839656621217728,
+    "valueLoss": 0.01560825016349554,
+    "meanEntropy": 0.046250902116298676,
+    "unclippedGradientNorm": 0.33494052290916443,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.06775692850351334,
+    "valueLoss": 0.014977854676544666,
+    "meanEntropy": 0.06224575638771057,
+    "unclippedGradientNorm": 0.5066023468971252,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1440984159708023,
+    "valueLoss": 0.02564573846757412,
+    "meanEntropy": 0.053222931921482086,
+    "unclippedGradientNorm": 0.3098745048046112,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.32858166098594666,
+    "valueLoss": 0.009007318876683712,
+    "meanEntropy": 0.06970888376235962,
+    "unclippedGradientNorm": 0.43703827261924744,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.0007919655181467533,
+    "valueLoss": 0.01863153465092182,
+    "meanEntropy": 0.06206618994474411,
+    "unclippedGradientNorm": 0.4339864253997803,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.0007658826652914286,
+    "valueLoss": 0.017175352200865746,
+    "meanEntropy": 0.039911139756441116,
+    "unclippedGradientNorm": 0.39174777269363403,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.23601114749908447,
+    "valueLoss": 0.016354994848370552,
+    "meanEntropy": 0.054653894156217575,
+    "unclippedGradientNorm": 0.6510116457939148,
+    "clipFraction": 0.0,
+    "activeSamples": 9,
+    "samples": 55
+  },
+  {
+    "actorLoss": 0.1067647635936737,
+    "valueLoss": 0.013911522924900055,
+    "meanEntropy": 0.04587483033537865,
+    "unclippedGradientNorm": 0.36417606472969055,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.12111956626176834,
+    "valueLoss": 0.019157007336616516,
+    "meanEntropy": 0.041641030460596085,
+    "unclippedGradientNorm": 0.3960669934749603,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.5479968190193176,
+    "valueLoss": 0.020038701593875885,
+    "meanEntropy": 0.05182468891143799,
+    "unclippedGradientNorm": 0.547414243221283,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.10722410678863525,
+    "valueLoss": 0.01606513187289238,
+    "meanEntropy": 0.0235664751380682,
+    "unclippedGradientNorm": 0.721406102180481,
+    "clipFraction": 0.0,
+    "activeSamples": 11,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.08953139930963516,
+    "valueLoss": 0.013228788040578365,
+    "meanEntropy": 0.09318248927593231,
+    "unclippedGradientNorm": 1.0398476123809814,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2394787073135376,
+    "valueLoss": 0.01511512603610754,
+    "meanEntropy": 0.03490403667092323,
+    "unclippedGradientNorm": 0.3725186586380005,
+    "clipFraction": 0.015625,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.11860254406929016,
+    "valueLoss": 0.015757733955979347,
+    "meanEntropy": 0.0533439964056015,
+    "unclippedGradientNorm": 0.7008078098297119,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2718241512775421,
+    "valueLoss": 0.01464024093002081,
+    "meanEntropy": 0.031432006508111954,
+    "unclippedGradientNorm": 0.19952964782714844,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.20572209358215332,
+    "valueLoss": 0.018069138750433922,
+    "meanEntropy": 0.05083338916301727,
+    "unclippedGradientNorm": 0.2766830027103424,
+    "clipFraction": 0.0078125,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1086057499051094,
+    "valueLoss": 0.014997448772192001,
+    "meanEntropy": 0.08657044172286987,
+    "unclippedGradientNorm": 1.325303554534912,
+    "clipFraction": 0.0078125,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.15335102379322052,
+    "valueLoss": 0.017122184857726097,
+    "meanEntropy": 0.05507273972034454,
+    "unclippedGradientNorm": 0.6465319395065308,
+    "clipFraction": 0.0078125,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1952512413263321,
+    "valueLoss": 0.015410511754453182,
+    "meanEntropy": 0.06001708656549454,
+    "unclippedGradientNorm": 0.5416973829269409,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.11112237721681595,
+    "valueLoss": 0.020401135087013245,
+    "meanEntropy": 0.05301375687122345,
+    "unclippedGradientNorm": 0.4664432406425476,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.09086690843105316,
+    "valueLoss": 0.015323994681239128,
+    "meanEntropy": 0.038502272218465805,
+    "unclippedGradientNorm": 0.23302249610424042,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.28633400797843933,
+    "valueLoss": 0.013306624256074429,
+    "meanEntropy": 0.05872255563735962,
+    "unclippedGradientNorm": 0.20102323591709137,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.0007051328429952264,
+    "valueLoss": 0.011862413957715034,
+    "meanEntropy": 0.058909688144922256,
+    "unclippedGradientNorm": 0.45110613107681274,
+    "clipFraction": 0.015625,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.2514752149581909,
+    "valueLoss": 0.01388324610888958,
+    "meanEntropy": 0.04880928248167038,
+    "unclippedGradientNorm": 0.11203038692474365,
+    "clipFraction": 0.015625,
+    "activeSamples": 26,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.07879050076007843,
+    "valueLoss": 0.01812562718987465,
+    "meanEntropy": 0.05517025291919708,
+    "unclippedGradientNorm": 0.20105594396591187,
+    "clipFraction": 0.0078125,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.7095805406570435,
+    "valueLoss": 0.014474005438387394,
+    "meanEntropy": 0.021475326269865036,
+    "unclippedGradientNorm": 1.565389633178711,
+    "clipFraction": 0.0181818176060915,
+    "activeSamples": 3,
+    "samples": 55
+  },
+  {
+    "actorLoss": 0.01780451089143753,
+    "valueLoss": 0.029274795204401016,
+    "meanEntropy": 0.01622461900115013,
+    "unclippedGradientNorm": 0.1756809949874878,
+    "clipFraction": 0.0,
+    "activeSamples": 10,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.19785013794898987,
+    "valueLoss": 0.026354458183050156,
+    "meanEntropy": 0.045830704271793365,
+    "unclippedGradientNorm": 1.0336244106292725,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.060490887612104416,
+    "valueLoss": 0.03335932642221451,
+    "meanEntropy": 0.04739762842655182,
+    "unclippedGradientNorm": 0.3090481460094452,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1460965871810913,
+    "valueLoss": 0.03441263735294342,
+    "meanEntropy": 0.053194161504507065,
+    "unclippedGradientNorm": 1.008227825164795,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.36018818616867065,
+    "valueLoss": 0.026598041877150536,
+    "meanEntropy": 0.03428894281387329,
+    "unclippedGradientNorm": 0.4500858783721924,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.002469389932230115,
+    "valueLoss": 0.02381405234336853,
+    "meanEntropy": 0.0589863620698452,
+    "unclippedGradientNorm": 0.24793902039527893,
+    "clipFraction": 0.0,
+    "activeSamples": 25,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.10726940631866455,
+    "valueLoss": 0.026694506406784058,
+    "meanEntropy": 0.048377178609371185,
+    "unclippedGradientNorm": 0.2557988464832306,
+    "clipFraction": 0.0,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2632235288619995,
+    "valueLoss": 0.026351938024163246,
+    "meanEntropy": 0.06677694618701935,
+    "unclippedGradientNorm": 0.4570733606815338,
+    "clipFraction": 0.0,
+    "activeSamples": 24,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.12227316945791245,
+    "valueLoss": 0.027825977653265,
+    "meanEntropy": 0.06182507798075676,
+    "unclippedGradientNorm": 0.24962277710437775,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.15422746539115906,
+    "valueLoss": 0.024147994816303253,
+    "meanEntropy": 0.0359509214758873,
+    "unclippedGradientNorm": 0.18863369524478912,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.42914167046546936,
+    "valueLoss": 0.027474483475089073,
+    "meanEntropy": 0.035743940621614456,
+    "unclippedGradientNorm": 1.118147373199463,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.028418971225619316,
+    "valueLoss": 0.023202136158943176,
+    "meanEntropy": 0.03023364394903183,
+    "unclippedGradientNorm": 0.36982202529907227,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.26432326436042786,
+    "valueLoss": 0.026804916560649872,
+    "meanEntropy": 0.025867043063044548,
+    "unclippedGradientNorm": 0.5634085536003113,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.023304037749767303,
+    "valueLoss": 0.017180487513542175,
+    "meanEntropy": 0.04425849765539169,
+    "unclippedGradientNorm": 0.386275976896286,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.185258686542511,
+    "valueLoss": 0.022590436041355133,
+    "meanEntropy": 0.04277613013982773,
+    "unclippedGradientNorm": 0.37965312600135803,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.3302266597747803,
+    "valueLoss": 0.018859397619962692,
+    "meanEntropy": 0.042974524199962616,
+    "unclippedGradientNorm": 0.27849480509757996,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.2635746896266937,
+    "valueLoss": 0.021665610373020172,
+    "meanEntropy": 0.04388798773288727,
+    "unclippedGradientNorm": 0.39163440465927124,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.5413339138031006,
+    "valueLoss": 0.021494116634130478,
+    "meanEntropy": 0.04359104111790657,
+    "unclippedGradientNorm": 1.5750048160552979,
+    "clipFraction": 0.0,
+    "activeSamples": 3,
+    "samples": 28
+  },
+  {
+    "actorLoss": 0.2789408564567566,
+    "valueLoss": 0.022483697161078453,
+    "meanEntropy": 0.032774366438388824,
+    "unclippedGradientNorm": 0.219039186835289,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.27263644337654114,
+    "valueLoss": 0.023160744458436966,
+    "meanEntropy": 0.02758939005434513,
+    "unclippedGradientNorm": 0.4004959762096405,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.05669708177447319,
+    "valueLoss": 0.018348660320043564,
+    "meanEntropy": 0.050452835857868195,
+    "unclippedGradientNorm": 0.166691392660141,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.42939579486846924,
+    "valueLoss": 0.023770319297909737,
+    "meanEntropy": 0.04136030375957489,
+    "unclippedGradientNorm": 0.5041697025299072,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1615111380815506,
+    "valueLoss": 0.01792655512690544,
+    "meanEntropy": 0.05028624087572098,
+    "unclippedGradientNorm": 0.14804786443710327,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.010126815177500248,
+    "valueLoss": 0.01868559792637825,
+    "meanEntropy": 0.039145328104496,
+    "unclippedGradientNorm": 0.21042737364768982,
+    "clipFraction": 0.015625,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.46587610244750977,
+    "valueLoss": 0.01989036425948143,
+    "meanEntropy": 0.035462621599435806,
+    "unclippedGradientNorm": 0.8230743408203125,
+    "clipFraction": 0.0,
+    "activeSamples": 11,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.07968252897262573,
+    "valueLoss": 0.0204466599971056,
+    "meanEntropy": 0.022339750081300735,
+    "unclippedGradientNorm": 0.30420809984207153,
+    "clipFraction": 0.0,
+    "activeSamples": 8,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2847261130809784,
+    "valueLoss": 0.024217616766691208,
+    "meanEntropy": 0.04382995888590813,
+    "unclippedGradientNorm": 0.08600258827209473,
+    "clipFraction": 0.0,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.04329399764537811,
+    "valueLoss": 0.01966698095202446,
+    "meanEntropy": 0.039435334503650665,
+    "unclippedGradientNorm": 0.6974778771400452,
+    "clipFraction": 0.0078125,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.058093804866075516,
+    "valueLoss": 0.0203075110912323,
+    "meanEntropy": 0.04354500025510788,
+    "unclippedGradientNorm": 0.27883395552635193,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.0833549052476883,
+    "valueLoss": 0.018012840300798416,
+    "meanEntropy": 0.03191782906651497,
+    "unclippedGradientNorm": 0.2648213803768158,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1035209447145462,
+    "valueLoss": 0.021976150572299957,
+    "meanEntropy": 0.06239794194698334,
+    "unclippedGradientNorm": 0.24781988561153412,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1840878129005432,
+    "valueLoss": 0.017171116545796394,
+    "meanEntropy": 0.06080929934978485,
+    "unclippedGradientNorm": 0.4757385551929474,
+    "clipFraction": 0.0,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.02717849612236023,
+    "valueLoss": 0.023631054908037186,
+    "meanEntropy": 0.041989006102085114,
+    "unclippedGradientNorm": 0.13975220918655396,
+    "clipFraction": 0.015625,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2852972447872162,
+    "valueLoss": 0.018563054502010345,
+    "meanEntropy": 0.03866211697459221,
+    "unclippedGradientNorm": 0.12128031253814697,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.07516644895076752,
+    "valueLoss": 0.01980629749596119,
+    "meanEntropy": 0.07226045429706573,
+    "unclippedGradientNorm": 0.5545693039894104,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.3547039031982422,
+    "valueLoss": 0.016891077160835266,
+    "meanEntropy": 0.0901978611946106,
+    "unclippedGradientNorm": 0.5781428217887878,
+    "clipFraction": 0.0,
+    "activeSamples": 4,
+    "samples": 28
+  },
+  {
+    "actorLoss": 0.12162666767835617,
+    "valueLoss": 0.018939053639769554,
+    "meanEntropy": 0.04009746015071869,
+    "unclippedGradientNorm": 0.5899213552474976,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.404013067483902,
+    "valueLoss": 0.019554242491722107,
+    "meanEntropy": 0.04928417131304741,
+    "unclippedGradientNorm": 0.7062218189239502,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2579074800014496,
+    "valueLoss": 0.021662026643753052,
+    "meanEntropy": 0.029798872768878937,
+    "unclippedGradientNorm": 0.1775030493736267,
+    "clipFraction": 0.0078125,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.3463890552520752,
+    "valueLoss": 0.01848638616502285,
+    "meanEntropy": 0.033952876925468445,
+    "unclippedGradientNorm": 0.6566630005836487,
+    "clipFraction": 0.015625,
+    "activeSamples": 11,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.020644523203372955,
+    "valueLoss": 0.017111098393797874,
+    "meanEntropy": 0.03945331275463104,
+    "unclippedGradientNorm": 0.3480517864227295,
+    "clipFraction": 0.0078125,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1257406324148178,
+    "valueLoss": 0.01785990409553051,
+    "meanEntropy": 0.04383534938097,
+    "unclippedGradientNorm": 0.1940341740846634,
+    "clipFraction": 0.0078125,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2592703700065613,
+    "valueLoss": 0.018209438771009445,
+    "meanEntropy": 0.018420474603772163,
+    "unclippedGradientNorm": 0.3531436622142792,
+    "clipFraction": 0.0,
+    "activeSamples": 10,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.001999084372073412,
+    "valueLoss": 0.01994229294359684,
+    "meanEntropy": 0.04405663534998894,
+    "unclippedGradientNorm": 0.1961405724287033,
+    "clipFraction": 0.0,
+    "activeSamples": 23,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.0338207483291626,
+    "valueLoss": 0.022260894998908043,
+    "meanEntropy": 0.07648050040006638,
+    "unclippedGradientNorm": 0.7482078671455383,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.10335150361061096,
+    "valueLoss": 0.02145448699593544,
+    "meanEntropy": 0.04034760221838951,
+    "unclippedGradientNorm": 0.3671182096004486,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.0026575750671327114,
+    "valueLoss": 0.01938144862651825,
+    "meanEntropy": 0.05145156383514404,
+    "unclippedGradientNorm": 0.2764216959476471,
+    "clipFraction": 0.0,
+    "activeSamples": 24,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.010431243106722832,
+    "valueLoss": 0.015817102044820786,
+    "meanEntropy": 0.042243193835020065,
+    "unclippedGradientNorm": 0.24943479895591736,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.14416886866092682,
+    "valueLoss": 0.02576165460050106,
+    "meanEntropy": 0.0677923858165741,
+    "unclippedGradientNorm": 0.34374624490737915,
+    "clipFraction": 0.0078125,
+    "activeSamples": 23,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.22876764833927155,
+    "valueLoss": 0.015951426699757576,
+    "meanEntropy": 0.03542893007397652,
+    "unclippedGradientNorm": 0.2398793250322342,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.418040007352829,
+    "valueLoss": 0.024528533220291138,
+    "meanEntropy": 0.058346040546894073,
+    "unclippedGradientNorm": 0.35915645956993103,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.23889176547527313,
+    "valueLoss": 0.021652188152074814,
+    "meanEntropy": 0.04852280020713806,
+    "unclippedGradientNorm": 0.2481362521648407,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.29600244760513306,
+    "valueLoss": 0.020187217742204666,
+    "meanEntropy": 0.03897086903452873,
+    "unclippedGradientNorm": 0.6032273173332214,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2581890821456909,
+    "valueLoss": 0.013317261822521687,
+    "meanEntropy": 0.02854243479669094,
+    "unclippedGradientNorm": 0.7347941994667053,
+    "clipFraction": 0.0,
+    "activeSamples": 4,
+    "samples": 28
+  },
+  {
+    "actorLoss": 0.48378559947013855,
+    "valueLoss": 0.029136206954717636,
+    "meanEntropy": 0.027091139927506447,
+    "unclippedGradientNorm": 0.5916897654533386,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1406763643026352,
+    "valueLoss": 0.03185109794139862,
+    "meanEntropy": 0.048070818185806274,
+    "unclippedGradientNorm": 1.1578677892684937,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1824674755334854,
+    "valueLoss": 0.025448603555560112,
+    "meanEntropy": 0.03924179449677467,
+    "unclippedGradientNorm": 0.4459659159183502,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.14825452864170074,
+    "valueLoss": 0.02988317608833313,
+    "meanEntropy": 0.045045699924230576,
+    "unclippedGradientNorm": 0.7084574103355408,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.02928350120782852,
+    "valueLoss": 0.021221501752734184,
+    "meanEntropy": 0.07757113128900528,
+    "unclippedGradientNorm": 0.6531801223754883,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.012356426566839218,
+    "valueLoss": 0.023516979068517685,
+    "meanEntropy": 0.05445043742656708,
+    "unclippedGradientNorm": 0.23316623270511627,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.044739216566085815,
+    "valueLoss": 0.03419271856546402,
+    "meanEntropy": 0.07682071626186371,
+    "unclippedGradientNorm": 0.7195595502853394,
+    "clipFraction": 0.0,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.23625913262367249,
+    "valueLoss": 0.021870220080018044,
+    "meanEntropy": 0.06125803291797638,
+    "unclippedGradientNorm": 0.3663010597229004,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 124
+  },
+  {
+    "actorLoss": 0.05103398859500885,
+    "valueLoss": 0.026649951934814453,
+    "meanEntropy": 0.06650249660015106,
+    "unclippedGradientNorm": 0.8783025145530701,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1223735511302948,
+    "valueLoss": 0.01621374860405922,
+    "meanEntropy": 0.045382026582956314,
+    "unclippedGradientNorm": 0.21628379821777344,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.3925897479057312,
+    "valueLoss": 0.02399805188179016,
+    "meanEntropy": 0.03298359364271164,
+    "unclippedGradientNorm": 0.9609749913215637,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.13070741295814514,
+    "valueLoss": 0.01711960695683956,
+    "meanEntropy": 0.037750303745269775,
+    "unclippedGradientNorm": 0.7166054248809814,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.18884088099002838,
+    "valueLoss": 0.02126671001315117,
+    "meanEntropy": 0.06989303231239319,
+    "unclippedGradientNorm": 0.966995894908905,
+    "clipFraction": 0.0,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.06014721840620041,
+    "valueLoss": 0.022345498204231262,
+    "meanEntropy": 0.06698779761791229,
+    "unclippedGradientNorm": 0.8269572257995605,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1118951365351677,
+    "valueLoss": 0.024657633155584335,
+    "meanEntropy": 0.04631999507546425,
+    "unclippedGradientNorm": 0.3412582278251648,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1720927357673645,
+    "valueLoss": 0.026409626007080078,
+    "meanEntropy": 0.06134793907403946,
+    "unclippedGradientNorm": 0.3534366190433502,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 124
+  },
+  {
+    "actorLoss": -0.0352909229695797,
+    "valueLoss": 0.02015099488198757,
+    "meanEntropy": 0.07572173327207565,
+    "unclippedGradientNorm": 0.5142453908920288,
+    "clipFraction": 0.0,
+    "activeSamples": 23,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.07070270925760269,
+    "valueLoss": 0.01775975525379181,
+    "meanEntropy": 0.06746412068605423,
+    "unclippedGradientNorm": 0.6318745613098145,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.057680223137140274,
+    "valueLoss": 0.018192777410149574,
+    "meanEntropy": 0.0431959331035614,
+    "unclippedGradientNorm": 0.8136330842971802,
+    "clipFraction": 0.0,
+    "activeSamples": 11,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.0481901653110981,
+    "valueLoss": 0.02081693522632122,
+    "meanEntropy": 0.033787280321121216,
+    "unclippedGradientNorm": 0.39215603470802307,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1624518632888794,
+    "valueLoss": 0.01760985516011715,
+    "meanEntropy": 0.04476582258939743,
+    "unclippedGradientNorm": 0.31662923097610474,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.01934795267879963,
+    "valueLoss": 0.020674902945756912,
+    "meanEntropy": 0.06865733861923218,
+    "unclippedGradientNorm": 1.2072621583938599,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.18991802632808685,
+    "valueLoss": 0.020831860601902008,
+    "meanEntropy": 0.05275343731045723,
+    "unclippedGradientNorm": 0.3088405132293701,
+    "clipFraction": 0.015625,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.05866071954369545,
+    "valueLoss": 0.020032048225402832,
+    "meanEntropy": 0.03827974200248718,
+    "unclippedGradientNorm": 0.219334214925766,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 124
+  },
+  {
+    "actorLoss": 0.3024710714817047,
+    "valueLoss": 0.22136522829532623,
+    "meanEntropy": 0.03927880898118019,
+    "unclippedGradientNorm": 0.3523833453655243,
+    "clipFraction": 0.0,
+    "activeSamples": 24,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.3899643123149872,
+    "valueLoss": 0.1257142275571823,
+    "meanEntropy": 0.024695439264178276,
+    "unclippedGradientNorm": 0.144617959856987,
+    "clipFraction": 0.0,
+    "activeSamples": 8,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.003718981286510825,
+    "valueLoss": 0.08413558453321457,
+    "meanEntropy": 0.02510836161673069,
+    "unclippedGradientNorm": 0.3424714505672455,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.04874422401189804,
+    "valueLoss": 0.2918902635574341,
+    "meanEntropy": 0.05415094643831253,
+    "unclippedGradientNorm": 0.3197970390319824,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.5170422792434692,
+    "valueLoss": 0.3823537528514862,
+    "meanEntropy": 0.06683752685785294,
+    "unclippedGradientNorm": 1.5391933917999268,
+    "clipFraction": 0.0,
+    "activeSamples": 23,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1501651108264923,
+    "valueLoss": 0.30702853202819824,
+    "meanEntropy": 0.011806091293692589,
+    "unclippedGradientNorm": 0.3169004023075104,
+    "clipFraction": 0.0,
+    "activeSamples": 10,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.15615569055080414,
+    "valueLoss": 0.38998812437057495,
+    "meanEntropy": 0.04993349313735962,
+    "unclippedGradientNorm": 0.4495815336704254,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.32806405425071716,
+    "valueLoss": 0.36522719264030457,
+    "meanEntropy": 0.04320753365755081,
+    "unclippedGradientNorm": 0.33163076639175415,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.08325342833995819,
+    "valueLoss": 0.3218461871147156,
+    "meanEntropy": 0.026484761387109756,
+    "unclippedGradientNorm": 0.46127352118492126,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.22818492352962494,
+    "valueLoss": 0.25778549909591675,
+    "meanEntropy": 0.026252908632159233,
+    "unclippedGradientNorm": 0.26152780652046204,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.08934278041124344,
+    "valueLoss": 0.45754575729370117,
+    "meanEntropy": 0.011472214013338089,
+    "unclippedGradientNorm": 0.3187783360481262,
+    "clipFraction": 0.0,
+    "activeSamples": 9,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1924399882555008,
+    "valueLoss": 0.42259475588798523,
+    "meanEntropy": 0.028195569291710854,
+    "unclippedGradientNorm": 0.41155222058296204,
+    "clipFraction": 0.0,
+    "activeSamples": 11,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.26341935992240906,
+    "valueLoss": 0.07810167968273163,
+    "meanEntropy": 0.04000580310821533,
+    "unclippedGradientNorm": 0.6026236414909363,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.09336177259683609,
+    "valueLoss": 0.4025188684463501,
+    "meanEntropy": 0.046632204204797745,
+    "unclippedGradientNorm": 0.30489036440849304,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.19840988516807556,
+    "valueLoss": 0.05002976581454277,
+    "meanEntropy": 0.03361770138144493,
+    "unclippedGradientNorm": 0.5465845465660095,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.08694704622030258,
+    "valueLoss": 0.3669004738330841,
+    "meanEntropy": 0.039065081626176834,
+    "unclippedGradientNorm": 0.24386020004749298,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.23010919988155365,
+    "valueLoss": 0.05994422361254692,
+    "meanEntropy": 0.05251448601484299,
+    "unclippedGradientNorm": 0.3261904716491699,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.051533304154872894,
+    "valueLoss": 0.1788322627544403,
+    "meanEntropy": 0.06776139885187149,
+    "unclippedGradientNorm": 0.3703460097312927,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.11485839635133743,
+    "valueLoss": 0.09715703129768372,
+    "meanEntropy": 0.062232233583927155,
+    "unclippedGradientNorm": 0.39490827918052673,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.04261903837323189,
+    "valueLoss": 0.214789018034935,
+    "meanEntropy": 0.02943294122815132,
+    "unclippedGradientNorm": 0.47558164596557617,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.0,
+    "valueLoss": 0.026713162660598755,
+    "meanEntropy": 0.0,
+    "unclippedGradientNorm": 0.5824341177940369,
+    "clipFraction": 0.0,
+    "activeSamples": 0,
+    "samples": 3
+  },
+  {
+    "actorLoss": 0.08040639758110046,
+    "valueLoss": 0.06345424056053162,
+    "meanEntropy": 0.040698133409023285,
+    "unclippedGradientNorm": 0.39414840936660767,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1790483295917511,
+    "valueLoss": 0.3374139070510864,
+    "meanEntropy": 0.04226119443774223,
+    "unclippedGradientNorm": 0.6315164566040039,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2048155516386032,
+    "valueLoss": 0.13128699362277985,
+    "meanEntropy": 0.0307821873575449,
+    "unclippedGradientNorm": 0.2919170558452606,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.05287817865610123,
+    "valueLoss": 0.11933372914791107,
+    "meanEntropy": 0.04297785088419914,
+    "unclippedGradientNorm": 0.23867252469062805,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.18888390064239502,
+    "valueLoss": 0.4078134298324585,
+    "meanEntropy": 0.03228878229856491,
+    "unclippedGradientNorm": 0.5659850835800171,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.042314790189266205,
+    "valueLoss": 0.18503141403198242,
+    "meanEntropy": 0.03603845834732056,
+    "unclippedGradientNorm": 0.22544501721858978,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.6784488558769226,
+    "valueLoss": 0.4703204929828644,
+    "meanEntropy": 0.0353049673140049,
+    "unclippedGradientNorm": 1.90482759475708,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.159241184592247,
+    "valueLoss": 0.15790827572345734,
+    "meanEntropy": 0.024906322360038757,
+    "unclippedGradientNorm": 0.35000815987586975,
+    "clipFraction": 0.0,
+    "activeSamples": 10,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.05850670859217644,
+    "valueLoss": 0.21473009884357452,
+    "meanEntropy": 0.034642212092876434,
+    "unclippedGradientNorm": 0.3497692048549652,
+    "clipFraction": 0.0,
+    "activeSamples": 11,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1961786299943924,
+    "valueLoss": 0.18897086381912231,
+    "meanEntropy": 0.07744716852903366,
+    "unclippedGradientNorm": 0.4621255397796631,
+    "clipFraction": 0.0,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.17101545631885529,
+    "valueLoss": 0.2734730541706085,
+    "meanEntropy": 0.04950925335288048,
+    "unclippedGradientNorm": 0.47917574644088745,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.02453950233757496,
+    "valueLoss": 0.1990710347890854,
+    "meanEntropy": 0.0355486199259758,
+    "unclippedGradientNorm": 0.35341787338256836,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1882113218307495,
+    "valueLoss": 0.3574965000152588,
+    "meanEntropy": 0.040057409554719925,
+    "unclippedGradientNorm": 0.3037070333957672,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.12355532497167587,
+    "valueLoss": 0.14370959997177124,
+    "meanEntropy": 0.030257228761911392,
+    "unclippedGradientNorm": 0.216062530875206,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1453014761209488,
+    "valueLoss": 0.5795062780380249,
+    "meanEntropy": 0.0313810333609581,
+    "unclippedGradientNorm": 0.5487850308418274,
+    "clipFraction": 0.0078125,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.017949966713786125,
+    "valueLoss": 0.05952572822570801,
+    "meanEntropy": 0.032648660242557526,
+    "unclippedGradientNorm": 0.35179880261421204,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.032797180116176605,
+    "valueLoss": 0.1517423391342163,
+    "meanEntropy": 0.029232092201709747,
+    "unclippedGradientNorm": 0.44066962599754333,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.058580584824085236,
+    "valueLoss": 0.09815415740013123,
+    "meanEntropy": 0.0352308563888073,
+    "unclippedGradientNorm": 0.12419924885034561,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.22177554666996002,
+    "valueLoss": 0.050923097878694534,
+    "meanEntropy": 0.047369688749313354,
+    "unclippedGradientNorm": 0.33355221152305603,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.27018532156944275,
+    "valueLoss": 0.3034096658229828,
+    "meanEntropy": 0.02667827531695366,
+    "unclippedGradientNorm": 0.20882126688957214,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.06146002933382988,
+    "valueLoss": 0.020533805713057518,
+    "meanEntropy": 0.29079172015190125,
+    "unclippedGradientNorm": 0.9713154435157776,
+    "clipFraction": 0.0,
+    "activeSamples": 2,
+    "samples": 3
+  },
+  {
+    "actorLoss": -0.25442683696746826,
+    "valueLoss": 0.07236962020397186,
+    "meanEntropy": 0.05889381840825081,
+    "unclippedGradientNorm": 0.19827674329280853,
+    "clipFraction": 0.0078125,
+    "activeSamples": 23,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.0766046941280365,
+    "valueLoss": 0.12446117401123047,
+    "meanEntropy": 0.04765811935067177,
+    "unclippedGradientNorm": 0.16800858080387115,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.18740379810333252,
+    "valueLoss": 0.10363240540027618,
+    "meanEntropy": 0.033314626663923264,
+    "unclippedGradientNorm": 0.47976088523864746,
+    "clipFraction": 0.015625,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1840181052684784,
+    "valueLoss": 0.1507132649421692,
+    "meanEntropy": 0.0379011332988739,
+    "unclippedGradientNorm": 0.24286720156669617,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.0488053523004055,
+    "valueLoss": 0.46772438287734985,
+    "meanEntropy": 0.06956500560045242,
+    "unclippedGradientNorm": 0.6332148909568787,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.17319262027740479,
+    "valueLoss": 0.08922558277845383,
+    "meanEntropy": 0.05825723335146904,
+    "unclippedGradientNorm": 0.16971296072006226,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.04452419653534889,
+    "valueLoss": 0.11510977894067764,
+    "meanEntropy": 0.04025416448712349,
+    "unclippedGradientNorm": 0.20753596723079681,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.3912372291088104,
+    "valueLoss": 0.3621523082256317,
+    "meanEntropy": 0.03287145495414734,
+    "unclippedGradientNorm": 0.33185455203056335,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.11599539965391159,
+    "valueLoss": 0.11173674464225769,
+    "meanEntropy": 0.022015176713466644,
+    "unclippedGradientNorm": 0.44445106387138367,
+    "clipFraction": 0.0078125,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.011829826980829239,
+    "valueLoss": 0.1061294823884964,
+    "meanEntropy": 0.03818636015057564,
+    "unclippedGradientNorm": 0.3369842767715454,
+    "clipFraction": 0.0078125,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1270499974489212,
+    "valueLoss": 0.3528532385826111,
+    "meanEntropy": 0.03361930325627327,
+    "unclippedGradientNorm": 0.19516967236995697,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.8060248494148254,
+    "valueLoss": 0.1725015789270401,
+    "meanEntropy": 0.029421083629131317,
+    "unclippedGradientNorm": 2.748908281326294,
+    "clipFraction": 0.0078125,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.3239492177963257,
+    "valueLoss": 0.08396711945533752,
+    "meanEntropy": 0.03166678920388222,
+    "unclippedGradientNorm": 0.5201184153556824,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.029345201328396797,
+    "valueLoss": 0.22235769033432007,
+    "meanEntropy": 0.027141477912664413,
+    "unclippedGradientNorm": 0.12999582290649414,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.13322196900844574,
+    "valueLoss": 0.3411528468132019,
+    "meanEntropy": 0.03353825584053993,
+    "unclippedGradientNorm": 0.36435046792030334,
+    "clipFraction": 0.0,
+    "activeSamples": 10,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1570180356502533,
+    "valueLoss": 0.12505577504634857,
+    "meanEntropy": 0.03923946991562843,
+    "unclippedGradientNorm": 0.20397455990314484,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.18388783931732178,
+    "valueLoss": 0.25400495529174805,
+    "meanEntropy": 0.028013600036501884,
+    "unclippedGradientNorm": 0.5323132276535034,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1139715239405632,
+    "valueLoss": 0.18921004235744476,
+    "meanEntropy": 0.02341136708855629,
+    "unclippedGradientNorm": 0.10866306722164154,
+    "clipFraction": 0.0078125,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.07537107169628143,
+    "valueLoss": 0.4517727494239807,
+    "meanEntropy": 0.02356031909584999,
+    "unclippedGradientNorm": 0.340196818113327,
+    "clipFraction": 0.0078125,
+    "activeSamples": 6,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.23273932933807373,
+    "valueLoss": 0.38218218088150024,
+    "meanEntropy": 0.03686964511871338,
+    "unclippedGradientNorm": 0.7260602712631226,
+    "clipFraction": 0.0078125,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.25213274359703064,
+    "valueLoss": 0.05479976162314415,
+    "meanEntropy": 0.004328369162976742,
+    "unclippedGradientNorm": 0.8055232763290405,
+    "clipFraction": 0.0,
+    "activeSamples": 1,
+    "samples": 3
+  },
+  {
+    "actorLoss": -0.24657166004180908,
+    "valueLoss": 0.02144322544336319,
+    "meanEntropy": 0.03110339865088463,
+    "unclippedGradientNorm": 0.39755645394325256,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.29832205176353455,
+    "valueLoss": 0.05233699083328247,
+    "meanEntropy": 0.04391634464263916,
+    "unclippedGradientNorm": 0.45073866844177246,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.20484797656536102,
+    "valueLoss": 0.22410225868225098,
+    "meanEntropy": 0.04931960627436638,
+    "unclippedGradientNorm": 0.3757985532283783,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.08058241009712219,
+    "valueLoss": 0.04006281495094299,
+    "meanEntropy": 0.038666076958179474,
+    "unclippedGradientNorm": 0.330443412065506,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.27907514572143555,
+    "valueLoss": 0.33910202980041504,
+    "meanEntropy": 0.02382727712392807,
+    "unclippedGradientNorm": 0.43165892362594604,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.09696177393198013,
+    "valueLoss": 0.19679519534111023,
+    "meanEntropy": 0.0440824031829834,
+    "unclippedGradientNorm": 0.2697559893131256,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.4362148344516754,
+    "valueLoss": 0.1084972396492958,
+    "meanEntropy": 0.07721496373414993,
+    "unclippedGradientNorm": 0.5146063566207886,
+    "clipFraction": 0.0,
+    "activeSamples": 27,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.07110533118247986,
+    "valueLoss": 0.09352811425924301,
+    "meanEntropy": 0.07664099335670471,
+    "unclippedGradientNorm": 0.3967977464199066,
+    "clipFraction": 0.0,
+    "activeSamples": 24,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.034149013459682465,
+    "valueLoss": 0.195042222738266,
+    "meanEntropy": 0.06622038781642914,
+    "unclippedGradientNorm": 0.5066131949424744,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.13530464470386505,
+    "valueLoss": 0.11213209480047226,
+    "meanEntropy": 0.051372699439525604,
+    "unclippedGradientNorm": 1.0053308010101318,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.30977606773376465,
+    "valueLoss": 0.07253308594226837,
+    "meanEntropy": 0.043324995785951614,
+    "unclippedGradientNorm": 0.4954196512699127,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.3418009281158447,
+    "valueLoss": 0.049575068056583405,
+    "meanEntropy": 0.05733815208077431,
+    "unclippedGradientNorm": 0.23213832080364227,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.12458331882953644,
+    "valueLoss": 0.10510241985321045,
+    "meanEntropy": 0.06608666479587555,
+    "unclippedGradientNorm": 0.17889316380023956,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2627122104167938,
+    "valueLoss": 0.06846597045660019,
+    "meanEntropy": 0.042736031115055084,
+    "unclippedGradientNorm": 0.15112154185771942,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.10036513954401016,
+    "valueLoss": 0.16280853748321533,
+    "meanEntropy": 0.03953806310892105,
+    "unclippedGradientNorm": 0.537600040435791,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.027581069618463516,
+    "valueLoss": 0.1320333480834961,
+    "meanEntropy": 0.038746289908885956,
+    "unclippedGradientNorm": 0.4753910303115845,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.0393630713224411,
+    "valueLoss": 0.2508130967617035,
+    "meanEntropy": 0.025486357510089874,
+    "unclippedGradientNorm": 0.4365695118904114,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.22994938492774963,
+    "valueLoss": 0.15943968296051025,
+    "meanEntropy": 0.05142110958695412,
+    "unclippedGradientNorm": 0.23211532831192017,
+    "clipFraction": 0.0,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2672559320926666,
+    "valueLoss": 0.05111902579665184,
+    "meanEntropy": 0.028353024274110794,
+    "unclippedGradientNorm": 0.5145460963249207,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.0396101288497448,
+    "valueLoss": 0.06807316094636917,
+    "meanEntropy": 0.0423053503036499,
+    "unclippedGradientNorm": 0.31464681029319763,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.3425008952617645,
+    "valueLoss": 0.10586141794919968,
+    "meanEntropy": 0.03238086774945259,
+    "unclippedGradientNorm": 0.3941803574562073,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.7650042176246643,
+    "valueLoss": 0.2261572927236557,
+    "meanEntropy": 0.026574723422527313,
+    "unclippedGradientNorm": 0.29888370633125305,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1309356838464737,
+    "valueLoss": 0.24588440358638763,
+    "meanEntropy": 0.023493368178606033,
+    "unclippedGradientNorm": 0.2042475938796997,
+    "clipFraction": 0.0,
+    "activeSamples": 10,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.20797616243362427,
+    "valueLoss": 0.1355743557214737,
+    "meanEntropy": 0.04317516088485718,
+    "unclippedGradientNorm": 0.22324520349502563,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.00869723130017519,
+    "valueLoss": 0.19300927221775055,
+    "meanEntropy": 0.052260059863328934,
+    "unclippedGradientNorm": 0.9778514504432678,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.3055479824542999,
+    "valueLoss": 0.04435708001255989,
+    "meanEntropy": 0.07121419906616211,
+    "unclippedGradientNorm": 0.4465424120426178,
+    "clipFraction": 0.0,
+    "activeSamples": 8,
+    "samples": 67
+  },
+  {
+    "actorLoss": 0.048808611929416656,
+    "valueLoss": 0.255611777305603,
+    "meanEntropy": 0.05041680857539177,
+    "unclippedGradientNorm": 0.4860251843929291,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.3192088305950165,
+    "valueLoss": 0.11710025370121002,
+    "meanEntropy": 0.04812239110469818,
+    "unclippedGradientNorm": 0.2085801064968109,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2738611102104187,
+    "valueLoss": 0.12425161898136139,
+    "meanEntropy": 0.06771530956029892,
+    "unclippedGradientNorm": 0.25365397334098816,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.28562185168266296,
+    "valueLoss": 0.1436052769422531,
+    "meanEntropy": 0.02007870003581047,
+    "unclippedGradientNorm": 0.29196202754974365,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1864858716726303,
+    "valueLoss": 0.09307856857776642,
+    "meanEntropy": 0.058715157210826874,
+    "unclippedGradientNorm": 0.26088711619377136,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.44479578733444214,
+    "valueLoss": 0.0666736364364624,
+    "meanEntropy": 0.07011225074529648,
+    "unclippedGradientNorm": 0.6855949759483337,
+    "clipFraction": 0.0,
+    "activeSamples": 24,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1243387907743454,
+    "valueLoss": 0.060949113219976425,
+    "meanEntropy": 0.059258781373500824,
+    "unclippedGradientNorm": 0.20558400452136993,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.3417177200317383,
+    "valueLoss": 0.14928048849105835,
+    "meanEntropy": 0.05615053325891495,
+    "unclippedGradientNorm": 0.23066174983978271,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2361946702003479,
+    "valueLoss": 0.042156465351581573,
+    "meanEntropy": 0.07762089371681213,
+    "unclippedGradientNorm": 0.5348720550537109,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.023429233580827713,
+    "valueLoss": 0.05068178474903107,
+    "meanEntropy": 0.06711558252573013,
+    "unclippedGradientNorm": 0.20522147417068481,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.24250468611717224,
+    "valueLoss": 0.21366208791732788,
+    "meanEntropy": 0.02796037681400776,
+    "unclippedGradientNorm": 0.946634829044342,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.04572741687297821,
+    "valueLoss": 0.07453718781471252,
+    "meanEntropy": 0.059457965195178986,
+    "unclippedGradientNorm": 0.23655283451080322,
+    "clipFraction": 0.0,
+    "activeSamples": 28,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.017477603629231453,
+    "valueLoss": 0.2546099126338959,
+    "meanEntropy": 0.031957946717739105,
+    "unclippedGradientNorm": 0.45921146869659424,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.3548147976398468,
+    "valueLoss": 0.1310284286737442,
+    "meanEntropy": 0.02461889758706093,
+    "unclippedGradientNorm": 0.1515536606311798,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.02990731969475746,
+    "valueLoss": 0.20693348348140717,
+    "meanEntropy": 0.05501896142959595,
+    "unclippedGradientNorm": 0.169285848736763,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.10480493307113647,
+    "valueLoss": 0.03850731998682022,
+    "meanEntropy": 0.03819680213928223,
+    "unclippedGradientNorm": 0.31841498613357544,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.14156462252140045,
+    "valueLoss": 0.17974025011062622,
+    "meanEntropy": 0.029954519122838974,
+    "unclippedGradientNorm": 0.2873566746711731,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.02929263561964035,
+    "valueLoss": 0.04448983445763588,
+    "meanEntropy": 0.036651477217674255,
+    "unclippedGradientNorm": 0.2983761429786682,
+    "clipFraction": 0.0078125,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.7713820934295654,
+    "valueLoss": 0.08127662539482117,
+    "meanEntropy": 0.009129628539085388,
+    "unclippedGradientNorm": 0.2549576759338379,
+    "clipFraction": 0.0,
+    "activeSamples": 11,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2744379937648773,
+    "valueLoss": 0.05921391397714615,
+    "meanEntropy": 0.026270903646945953,
+    "unclippedGradientNorm": 0.22574017941951752,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.5742362141609192,
+    "valueLoss": 0.15480545163154602,
+    "meanEntropy": 0.036984898149967194,
+    "unclippedGradientNorm": 0.5280698537826538,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.21204064786434174,
+    "valueLoss": 0.13754992187023163,
+    "meanEntropy": 0.035962969064712524,
+    "unclippedGradientNorm": 0.2808363139629364,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.16105230152606964,
+    "valueLoss": 0.04033263772726059,
+    "meanEntropy": 0.02892310358583927,
+    "unclippedGradientNorm": 0.6251329183578491,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.017797274515032768,
+    "valueLoss": 0.14081060886383057,
+    "meanEntropy": 0.04507598280906677,
+    "unclippedGradientNorm": 0.3395116627216339,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.17504505813121796,
+    "valueLoss": 0.04636521637439728,
+    "meanEntropy": 0.0435149222612381,
+    "unclippedGradientNorm": 0.19425389170646667,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1627526879310608,
+    "valueLoss": 0.07233292609453201,
+    "meanEntropy": 0.03186206892132759,
+    "unclippedGradientNorm": 0.32357123494148254,
+    "clipFraction": 0.0,
+    "activeSamples": 7,
+    "samples": 67
+  },
+  {
+    "actorLoss": -0.07436906546354294,
+    "valueLoss": 0.16235055029392242,
+    "meanEntropy": 0.044297926127910614,
+    "unclippedGradientNorm": 0.2842290997505188,
+    "clipFraction": 0.0078125,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.15815117955207825,
+    "valueLoss": 0.060252606868743896,
+    "meanEntropy": 0.03743648901581764,
+    "unclippedGradientNorm": 0.3144108057022095,
+    "clipFraction": 0.0078125,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.7597440481185913,
+    "valueLoss": 0.2129400372505188,
+    "meanEntropy": 0.014913090504705906,
+    "unclippedGradientNorm": 0.27945080399513245,
+    "clipFraction": 0.0,
+    "activeSamples": 8,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.04948744922876358,
+    "valueLoss": 0.12740588188171387,
+    "meanEntropy": 0.05529008060693741,
+    "unclippedGradientNorm": 0.3885941505432129,
+    "clipFraction": 0.0078125,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.03531937301158905,
+    "valueLoss": 0.0847960114479065,
+    "meanEntropy": 0.06310475617647171,
+    "unclippedGradientNorm": 0.8243786692619324,
+    "clipFraction": 0.0078125,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.055139750242233276,
+    "valueLoss": 0.2000652253627777,
+    "meanEntropy": 0.027832210063934326,
+    "unclippedGradientNorm": 0.23687824606895447,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.217453271150589,
+    "valueLoss": 0.12779644131660461,
+    "meanEntropy": 0.032633114606142044,
+    "unclippedGradientNorm": 0.1949254721403122,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.01972675882279873,
+    "valueLoss": 0.031832292675971985,
+    "meanEntropy": 0.05231468006968498,
+    "unclippedGradientNorm": 0.16756054759025574,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.312173455953598,
+    "valueLoss": 0.0464821495115757,
+    "meanEntropy": 0.03051939234137535,
+    "unclippedGradientNorm": 0.33177700638771057,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.19408167898654938,
+    "valueLoss": 0.1638859361410141,
+    "meanEntropy": 0.053826287388801575,
+    "unclippedGradientNorm": 0.6885547637939453,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.10506843775510788,
+    "valueLoss": 0.07644182443618774,
+    "meanEntropy": 0.039977382868528366,
+    "unclippedGradientNorm": 0.2324909120798111,
+    "clipFraction": 0.0078125,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.022189006209373474,
+    "valueLoss": 0.08327047526836395,
+    "meanEntropy": 0.040442995727062225,
+    "unclippedGradientNorm": 0.35131359100341797,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.12277624011039734,
+    "valueLoss": 0.2351020872592926,
+    "meanEntropy": 0.05357542634010315,
+    "unclippedGradientNorm": 0.604310929775238,
+    "clipFraction": 0.0078125,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.4532335102558136,
+    "valueLoss": 0.13204002380371094,
+    "meanEntropy": 0.02540731616318226,
+    "unclippedGradientNorm": 0.19867104291915894,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1326020210981369,
+    "valueLoss": 0.09271371364593506,
+    "meanEntropy": 0.045431990176439285,
+    "unclippedGradientNorm": 0.2742677927017212,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.07326959818601608,
+    "valueLoss": 0.08193251490592957,
+    "meanEntropy": 0.06038020923733711,
+    "unclippedGradientNorm": 0.29404395818710327,
+    "clipFraction": 0.0078125,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.09712061285972595,
+    "valueLoss": 0.0447775162756443,
+    "meanEntropy": 0.046465907245874405,
+    "unclippedGradientNorm": 0.5293675065040588,
+    "clipFraction": 0.0078125,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.6054407358169556,
+    "valueLoss": 0.17704297602176666,
+    "meanEntropy": 0.04492328688502312,
+    "unclippedGradientNorm": 0.9478026032447815,
+    "clipFraction": 0.0078125,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.185919389128685,
+    "valueLoss": 0.09380149841308594,
+    "meanEntropy": 0.0386192724108696,
+    "unclippedGradientNorm": 0.42658817768096924,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.14902806282043457,
+    "valueLoss": 0.043773405253887177,
+    "meanEntropy": 0.03800366818904877,
+    "unclippedGradientNorm": 0.5614346861839294,
+    "clipFraction": 0.0078125,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.3561253547668457,
+    "valueLoss": 0.12987811863422394,
+    "meanEntropy": 0.046711407601833344,
+    "unclippedGradientNorm": 0.4915567636489868,
+    "clipFraction": 0.0078125,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.08586972206830978,
+    "valueLoss": 0.044076237827539444,
+    "meanEntropy": 0.06076379865407944,
+    "unclippedGradientNorm": 0.2519965171813965,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.10520195960998535,
+    "valueLoss": 0.16005967557430267,
+    "meanEntropy": 0.05353311449289322,
+    "unclippedGradientNorm": 0.4747059643268585,
+    "clipFraction": 0.0078125,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.06957855075597763,
+    "valueLoss": 0.16284441947937012,
+    "meanEntropy": 0.03338786959648132,
+    "unclippedGradientNorm": 0.46065181493759155,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1252324879169464,
+    "valueLoss": 0.061656273901462555,
+    "meanEntropy": 0.03473220393061638,
+    "unclippedGradientNorm": 0.21227847039699554,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.5957480669021606,
+    "valueLoss": 0.10351395606994629,
+    "meanEntropy": 0.04829128086566925,
+    "unclippedGradientNorm": 0.5958442687988281,
+    "clipFraction": 0.0,
+    "activeSamples": 8,
+    "samples": 67
+  },
+  {
+    "actorLoss": -0.05576010420918465,
+    "valueLoss": 0.04842665046453476,
+    "meanEntropy": 0.03144114091992378,
+    "unclippedGradientNorm": 0.7352559566497803,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.360799640417099,
+    "valueLoss": 0.1011425256729126,
+    "meanEntropy": 0.04800444096326828,
+    "unclippedGradientNorm": 0.49931806325912476,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.10396313667297363,
+    "valueLoss": 0.06851477175951004,
+    "meanEntropy": 0.0524563193321228,
+    "unclippedGradientNorm": 0.6086157560348511,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.11663828045129776,
+    "valueLoss": 0.04767811298370361,
+    "meanEntropy": 0.07159261405467987,
+    "unclippedGradientNorm": 0.4054821729660034,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.07477135211229324,
+    "valueLoss": 0.07152584195137024,
+    "meanEntropy": 0.03857135400176048,
+    "unclippedGradientNorm": 0.6691586971282959,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.19454696774482727,
+    "valueLoss": 0.055113404989242554,
+    "meanEntropy": 0.052373673766851425,
+    "unclippedGradientNorm": 0.8433741331100464,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.20107801258563995,
+    "valueLoss": 0.0365494042634964,
+    "meanEntropy": 0.03268934786319733,
+    "unclippedGradientNorm": 0.43888160586357117,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.13971002399921417,
+    "valueLoss": 0.10520616173744202,
+    "meanEntropy": 0.04127775877714157,
+    "unclippedGradientNorm": 0.503002405166626,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.03506586700677872,
+    "valueLoss": 0.09719669073820114,
+    "meanEntropy": 0.029183467850089073,
+    "unclippedGradientNorm": 0.3872774541378021,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.06918051093816757,
+    "valueLoss": 0.0784793272614479,
+    "meanEntropy": 0.0471249558031559,
+    "unclippedGradientNorm": 0.30960312485694885,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.041765257716178894,
+    "valueLoss": 0.06092388927936554,
+    "meanEntropy": 0.027549894526600838,
+    "unclippedGradientNorm": 0.6528415083885193,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.022621581330895424,
+    "valueLoss": 0.05310302972793579,
+    "meanEntropy": 0.04693784564733505,
+    "unclippedGradientNorm": 0.3190106749534607,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.35480910539627075,
+    "valueLoss": 0.08073366433382034,
+    "meanEntropy": 0.020925309509038925,
+    "unclippedGradientNorm": 0.3272593021392822,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.5633958578109741,
+    "valueLoss": 0.05021069198846817,
+    "meanEntropy": 0.03659464046359062,
+    "unclippedGradientNorm": 0.7799531817436218,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.13411325216293335,
+    "valueLoss": 0.07668373733758926,
+    "meanEntropy": 0.02698991820216179,
+    "unclippedGradientNorm": 0.3046552836894989,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.022292567417025566,
+    "valueLoss": 0.05558214336633682,
+    "meanEntropy": 0.051216721534729004,
+    "unclippedGradientNorm": 0.3854178786277771,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.04726582393050194,
+    "valueLoss": 0.0830223560333252,
+    "meanEntropy": 0.027400927618145943,
+    "unclippedGradientNorm": 0.23092687129974365,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.5534263253211975,
+    "valueLoss": 0.05030607059597969,
+    "meanEntropy": 0.044469669461250305,
+    "unclippedGradientNorm": 0.1524965763092041,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.10623596608638763,
+    "valueLoss": 0.07716285437345505,
+    "meanEntropy": 0.03760461509227753,
+    "unclippedGradientNorm": 0.6655761003494263,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.08586065471172333,
+    "valueLoss": 0.021359408274292946,
+    "meanEntropy": 0.0035604124423116446,
+    "unclippedGradientNorm": 0.26061299443244934,
+    "clipFraction": 0.0,
+    "activeSamples": 2,
+    "samples": 38
+  },
+  {
+    "actorLoss": -0.25922828912734985,
+    "valueLoss": 0.0551614835858345,
+    "meanEntropy": 0.029059287160634995,
+    "unclippedGradientNorm": 0.15507636964321136,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.5462783575057983,
+    "valueLoss": 0.090970978140831,
+    "meanEntropy": 0.03843231871724129,
+    "unclippedGradientNorm": 0.5196001529693604,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.021185804158449173,
+    "valueLoss": 0.08286198228597641,
+    "meanEntropy": 0.026807639747858047,
+    "unclippedGradientNorm": 0.5662055611610413,
+    "clipFraction": 0.0,
+    "activeSamples": 10,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.4142968952655792,
+    "valueLoss": 0.05785189941525459,
+    "meanEntropy": 0.0724041759967804,
+    "unclippedGradientNorm": 0.6947636008262634,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.19534064829349518,
+    "valueLoss": 0.045104481279850006,
+    "meanEntropy": 0.027781520038843155,
+    "unclippedGradientNorm": 0.11962383985519409,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": -7.483258377760649e-05,
+    "valueLoss": 0.047551676630973816,
+    "meanEntropy": 0.049943771213293076,
+    "unclippedGradientNorm": 0.6479824781417847,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.23812879621982574,
+    "valueLoss": 0.04830825328826904,
+    "meanEntropy": 0.033870819956064224,
+    "unclippedGradientNorm": 0.44760966300964355,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.16386686265468597,
+    "valueLoss": 0.05412787199020386,
+    "meanEntropy": 0.040296703577041626,
+    "unclippedGradientNorm": 0.8438126444816589,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.22092492878437042,
+    "valueLoss": 0.05361989140510559,
+    "meanEntropy": 0.03792233020067215,
+    "unclippedGradientNorm": 0.3048756718635559,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.3261335790157318,
+    "valueLoss": 0.0476108156144619,
+    "meanEntropy": 0.04198726266622543,
+    "unclippedGradientNorm": 0.336429625749588,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.02777060493826866,
+    "valueLoss": 0.035186562687158585,
+    "meanEntropy": 0.014663969166576862,
+    "unclippedGradientNorm": 0.5600221157073975,
+    "clipFraction": 0.0078125,
+    "activeSamples": 11,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.05075822025537491,
+    "valueLoss": 0.07297227531671524,
+    "meanEntropy": 0.03757452592253685,
+    "unclippedGradientNorm": 0.3337371051311493,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.6039232611656189,
+    "valueLoss": 0.06682591885328293,
+    "meanEntropy": 0.03791430592536926,
+    "unclippedGradientNorm": 1.0781714916229248,
+    "clipFraction": 0.0,
+    "activeSamples": 11,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.29591992497444153,
+    "valueLoss": 0.04237476363778114,
+    "meanEntropy": 0.05272718518972397,
+    "unclippedGradientNorm": 0.4516730010509491,
+    "clipFraction": 0.0,
+    "activeSamples": 25,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.06065953150391579,
+    "valueLoss": 0.05239151045680046,
+    "meanEntropy": 0.03862878680229187,
+    "unclippedGradientNorm": 0.5977245569229126,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.15317733585834503,
+    "valueLoss": 0.05088035762310028,
+    "meanEntropy": 0.033473096787929535,
+    "unclippedGradientNorm": 0.3402669429779053,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.27925312519073486,
+    "valueLoss": 0.045500509440898895,
+    "meanEntropy": 0.04084418714046478,
+    "unclippedGradientNorm": 0.6233312487602234,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.14975519478321075,
+    "valueLoss": 0.05783231183886528,
+    "meanEntropy": 0.02815762534737587,
+    "unclippedGradientNorm": 0.3758552074432373,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.08957266807556152,
+    "valueLoss": 0.029647113755345345,
+    "meanEntropy": 0.04067935049533844,
+    "unclippedGradientNorm": 0.4052874743938446,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.7306011915206909,
+    "valueLoss": 0.04906945303082466,
+    "meanEntropy": 0.043737638741731644,
+    "unclippedGradientNorm": 0.5163013339042664,
+    "clipFraction": 0.0,
+    "activeSamples": 5,
+    "samples": 38
+  },
+  {
+    "actorLoss": -0.11359971761703491,
+    "valueLoss": 0.06262227147817612,
+    "meanEntropy": 0.04614858701825142,
+    "unclippedGradientNorm": 0.5144403576850891,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.12818334996700287,
+    "valueLoss": 0.03155440837144852,
+    "meanEntropy": 0.04391883686184883,
+    "unclippedGradientNorm": 0.17931637167930603,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.29989179968833923,
+    "valueLoss": 0.03289205580949783,
+    "meanEntropy": 0.07599733769893646,
+    "unclippedGradientNorm": 0.16728492081165314,
+    "clipFraction": 0.0078125,
+    "activeSamples": 23,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.1482960730791092,
+    "valueLoss": 0.04280834272503853,
+    "meanEntropy": 0.025983719155192375,
+    "unclippedGradientNorm": 0.38864666223526,
+    "clipFraction": 0.0,
+    "activeSamples": 10,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1381022185087204,
+    "valueLoss": 0.050549283623695374,
+    "meanEntropy": 0.04063798859715462,
+    "unclippedGradientNorm": 0.5191512107849121,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.8536016345024109,
+    "valueLoss": 0.06702115386724472,
+    "meanEntropy": 0.02224838361144066,
+    "unclippedGradientNorm": 0.8780150413513184,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.07768560945987701,
+    "valueLoss": 0.059873245656490326,
+    "meanEntropy": 0.027807293459773064,
+    "unclippedGradientNorm": 0.9707193374633789,
+    "clipFraction": 0.0,
+    "activeSamples": 10,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.07388371229171753,
+    "valueLoss": 0.03460182249546051,
+    "meanEntropy": 0.011723725125193596,
+    "unclippedGradientNorm": 0.28135842084884644,
+    "clipFraction": 0.0,
+    "activeSamples": 9,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.40834349393844604,
+    "valueLoss": 0.05578193441033363,
+    "meanEntropy": 0.022760912775993347,
+    "unclippedGradientNorm": 0.5488168597221375,
+    "clipFraction": 0.0078125,
+    "activeSamples": 11,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.029879175126552582,
+    "valueLoss": 0.037829428911209106,
+    "meanEntropy": 0.043199412524700165,
+    "unclippedGradientNorm": 0.4764944911003113,
+    "clipFraction": 0.015625,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.16235609352588654,
+    "valueLoss": 0.0519406832754612,
+    "meanEntropy": 0.04389835521578789,
+    "unclippedGradientNorm": 0.8410399556159973,
+    "clipFraction": 0.015625,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.09675175696611404,
+    "valueLoss": 0.034001678228378296,
+    "meanEntropy": 0.04592978581786156,
+    "unclippedGradientNorm": 0.35443416237831116,
+    "clipFraction": 0.0078125,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.08881493657827377,
+    "valueLoss": 0.05852527543902397,
+    "meanEntropy": 0.023010041564702988,
+    "unclippedGradientNorm": 0.4861907660961151,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.02284962497651577,
+    "valueLoss": 0.0796126201748848,
+    "meanEntropy": 0.03237620368599892,
+    "unclippedGradientNorm": 0.5992833375930786,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.13497301936149597,
+    "valueLoss": 0.05848599597811699,
+    "meanEntropy": 0.029882332310080528,
+    "unclippedGradientNorm": 0.3269800543785095,
+    "clipFraction": 0.0,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.0933743491768837,
+    "valueLoss": 0.05259884148836136,
+    "meanEntropy": 0.04219883307814598,
+    "unclippedGradientNorm": 0.4729759991168976,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1957457959651947,
+    "valueLoss": 0.04307929798960686,
+    "meanEntropy": 0.048983797430992126,
+    "unclippedGradientNorm": 0.2278604358434677,
+    "clipFraction": 0.0078125,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.24394622445106506,
+    "valueLoss": 0.03203809633851051,
+    "meanEntropy": 0.04464133083820343,
+    "unclippedGradientNorm": 0.3627528250217438,
+    "clipFraction": 0.0234375,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.12062174081802368,
+    "valueLoss": 0.03038019873201847,
+    "meanEntropy": 0.024349048733711243,
+    "unclippedGradientNorm": 0.43344083428382874,
+    "clipFraction": 0.0078125,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.512717604637146,
+    "valueLoss": 0.058843694627285004,
+    "meanEntropy": 0.021658092737197876,
+    "unclippedGradientNorm": 0.36668163537979126,
+    "clipFraction": 0.0,
+    "activeSamples": 3,
+    "samples": 38
+  },
+  {
+    "actorLoss": -0.15449905395507812,
+    "valueLoss": 0.02449163980782032,
+    "meanEntropy": 0.042378030717372894,
+    "unclippedGradientNorm": 1.0401194095611572,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.13606403768062592,
+    "valueLoss": 0.026685984805226326,
+    "meanEntropy": 0.05021980404853821,
+    "unclippedGradientNorm": 0.4274944067001343,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.004495232366025448,
+    "valueLoss": 0.026635009795427322,
+    "meanEntropy": 0.03697274252772331,
+    "unclippedGradientNorm": 0.1554182767868042,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.3718372583389282,
+    "valueLoss": 0.03242608904838562,
+    "meanEntropy": 0.03520984202623367,
+    "unclippedGradientNorm": 0.2720257341861725,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.33742666244506836,
+    "valueLoss": 0.022640133276581764,
+    "meanEntropy": 0.03150324895977974,
+    "unclippedGradientNorm": 0.10558617860078812,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.08927282691001892,
+    "valueLoss": 0.017463959753513336,
+    "meanEntropy": 0.03391862288117409,
+    "unclippedGradientNorm": 0.25798025727272034,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.09371133148670197,
+    "valueLoss": 0.027958400547504425,
+    "meanEntropy": 0.017834877595305443,
+    "unclippedGradientNorm": 0.22487850487232208,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1781913787126541,
+    "valueLoss": 0.03268922120332718,
+    "meanEntropy": 0.03446810320019722,
+    "unclippedGradientNorm": 0.4774354100227356,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.26916757225990295,
+    "valueLoss": 0.025673048570752144,
+    "meanEntropy": 0.024448473006486893,
+    "unclippedGradientNorm": 0.7881373167037964,
+    "clipFraction": 0.0,
+    "activeSamples": 8,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.04873539134860039,
+    "valueLoss": 0.0371936671435833,
+    "meanEntropy": 0.04164174944162369,
+    "unclippedGradientNorm": 0.19345447421073914,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.024961616843938828,
+    "valueLoss": 0.022474702447652817,
+    "meanEntropy": 0.03862440586090088,
+    "unclippedGradientNorm": 0.9530513286590576,
+    "clipFraction": 0.0,
+    "activeSamples": 13,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.28779101371765137,
+    "valueLoss": 0.027429688721895218,
+    "meanEntropy": 0.022902198135852814,
+    "unclippedGradientNorm": 1.6970347166061401,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.15701261162757874,
+    "valueLoss": 0.024922268465161324,
+    "meanEntropy": 0.06232079863548279,
+    "unclippedGradientNorm": 0.30369752645492554,
+    "clipFraction": 0.0,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.056309670209884644,
+    "valueLoss": 0.031568460166454315,
+    "meanEntropy": 0.028890926390886307,
+    "unclippedGradientNorm": 0.2582921087741852,
+    "clipFraction": 0.0,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.056467682123184204,
+    "valueLoss": 0.019014589488506317,
+    "meanEntropy": 0.03363777697086334,
+    "unclippedGradientNorm": 0.3969343304634094,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.13137398660182953,
+    "valueLoss": 0.02128235064446926,
+    "meanEntropy": 0.02507990226149559,
+    "unclippedGradientNorm": 0.13257448375225067,
+    "clipFraction": 0.0078125,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.43077367544174194,
+    "valueLoss": 0.027325686067342758,
+    "meanEntropy": 0.02844245359301567,
+    "unclippedGradientNorm": 0.4347633719444275,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.32009732723236084,
+    "valueLoss": 0.04666820541024208,
+    "meanEntropy": 0.014979006722569466,
+    "unclippedGradientNorm": 0.25655892491340637,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.37070363759994507,
+    "valueLoss": 0.02618381567299366,
+    "meanEntropy": 0.04780298098921776,
+    "unclippedGradientNorm": 0.30731186270713806,
+    "clipFraction": 0.0078125,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.3687535226345062,
+    "valueLoss": 0.017703436315059662,
+    "meanEntropy": 0.03854772821068764,
+    "unclippedGradientNorm": 2.5255625247955322,
+    "clipFraction": 0.0078125,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.17658117413520813,
+    "valueLoss": 0.024733418598771095,
+    "meanEntropy": 0.04639839008450508,
+    "unclippedGradientNorm": 0.3582577407360077,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2252434343099594,
+    "valueLoss": 0.021202780306339264,
+    "meanEntropy": 0.048972055315971375,
+    "unclippedGradientNorm": 0.8076274991035461,
+    "clipFraction": 0.0078125,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.06895843893289566,
+    "valueLoss": 0.014599575661122799,
+    "meanEntropy": 0.031623475253582,
+    "unclippedGradientNorm": 0.3695531189441681,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.3612591326236725,
+    "valueLoss": 0.012437389232218266,
+    "meanEntropy": 0.02910069189965725,
+    "unclippedGradientNorm": 0.18638502061367035,
+    "clipFraction": 0.0,
+    "activeSamples": 6,
+    "samples": 50
+  },
+  {
+    "actorLoss": -0.34972840547561646,
+    "valueLoss": 0.03136454522609711,
+    "meanEntropy": 0.03121604211628437,
+    "unclippedGradientNorm": 0.5271339416503906,
+    "clipFraction": 0.0,
+    "activeSamples": 11,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.08489997684955597,
+    "valueLoss": 0.014589279890060425,
+    "meanEntropy": 0.02117960900068283,
+    "unclippedGradientNorm": 0.6970412731170654,
+    "clipFraction": 0.0,
+    "activeSamples": 10,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.04046258702874184,
+    "valueLoss": 0.025125771760940552,
+    "meanEntropy": 0.025811687111854553,
+    "unclippedGradientNorm": 0.16926486790180206,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.4622262120246887,
+    "valueLoss": 0.024032890796661377,
+    "meanEntropy": 0.03847671300172806,
+    "unclippedGradientNorm": 1.2148449420928955,
+    "clipFraction": 0.0,
+    "activeSamples": 10,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.8641529083251953,
+    "valueLoss": 0.02044740691781044,
+    "meanEntropy": 0.028302457183599472,
+    "unclippedGradientNorm": 0.8225591778755188,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.28953254222869873,
+    "valueLoss": 0.015351715497672558,
+    "meanEntropy": 0.04693390801548958,
+    "unclippedGradientNorm": 0.12443859130144119,
+    "clipFraction": 0.0078125,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.38164374232292175,
+    "valueLoss": 0.02276281826198101,
+    "meanEntropy": 0.024266019463539124,
+    "unclippedGradientNorm": 0.2263217270374298,
+    "clipFraction": 0.0,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.03571764752268791,
+    "valueLoss": 0.014545316807925701,
+    "meanEntropy": 0.028855733573436737,
+    "unclippedGradientNorm": 0.19596822559833527,
+    "clipFraction": 0.0,
+    "activeSamples": 23,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.33076241612434387,
+    "valueLoss": 0.018170462921261787,
+    "meanEntropy": 0.030945172533392906,
+    "unclippedGradientNorm": 0.34195971488952637,
+    "clipFraction": 0.015625,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.2741639316082001,
+    "valueLoss": 0.011689342558383942,
+    "meanEntropy": 0.04894150793552399,
+    "unclippedGradientNorm": 0.2527141273021698,
+    "clipFraction": 0.0078125,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.32404693961143494,
+    "valueLoss": 0.021858198568224907,
+    "meanEntropy": 0.03698516637086868,
+    "unclippedGradientNorm": 0.4400304853916168,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.11431905627250671,
+    "valueLoss": 0.023576486855745316,
+    "meanEntropy": 0.015933087095618248,
+    "unclippedGradientNorm": 0.0792352482676506,
+    "clipFraction": 0.0078125,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.02285705879330635,
+    "valueLoss": 0.010791715234518051,
+    "meanEntropy": 0.028707072138786316,
+    "unclippedGradientNorm": 0.16528946161270142,
+    "clipFraction": 0.0078125,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.3320726454257965,
+    "valueLoss": 0.02003144659101963,
+    "meanEntropy": 0.035995446145534515,
+    "unclippedGradientNorm": 0.09893278777599335,
+    "clipFraction": 0.0078125,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1289801299571991,
+    "valueLoss": 0.017228351905941963,
+    "meanEntropy": 0.05419941619038582,
+    "unclippedGradientNorm": 0.22985529899597168,
+    "clipFraction": 0.0,
+    "activeSamples": 28,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1554102599620819,
+    "valueLoss": 0.010247362777590752,
+    "meanEntropy": 0.05094766244292259,
+    "unclippedGradientNorm": 0.2099120169878006,
+    "clipFraction": 0.0234375,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.22315877676010132,
+    "valueLoss": 0.015613602474331856,
+    "meanEntropy": 0.025154244154691696,
+    "unclippedGradientNorm": 0.2255750447511673,
+    "clipFraction": 0.015625,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.07405613362789154,
+    "valueLoss": 0.02000693418085575,
+    "meanEntropy": 0.042695917189121246,
+    "unclippedGradientNorm": 0.23364856839179993,
+    "clipFraction": 0.0078125,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.25898492336273193,
+    "valueLoss": 0.01596168987452984,
+    "meanEntropy": 0.04187528043985367,
+    "unclippedGradientNorm": 0.1870979517698288,
+    "clipFraction": 0.0234375,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.06653740257024765,
+    "valueLoss": 0.02149035409092903,
+    "meanEntropy": 0.04703071340918541,
+    "unclippedGradientNorm": 0.29182857275009155,
+    "clipFraction": 0.0078125,
+    "activeSamples": 23,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.4190545380115509,
+    "valueLoss": 0.01931600272655487,
+    "meanEntropy": 0.030468232929706573,
+    "unclippedGradientNorm": 0.08392725139856339,
+    "clipFraction": 0.0078125,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.14296983182430267,
+    "valueLoss": 0.01737334579229355,
+    "meanEntropy": 0.030984563753008842,
+    "unclippedGradientNorm": 0.28861042857170105,
+    "clipFraction": 0.0078125,
+    "activeSamples": 17,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.13879139721393585,
+    "valueLoss": 0.018185362219810486,
+    "meanEntropy": 0.06949711591005325,
+    "unclippedGradientNorm": 0.2955654561519623,
+    "clipFraction": 0.0,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.06313948333263397,
+    "valueLoss": 0.007724123075604439,
+    "meanEntropy": 0.04387768357992172,
+    "unclippedGradientNorm": 0.2887626588344574,
+    "clipFraction": 0.0,
+    "activeSamples": 9,
+    "samples": 50
+  },
+  {
+    "actorLoss": -0.20564796030521393,
+    "valueLoss": 0.02558521181344986,
+    "meanEntropy": 0.05625347048044205,
+    "unclippedGradientNorm": 0.19668348133563995,
+    "clipFraction": 0.015625,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.2295815795660019,
+    "valueLoss": 0.01798519678413868,
+    "meanEntropy": 0.041686639189720154,
+    "unclippedGradientNorm": 0.2773042321205139,
+    "clipFraction": 0.0078125,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.05209067836403847,
+    "valueLoss": 0.014731833711266518,
+    "meanEntropy": 0.04987560585141182,
+    "unclippedGradientNorm": 0.23813094198703766,
+    "clipFraction": 0.0078125,
+    "activeSamples": 21,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1579163521528244,
+    "valueLoss": 0.013422718271613121,
+    "meanEntropy": 0.02782411314547062,
+    "unclippedGradientNorm": 0.17860952019691467,
+    "clipFraction": 0.0078125,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.47713229060173035,
+    "valueLoss": 0.016905929893255234,
+    "meanEntropy": 0.026474948972463608,
+    "unclippedGradientNorm": 0.31810489296913147,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.01733393408358097,
+    "valueLoss": 0.011011853814125061,
+    "meanEntropy": 0.02389553189277649,
+    "unclippedGradientNorm": 0.19873669743537903,
+    "clipFraction": 0.0078125,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.2209634631872177,
+    "valueLoss": 0.012301390990614891,
+    "meanEntropy": 0.05281827971339226,
+    "unclippedGradientNorm": 0.13566887378692627,
+    "clipFraction": 0.0234375,
+    "activeSamples": 24,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.025370022282004356,
+    "valueLoss": 0.012927286326885223,
+    "meanEntropy": 0.024865273386240005,
+    "unclippedGradientNorm": 0.15017156302928925,
+    "clipFraction": 0.0078125,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.1597098708152771,
+    "valueLoss": 0.01567702926695347,
+    "meanEntropy": 0.03646998479962349,
+    "unclippedGradientNorm": 0.09418072551488876,
+    "clipFraction": 0.0,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.2166866660118103,
+    "valueLoss": 0.01522289589047432,
+    "meanEntropy": 0.04281839728355408,
+    "unclippedGradientNorm": 1.786948561668396,
+    "clipFraction": 0.0078125,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.130628764629364,
+    "valueLoss": 0.018145469948649406,
+    "meanEntropy": 0.03838545083999634,
+    "unclippedGradientNorm": 0.05643230304121971,
+    "clipFraction": 0.0078125,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.02349461242556572,
+    "valueLoss": 0.011650053784251213,
+    "meanEntropy": 0.02496517449617386,
+    "unclippedGradientNorm": 0.11374243348836899,
+    "clipFraction": 0.0,
+    "activeSamples": 16,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.011810203082859516,
+    "valueLoss": 0.013520602136850357,
+    "meanEntropy": 0.009230431169271469,
+    "unclippedGradientNorm": 0.03411398082971573,
+    "clipFraction": 0.0078125,
+    "activeSamples": 6,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.45646923780441284,
+    "valueLoss": 0.017004918307065964,
+    "meanEntropy": 0.05649822577834129,
+    "unclippedGradientNorm": 0.6630222201347351,
+    "clipFraction": 0.0078125,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.02203277498483658,
+    "valueLoss": 0.01664360612630844,
+    "meanEntropy": 0.03931770101189613,
+    "unclippedGradientNorm": 0.1834353357553482,
+    "clipFraction": 0.0078125,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.02035636268556118,
+    "valueLoss": 0.0111450906842947,
+    "meanEntropy": 0.04368586838245392,
+    "unclippedGradientNorm": 0.3196733891963959,
+    "clipFraction": 0.0078125,
+    "activeSamples": 14,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.35709333419799805,
+    "valueLoss": 0.015971606597304344,
+    "meanEntropy": 0.03872218728065491,
+    "unclippedGradientNorm": 0.16116388142108917,
+    "clipFraction": 0.0,
+    "activeSamples": 20,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.12843354046344757,
+    "valueLoss": 0.01560952328145504,
+    "meanEntropy": 0.025717806071043015,
+    "unclippedGradientNorm": 0.3865146040916443,
+    "clipFraction": 0.0078125,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.31851235032081604,
+    "valueLoss": 0.011932328343391418,
+    "meanEntropy": 0.03019813820719719,
+    "unclippedGradientNorm": 0.5782824754714966,
+    "clipFraction": 0.0,
+    "activeSamples": 12,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.06281686574220657,
+    "valueLoss": 0.021576983854174614,
+    "meanEntropy": 0.022640042006969452,
+    "unclippedGradientNorm": 0.15480008721351624,
+    "clipFraction": 0.0,
+    "activeSamples": 15,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.15589869022369385,
+    "valueLoss": 0.01648123376071453,
+    "meanEntropy": 0.03611421585083008,
+    "unclippedGradientNorm": 0.11868464946746826,
+    "clipFraction": 0.0078125,
+    "activeSamples": 19,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.20197223126888275,
+    "valueLoss": 0.015383357182145119,
+    "meanEntropy": 0.043282400816679,
+    "unclippedGradientNorm": 0.1424907147884369,
+    "clipFraction": 0.0,
+    "activeSamples": 18,
+    "samples": 128
+  },
+  {
+    "actorLoss": -0.005701807327568531,
+    "valueLoss": 0.012765567749738693,
+    "meanEntropy": 0.04472825303673744,
+    "unclippedGradientNorm": 0.4850706458091736,
+    "clipFraction": 0.0078125,
+    "activeSamples": 22,
+    "samples": 128
+  },
+  {
+    "actorLoss": 0.563029408454895,
+    "valueLoss": 0.010722902603447437,
+    "meanEntropy": 0.07151420414447784,
+    "unclippedGradientNorm": 0.3638594448566437,
+    "clipFraction": 0.019999999552965164,
+    "activeSamples": 8,
+    "samples": 50
+  }
+]

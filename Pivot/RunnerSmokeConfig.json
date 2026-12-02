@@ -1,0 +1,93 @@
+{
+  "experimentId": "G1BoundedRunnerSmoke-20261130",
+  "status": "authorized_bounded_runner_validation_in_progress",
+  "owner": "Francis D Souza",
+  "hypothesis": "Teacher-free silent shared PPO improves penalized delay over its own initial movement policy against fixed P0 without increasing last-life elimination.",
+  "p0Checkpoint": "Artifacts/PacmanTimeRuns/PilotV3Seed21000/FinalPacman.pt",
+  "p0Sha256": "b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548",
+  "policyFamily": "time-objective-double-dqn-v1",
+  "config": {
+    "seed": 18001,
+    "episodes": 2,
+    "demonstrationEpisodes": 0,
+    "demonstrationUpdates": 0,
+    "communication": false,
+    "maxEpisodeSteps": 30,
+    "capturePenaltySeconds": 2.0,
+    "batchEpisodes": 1,
+    "epochs": 3,
+    "minibatchSize": 128,
+    "learningRate": 0.0003,
+    "clipRatio": 0.2,
+    "gaeLambda": 0.98,
+    "entropyWeight": 0.005
+  },
+  "budget": {
+    "maximumTrainingFrames": 60,
+    "expectedCpuMinutes": "5-20 provisional; tiny-smoke throughput is not a training estimate guarantee",
+    "wallLimitMinutesIncludingEvaluations": 0.5,
+    "workers": 1,
+    "torchThreads": 1,
+    "onLimit": "Save an interrupted, non-final run after a safe episode/update boundary; do not label a partial budget as completed."
+  },
+  "developmentEvaluation": {
+    "suiteSeed": 119000000,
+    "cases": 2,
+    "horizonSeconds": 120,
+    "checkpointEpisodes": [
+      0,
+      1,
+      2
+    ],
+    "ghostModes": "silent explicitly, including reload",
+    "baselines": [
+      "same initial shared neural policy",
+      "RandomGhostPolicy",
+      "PursuitGhostPolicy",
+      "CoordinatedGhostTeam"
+    ],
+    "primaryMetrics": [
+      "paired penalized team-score gain seconds",
+      "elimination rate",
+      "alive timeout rate",
+      "captures",
+      "escape rate"
+    ],
+    "diagnostics": [
+      "per-maze and exit-pair scores",
+      "meaningful choice frames",
+      "individual ghost choices",
+      "optimizer updates",
+      "training returns",
+      "wall time",
+      "finite parameters",
+      "selected traces"
+    ],
+    "interpretation": "Development feasibility only. No held-out superiority or learned-cooperation claim from one seed."
+  },
+  "progressCriterionProposed": {
+    "meanScoreGainSecondsAtLeast": 0.5,
+    "eliminationRateNoHigherThanInitial": true,
+    "reportPairedBootstrapAndBothMazes": true,
+    "uncertaintySpansZero": "inconclusive, not established improvement"
+  },
+  "fallbackGate": "If stable but no useful improvement, inspect choice density, gradients, reward scaling/GAE and exploration. Seek approval for one justified change or a second bounded independent-seed check. Teacher assistance is separately approved and must compare rule teacher, imitation-only and imitation-plus-PPO; never silently switch or claim independent discovery.",
+  "outputDirectoryProposed": "Pivot/Runs/G1TeacherFreePilotSeed18001",
+  "outputDirectoryMustBeNew": true,
+  "requiredArtifacts": [
+    "plan and exact cases",
+    "Git base/source hashes/patch identity",
+    "initial/scheduled/final or interrupted checkpoints",
+    "training and development histories",
+    "frames/choices/updates/runtime",
+    "P0 and output hashes",
+    "failures and limitations",
+    "AI-assistance/human-review record"
+  ],
+  "captureSensitivity": "lambda2/5/10 is separate; no sweep in this pilot or main P1/control contrast",
+  "finalHoldout": "Not used by this pilot; reserve and document a fresh suite only after checking experiment history.",
+  "runnerStatus": "Pivot/RunG1Pilot.py; validation in progress. Reuses unchanged PPO objective and settings.",
+  "professorApproval": "pending; no documentary confirmation accessible",
+  "humanTrainingApproval": "Explicit human approval in chat; reaffirmed 2026-11-30: begin G1. No larger sweep or adaptation authorized.",
+  "scenarioSeparation": "Reject training (mazeIndex, environmentSeed) pairs reserved by development evaluation. Same seven layouts/exit pairs remain shared; this is not unseen-maze evaluation."
+}

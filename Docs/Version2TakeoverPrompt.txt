@@ -1,3 +1,6 @@
+CURRENT UPDATE -- 2026-11-30 (supersedes pending-pilot statements below)
+The authorized first G1 pilot COMPLETED:100episodes/27313frames/672updates/302.75worker seconds. P0 and sender unchanged; parameters finite; zero reset-seed overlap. Read Pivot/Reports/G1TeacherFreePilotSeed18001/Review/Report.txt and Summary.json. Score5.926->7.290; descriptive95gain[-0.508,3.530]. Capture reductions explain the gain, not better blocking. Rule-coordinated reference13.436. No cooperation/adaptation claim. Raw checkpoints/Source.zip/journals are ignored local Pivot/Runs outputs, not guaranteed available in a clone. Full suite now93 passed; bounded runner Pivot/RunG1Pilot.py implemented. Do NOT rerun or launch a sweep/P1/teacher fallback without human review/approval. Inspect current pickuphere.MD and specification before following the historical takeover below. Positive course feedback supports pivot; explicit Complete mark unconfirmed.
+
 COMP 4900 VERSION 2 TAKEOVER PROMPT -- 2026-11-24
 
 You are taking over an existing Carleton University MARL research project.

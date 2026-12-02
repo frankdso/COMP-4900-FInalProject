@@ -45,7 +45,7 @@ def checkScoreOrdering(scenarios: dict) -> dict[str, bool]:
 
 
 def runWaitingEpisode(mazeIndex: int, seed: int, maxSteps: int) -> dict:
-    # Disable contact to isolate whether waiting alone earns Pac-Man anything.
+
     config = EnvironmentConfig(mazeIndex=mazeIndex, maxEpisodeSteps=maxSteps, ghostsEnabled=False)
     environment = PacmanEnvironment(config)
     try:

@@ -51,7 +51,7 @@ class GhostTrainer:
         batchCount = 0
         results = []
         for episode in range(self.config.episodes):
-            # Alternate mazes; placements follow the unmodified environment sampler.
+
             mazeIndex = episode % 2
             seed = int(rng.integers(0, 2**31))
             config = EnvironmentConfig(mazeIndex=mazeIndex, maxEpisodeSteps=self.config.maxEpisodeSteps,
@@ -73,7 +73,7 @@ class GhostTrainer:
                         pacman.selectAction(observations["pacman"]), actions)
                     if terminated or truncated:
                         break
-                # Constant rescaling of terminal credit to seconds; gamma=1.
+
                 teamScoreSeconds = rewards["blinky"] * config.maxEpisodeSteps * config.stepSeconds
                 advantage = teamScoreSeconds - self.baselines[mazeIndex]
                 gradientBatch += advantage * episodeGradient
@@ -82,7 +82,7 @@ class GhostTrainer:
                 if batchCount == self.config.batchEpisodes or episode + 1 == self.config.episodes:
                     gradient = gradientBatch / batchCount
                     norm = float(np.linalg.norm(gradient))
-                    # Clip update norm for stability; no new reward shaping.
+
                     if norm > 10:
                         gradient *= 10 / norm
                     self.policy.weights += self.config.learningRate * gradient

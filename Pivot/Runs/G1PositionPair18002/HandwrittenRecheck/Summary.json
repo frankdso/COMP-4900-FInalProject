@@ -1,0 +1,22 @@
+{
+  "team": "balanced-exit-reservation-teacher-v2",
+  "p0Sha256": "b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548",
+  "matchedHistoricalReplay": true,
+  "cases": 28,
+  "meanPenalizedDelaySeconds": 13.435714285714349,
+  "meanDurationSeconds": 14.435714285714287,
+  "medianDurationSeconds": 12.0,
+  "meanFirstLifeSeconds": 10.066666666666666,
+  "meanAfterFirstCaptureSeconds": 4.3690476190476195,
+  "successfulEscapes": 28,
+  "meanSuccessfulEscapeSeconds": 14.435714285714287,
+  "escapeRate": 1.0,
+  "eliminationRate": 0.0,
+  "timeoutRate": 0.0,
+  "meanCaptures": 0.5,
+  "meanRemainingLives": 4.5,
+  "simulationFrames": 12126,
+  "movementChoiceDensity": 0.1293913904007917,
+  "individualChoicesPerGhostFrame": 0.043089229754247074,
+  "wallSeconds": 38.59399999980815
+}

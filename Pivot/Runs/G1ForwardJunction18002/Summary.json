@@ -1,0 +1,14 @@
+{
+  "slots": 28,
+  "changed": 27,
+  "detours": 0,
+  "shortenings": 0,
+  "meanExtraSeconds": 0.19404761904761902,
+  "netCaptures": 0,
+  "detourMazes": [],
+  "differentFromArbitrary": 0,
+  "meanSecondsVersusArbitrary": 0.0,
+  "gainsVersusArbitrary": 0,
+  "lossesVersusArbitrary": 0,
+  "passed": false
+}

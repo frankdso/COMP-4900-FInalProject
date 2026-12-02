@@ -99,5 +99,680 @@
     "shortFrozenOpponentRenderInspected": true
   },
   "pilotConfigValidated": true,
-  "pilotOutputDirectoryAbsent": true
+  "pilotOutputDirectoryAbsent": true,
+  "currentSuite": {
+    "tests": 109,
+    "status": "passed",
+    "date": "2026-12-02",
+    "wallSeconds": 24.252,
+    "platform": "Windows; macOS execution unverified"
+  },
+  "boundedRunnerChecks": {
+    "threeRegressionTests": "passed",
+    "runnerSmoke": "Pivot/Runs/RunnerSmoke20261130/Report.json (local ignored)",
+    "hardSupervisorStop": "Pivot/Runs/HardDeadline20261130/SupervisorStop.json: 1.234 seconds for 1.2-second budget; process-termination overhead",
+    "documentationCheck": "passed --check-help"
+  },
+  "firstG1Pilot": {
+    "date": "2026-11-30",
+    "status": "completed_episode_budget",
+    "episodes": 100,
+    "trainingFrames": 27313,
+    "updates": 672,
+    "workerWallSeconds": 302.75,
+    "report": "Pivot/Reports/G1TeacherFreePilotSeed18001/Review/Report.txt",
+    "rawOutputsLocalIgnored": "Pivot/Runs/G1TeacherFreePilotSeed18001",
+    "p0Unchanged": true,
+    "senderUnchanged": true,
+    "finiteParameters": true,
+    "resetSeedOverlap": 0,
+    "sourceArchiveMatchesCurrentRunSources": true,
+    "conclusion": "Inconclusive: score5.926->7.290; paired95[-0.508,3.530]. Gain mainly reduced capture cost; no stronger blocking/cooperation established. Rule-coordinated reference13.436."
+  },
+  "g1BudgetCheck": {
+    "status": "completed",
+    "report": "Pivot/Reports/G1LongerTraining/Report.md",
+    "numericalGatePassedOnBothSeeds": true,
+    "episode100WeightsAndEvaluationsMatchedBothOriginalRuns": true,
+    "recovery": "Seed 18001 resumed at episode 189 after a Windows log-write error. Controlled boundary recovery test reproduced all weights and update records.",
+    "verification": "93 tests passed after the recovery implementation. Windows only. No held-out evaluation."
+  },
+  "p1PairSmoke": {
+    "status": "complete",
+    "frameBudgetPerArm": 696,
+    "updatesPerArm": 34,
+    "decisions": {
+      "P1": 248,
+      "P1-Control": 238
+    },
+    "realFrozenG1Seed": 18002,
+    "localOutput": "Pivot/Runs/P1PairSmoke22001",
+    "wallSeconds": 35.44,
+    "bothPoliciesChangedAndFinite": true,
+    "caseMatchedEvaluationOnBothOpponents": true,
+    "inputsUnchanged": true,
+    "newRegressionTests": 2,
+    "developmentProfileStatus": "proposed, pending approval",
+    "date": "2026-11-30"
+  },
+  "p1Development": {
+    "status": "complete",
+    "framesPerArm": 100000,
+    "updatesPerArm": 8284,
+    "matchedUpdateFrames": true,
+    "verifiedFiniteSavedCheckpoints": true,
+    "evaluationOnlyRecoveryReady": true,
+    "report": "Pivot/Reports/P1PairDevelopment22001/Evaluation.md",
+    "evaluationOnlyApproval": "Approved in chat, 900 seconds",
+    "evaluationGames": 168,
+    "evaluationWallSeconds": 522.7030000002123,
+    "p0BaselineMatchesEarlierG1Audit": true,
+    "evaluationJournalMatchesReport": true,
+    "meanObjectives": {
+      "G1": {
+        "P0": -22.535714285714285,
+        "P1": -30.225,
+        "P1-Control": -76.89761904761905
+      },
+      "Handwritten": {
+        "P0": -14.435714285714287,
+        "P1": -77.91547619047618,
+        "P1-Control": -62.48452380952381
+      }
+    },
+    "equalWeightP1VsControlGain": 15.620833333333334
+  },
+  "p1SharedFailureAudit": "Pivot/Reports/P1PairDevelopment22001/SharedFailureAudit.md",
+  "p1ReplicationLockedTest": {
+    "date": "2026-11-30",
+    "status": "complete",
+    "trainingSeeds": [
+      22001,
+      22002
+    ],
+    "frozenG1TrainingSeed": 18002,
+    "frozenG1Episode": 300,
+    "framesPerArm": 100000,
+    "gradientUpdatesPerArm": 8284,
+    "sameUpdateFrames": true,
+    "trainingRuntimeSourceFilesMatched": 62,
+    "armConfigDifferencesAcrossTrainingSeeds": [
+      "seed"
+    ],
+    "replicaTrainingWallSeconds": 1385.3439999998081,
+    "replicaTrainingCapSeconds": 1800,
+    "evaluationWallSecondsTotal": 592.219000000041,
+    "evaluationWallCapSeconds": 900,
+    "suite": "Docs/Experiments/P1LockedTestSuite.json",
+    "suiteSha256": "c53d5af81af8731df23bc7e62975499d75a07716d803b4b26f289d0298112043",
+    "caseJournalsMatchEvaluation": true,
+    "casesPerPolicyOpponent": 28,
+    "distinctMazeExitLayouts": 7,
+    "physicalGamesPerTrainingSeed": 105,
+    "reusedDeterministicCaseSlotsPerTrainingSeed": 63,
+    "originalP0CaseRecordsMatchBetweenEvaluations": true,
+    "allTrainedPacmanNetworkTensorsChangedFromP0AndFinite": true,
+    "report": "Pivot/Reports/P1LockedTest/Report.md",
+    "rawOutputs": "Pivot/Runs/P1LockedTest22001 and Pivot/Runs/P1LockedTest22002 (local ignored)",
+    "results": {
+      "22001": {
+        "wallSeconds": 329.28100000019185,
+        "trainedPolicies": {
+          "P1": "325f3fb9fc939566dd5faa22b3894868cba6169aca279e6201e5c96916135a0e",
+          "P1-Control": "4296f19c2574a96eeabb8b131b931268496d0b89167658f802959c43b592d5ae"
+        },
+        "p1MinusControl": {
+          "G1": 68.16428571428571,
+          "Handwritten": -13.066666666666665
+        },
+        "equalWeightP1MinusControl": 27.548809523809524
+      },
+      "22002": {
+        "wallSeconds": 262.9379999998491,
+        "trainedPolicies": {
+          "P1": "0066edfde134a9432c7fc0c4c19cc62450f046e0490ece4cb3e1ad0f7aed2a00",
+          "P1-Control": "d00b623af506666aabd4e9bc24e838f6a1758dae3a9e855b054c4c35fd733f97"
+        },
+        "p1MinusControl": {
+          "G1": 41.858333333333334,
+          "Handwritten": -90.53809523809524
+        },
+        "equalWeightP1MinusControl": -24.339880952380952
+      }
+    }
+  },
+  "p1TransferTest": {
+    "date": "2026-12-01",
+    "status": "complete",
+    "suite": "Docs/Experiments/P1TransferTestSuite.json",
+    "suiteSha256": "30c8fc52c92a0b03442746b7c786a4ee75a0d7ebdb12da907c9a69c041045fb9",
+    "learnedOpponentSha256": "9b409e312d9f6229e9040c04b8a46f8203b4931eede0c2bf5cf7a2794f18584d",
+    "trainingSeeds": [
+      22001,
+      22002
+    ],
+    "ruleOpponent": "pursuit",
+    "originalP0HadPursuitExposure": true,
+    "sameFrozenPacmanCheckpointsAsPriorTest": true,
+    "evaluationWallCapSeconds": 900,
+    "evaluationWallSecondsTotal": 524.625,
+    "distinctMazeExitLayouts": 7,
+    "caseSlotsPerSeed": 168,
+    "physicalGamesPerSeed": 105,
+    "caseJournalsMatchEvaluation": true,
+    "report": "Pivot/Reports/P1TransferTest/Report.md",
+    "rawOutputs": "Pivot/Runs/P1TransferTest22001 and Pivot/Runs/P1TransferTest22002 (local ignored)",
+    "results": {
+      "22001": {
+        "wallSeconds": 231.125,
+        "meanP1MinusControl": {
+          "Learned18001": -39.445238095238096,
+          "Pursuit": 61.699999999999996
+        },
+        "equalWeightP1MinusControl": 11.12738095238095,
+        "equalWeightP1MinusP0": -31.743452380952384,
+        "equalWeightControlMinusP0": -42.87083333333333
+      },
+      "22002": {
+        "wallSeconds": 293.5,
+        "meanP1MinusControl": {
+          "Learned18001": 34.16904761904762,
+          "Pursuit": -2.204761904761903
+        },
+        "equalWeightP1MinusControl": 15.982142857142858,
+        "equalWeightP1MinusP0": -43.0172619047619,
+        "equalWeightControlMinusP0": -58.999404761904756
+      }
+    }
+  },
+  "p1IndependentGhostTest": {
+    "date": "2026-12-01",
+    "status": "complete",
+    "report": "Pivot/Reports/P1IndependentGhostTest/Report.md",
+    "trainingRun": "Pivot/Runs/IndependentGhostTraining18003 (local ignored)",
+    "frozenGhostSeed": 18003,
+    "frozenGhostEpisode": 300,
+    "independentPacmanSeed": 21001,
+    "ghostSha256": "12847ef349de7ec1e2a97226f493dc621bb42062f437bf3f64a472a1b66c8c25",
+    "trainingWallSeconds": 614.8439999998081,
+    "trainingMetrics": {
+      "simulationFrames": 98271,
+      "movementChoiceFrames": 13077,
+      "ghostMovementChoices": 16057,
+      "messageDecisionFrames": 0,
+      "gradientUpdates": 2412,
+      "actorGradientUpdates": 2399,
+      "criticGradientUpdates": 2412
+    },
+    "developmentZeroTestResetOverlap": true,
+    "development": {
+      "Episode0": {
+        "score": 9.329761904761854,
+        "firstEventSeconds": 6.085714285714285,
+        "eliminations": 0,
+        "escapes": 28,
+        "meanCaptures": 0.4642857142857143
+      },
+      "Episode100": {
+        "score": 9.570238095238112,
+        "firstEventSeconds": 6.213095238095238,
+        "eliminations": 0,
+        "escapes": 28,
+        "meanCaptures": 0.6785714285714286,
+        "versusInitial": {
+          "pairedCases": 28,
+          "meanScoreGainSeconds": 0.24047619047625698,
+          "descriptivePairedBootstrap95": [
+            -4.003720238095022,
+            3.0577380952380966
+          ],
+          "eliminationRateChange": 0,
+          "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+        }
+      },
+      "Episode300": {
+        "score": 11.385714285714414,
+        "firstEventSeconds": 6.41547619047619,
+        "eliminations": 3,
+        "escapes": 25,
+        "meanCaptures": 1.7857142857142858,
+        "versusInitial": {
+          "pairedCases": 28,
+          "meanScoreGainSeconds": 2.055952380952559,
+          "descriptivePairedBootstrap95": [
+            -5.058898809523495,
+            7.461994047619176
+          ],
+          "eliminationRateChange": 0.10714285714285714,
+          "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+        }
+      }
+    },
+    "suite": "Docs/Experiments/P1IndependentGhostTestSuite.json",
+    "suiteSha256": "d84985b14fb53b70537ad9640fc7359d67b7e08cffc4a2ef4d82bb7f9943f7c5",
+    "evaluationWallSecondsTotal": 368.61000000010245,
+    "results": {
+      "22001": {
+        "wallSeconds": 156.2970000000205,
+        "policies": {
+          "P0": {
+            "score": -33.74047619047619,
+            "escapes": 26,
+            "meanSuccessfulSeconds": 17.874358974358973,
+            "meanCaptures": 1.6785714285714286,
+            "outcomes": {
+              "lives_exhausted": 2,
+              "escaped": 26
+            }
+          },
+          "P1": {
+            "score": -30.97380952380952,
+            "escapes": 27,
+            "meanSuccessfulSeconds": 23.2320987654321,
+            "meanCaptures": 1,
+            "outcomes": {
+              "escaped": 27,
+              "lives_exhausted": 1
+            }
+          },
+          "P1-Control": {
+            "score": -9.84047619047619,
+            "escapes": 28,
+            "meanSuccessfulSeconds": 9.84047619047619,
+            "meanCaptures": 0.2857142857142857,
+            "outcomes": {
+              "escaped": 28
+            }
+          }
+        },
+        "paired": {
+          "P1VsControl": {
+            "matchedCases": 28,
+            "meanCandidateMinusReferenceObjectiveSeconds": -21.133333333333333,
+            "gainedEscapes": 0,
+            "lostEscapes": 1,
+            "bothEscaped": 27,
+            "meanCandidateMinusReferenceEscapeSeconds": 13.218518518518518
+          },
+          "P1VsP0": {
+            "matchedCases": 28,
+            "meanCandidateMinusReferenceObjectiveSeconds": 2.7666666666666675,
+            "gainedEscapes": 2,
+            "lostEscapes": 1,
+            "bothEscaped": 25,
+            "meanCandidateMinusReferenceEscapeSeconds": 5.114666666666666
+          },
+          "ControlVsP0": {
+            "matchedCases": 28,
+            "meanCandidateMinusReferenceObjectiveSeconds": 23.9,
+            "gainedEscapes": 2,
+            "lostEscapes": 0,
+            "bothEscaped": 26,
+            "meanCandidateMinusReferenceEscapeSeconds": -8.656410256410256
+          }
+        }
+      },
+      "22002": {
+        "wallSeconds": 212.31300000008196,
+        "policies": {
+          "P0": {
+            "score": -33.74047619047619,
+            "escapes": 26,
+            "meanSuccessfulSeconds": 17.874358974358973,
+            "meanCaptures": 1.6785714285714286,
+            "outcomes": {
+              "lives_exhausted": 2,
+              "escaped": 26
+            }
+          },
+          "P1": {
+            "score": -37.55,
+            "escapes": 26,
+            "meanSuccessfulSeconds": 21.976923076923075,
+            "meanCaptures": 1.4642857142857142,
+            "outcomes": {
+              "escaped": 26,
+              "lives_exhausted": 1,
+              "timeout": 1
+            }
+          },
+          "P1-Control": {
+            "score": -41.786904761904765,
+            "escapes": 26,
+            "meanSuccessfulSeconds": 26.53974358974359,
+            "meanCaptures": 1.8571428571428572,
+            "outcomes": {
+              "escaped": 26,
+              "lives_exhausted": 2
+            }
+          }
+        },
+        "paired": {
+          "P1VsControl": {
+            "matchedCases": 28,
+            "meanCandidateMinusReferenceObjectiveSeconds": 4.2369047619047615,
+            "gainedEscapes": 1,
+            "lostEscapes": 1,
+            "bothEscaped": 25,
+            "meanCandidateMinusReferenceEscapeSeconds": -4.373333333333333
+          },
+          "P1VsP0": {
+            "matchedCases": 28,
+            "meanCandidateMinusReferenceObjectiveSeconds": -3.80952380952381,
+            "gainedEscapes": 2,
+            "lostEscapes": 2,
+            "bothEscaped": 24,
+            "meanCandidateMinusReferenceEscapeSeconds": 3.811111111111111
+          },
+          "ControlVsP0": {
+            "matchedCases": 28,
+            "meanCandidateMinusReferenceObjectiveSeconds": -8.04642857142857,
+            "gainedEscapes": 2,
+            "lostEscapes": 2,
+            "bothEscaped": 24,
+            "meanCandidateMinusReferenceEscapeSeconds": 9.012500000000001
+          }
+        }
+      }
+    },
+    "verifiedCaseJournals": true,
+    "p0ResultsEqualBetweenRuns": true
+  },
+  "g1StrengtheningPreparation": {
+    "status": "continuation verified and used in approved run",
+    "protocol": "Docs/Experiments/G1Strengthening18002Through400.json",
+    "parentEpisodes": 300,
+    "parentFrames": 118209,
+    "parentUpdates": 2880,
+    "deterministicContinuationRegression": "passed",
+    "targetEscapesOutOf28": 5
+  },
+  "g1StrengtheningResult": {
+    "status": "interrupted",
+    "stopReason": "simulation_frame_limit",
+    "episodes": 393,
+    "additionalCompletedFrames": 59248,
+    "partialFrames": 752,
+    "additionalUpdates": 1404,
+    "additionalWallSeconds": 298.405999999959,
+    "trainingAndEvaluationWallSeconds": 362.280999999959,
+    "diagnosticCheckpointEpisode": 392,
+    "checkpointSha256": "4b67eae241bc7ef55d7db0d896c8ce3523a2e2c9921b101e1dbeeb058d22b09c",
+    "suite": {
+      "Episode100": {
+        "meanPenalizedDelaySeconds": 7.740476190476184,
+        "meanFirstLifeSeconds": 4.265476190476191,
+        "meanDurationSeconds": 10.80952380952381,
+        "meanCaptures": 1.1428571428571428,
+        "successfulEscapes": 27,
+        "meanSuccessfulEscapeSeconds": 10.397530864197531,
+        "outcomes": {
+          "escaped": 27,
+          "lives_exhausted": 1
+        },
+        "escapesByMaze": {
+          "0": 14,
+          "1": 13
+        },
+        "captureFreeEscapes": 12
+      },
+      "Episode300": {
+        "meanPenalizedDelaySeconds": 11.607142857142982,
+        "meanFirstLifeSeconds": 6.521428571428571,
+        "meanDurationSeconds": 15.277380952380952,
+        "meanCaptures": 1.1785714285714286,
+        "successfulEscapes": 27,
+        "meanSuccessfulEscapeSeconds": 14.481481481481481,
+        "outcomes": {
+          "escaped": 27,
+          "lives_exhausted": 1
+        },
+        "escapesByMaze": {
+          "0": 14,
+          "1": 13
+        },
+        "captureFreeEscapes": 12
+      },
+      "Episode392": {
+        "meanPenalizedDelaySeconds": 16.546428571428688,
+        "meanFirstLifeSeconds": 6.651190476190476,
+        "meanDurationSeconds": 21.439285714285713,
+        "meanCaptures": 1.8928571428571428,
+        "successfulEscapes": 27,
+        "meanSuccessfulEscapeSeconds": 21.085185185185185,
+        "outcomes": {
+          "escaped": 27,
+          "lives_exhausted": 1
+        },
+        "escapesByMaze": {
+          "0": 13,
+          "1": 14
+        },
+        "captureFreeEscapes": 4
+      },
+      "Coordinated": {
+        "meanPenalizedDelaySeconds": 13.435714285714349,
+        "meanFirstLifeSeconds": 10.066666666666666,
+        "meanDurationSeconds": 14.435714285714287,
+        "meanCaptures": 0.5,
+        "successfulEscapes": 28,
+        "meanSuccessfulEscapeSeconds": 14.435714285714287,
+        "outcomes": {
+          "escaped": 28
+        },
+        "escapesByMaze": {
+          "0": 14,
+          "1": 14
+        },
+        "captureFreeEscapes": 17
+      }
+    },
+    "caseOutcomeTable": [
+      {
+        "old": "escaped",
+        "new": "escaped",
+        "count": 26
+      },
+      {
+        "old": "lives_exhausted",
+        "new": "escaped",
+        "count": 1
+      },
+      {
+        "old": "escaped",
+        "new": "lives_exhausted",
+        "count": 1
+      }
+    ],
+    "matchedSuccesses": 26,
+    "matchedSuccessfulEscapeTimeChange": 6.041025641025641,
+    "matchedCaptureFreeSuccesses": 2,
+    "matchedCaptureFreeEscapeTimeChange": -0.08333333333333304,
+    "planSha256": "7fdd7de486e7526fc59a55ad7110c8186e3b73733a9677cc0e813f23201d2af6",
+    "matchedScoreComparison": {
+      "pairedCases": 28,
+      "meanScoreGainSeconds": 4.939285714285704,
+      "descriptivePairedBootstrap95": [
+        0.4580952380951192,
+        9.607410714285681
+      ],
+      "eliminationRateChange": 0,
+      "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+    },
+    "targetEscapesOutOf28": 5,
+    "gatePassed": false,
+    "report": "Pivot/Reports/G1Strengthening18002/Report.md",
+    "offlineCapturePenaltyRescore": {
+      "2": [
+        11.607142857142858,
+        16.54642857142857
+      ],
+      "5": [
+        8.071428571428571,
+        10.867857142857142
+      ],
+      "10": [
+        2.1785714285714284,
+        1.4035714285714285
+      ]
+    }
+  },
+  "g1CapturePenaltyPilot": {
+    "status": "diagnostic_after_restart",
+    "checkpointEpisode": 316,
+    "matchedRoundCount": 28,
+    "evaluationCaptureCostSeconds": 2,
+    "trainingEpisodesCompleted": {
+      "2": 340,
+      "5": 318
+    },
+    "plannedEpisode340Completed": {
+      "2": true,
+      "5": false
+    },
+    "baselineEpisode300": {
+      "cases": 28,
+      "meanPenalizedDelaySeconds": 11.607142857142982,
+      "meanDurationSeconds": 15.277380952380952,
+      "medianDurationSeconds": 10.75,
+      "meanFirstLifeSeconds": 6.521428571428571,
+      "meanAfterFirstCaptureSeconds": 8.755952380952381,
+      "successfulEscapes": 27,
+      "meanSuccessfulEscapeSeconds": 14.481481481481481,
+      "escapeRate": 0.9642857142857143,
+      "eliminationRate": 0.03571428571428571,
+      "timeoutRate": 0,
+      "meanCaptures": 1.1785714285714286,
+      "meanRemainingLives": 3.8214285714285716,
+      "simulationFrames": 12833,
+      "movementChoiceDensity": 0.12787345125847424,
+      "individualChoicesPerGhostFrame": 0.03948803865035456,
+      "wallSeconds": 49.65599999972619
+    },
+    "sharedTrainingResetCases": 8,
+    "results": {
+      "2": {
+        "checkpointSha256": "facdd05a25aa9dfc72230fa6fd2a4edd8380848227fac83ca7331b0fe0de9d5e",
+        "checkpointEpisode": 316,
+        "trainingFramesAtCheckpoint": 8256,
+        "trainingUpdatesAtCheckpoint": 198,
+        "evaluationWallSeconds": 65.48400000017136,
+        "metrics": {
+          "cases": 28,
+          "meanPenalizedDelaySeconds": 10.917857142857244,
+          "meanDurationSeconds": 22.646428571428572,
+          "medianDurationSeconds": 19.383333333333333,
+          "meanFirstLifeSeconds": 5.939285714285714,
+          "meanAfterFirstCaptureSeconds": 16.707142857142856,
+          "successfulEscapes": 22,
+          "meanSuccessfulEscapeSeconds": 20.168181818181818,
+          "escapeRate": 0.7857142857142857,
+          "eliminationRate": 0.21428571428571427,
+          "timeoutRate": 0,
+          "meanCaptures": 2.4642857142857144,
+          "meanRemainingLives": 2.5357142857142856,
+          "simulationFrames": 19023,
+          "movementChoiceDensity": 0.12910687063028964,
+          "individualChoicesPerGhostFrame": 0.040477316932134785,
+          "wallSeconds": 65.31100000091828
+        },
+        "captureFreeEscapes": 3,
+        "escapesByMaze": {
+          "0": 10,
+          "1": 12
+        }
+      },
+      "5": {
+        "checkpointSha256": "2a95c5dbddf5213c6fc8ce6993bc40d0286b3fb70b3c0f19d3414dbe8f106be9",
+        "checkpointEpisode": 316,
+        "trainingFramesAtCheckpoint": 9082,
+        "trainingUpdatesAtCheckpoint": 219,
+        "evaluationWallSeconds": 87.53099999995902,
+        "metrics": {
+          "cases": 28,
+          "meanPenalizedDelaySeconds": 13.352380952381212,
+          "meanDurationSeconds": 28.017857142857142,
+          "medianDurationSeconds": 28.25,
+          "meanFirstLifeSeconds": 7.1,
+          "meanAfterFirstCaptureSeconds": 20.91785714285714,
+          "successfulEscapes": 21,
+          "meanSuccessfulEscapeSeconds": 25.803174603174604,
+          "escapeRate": 0.75,
+          "eliminationRate": 0.25,
+          "timeoutRate": 0,
+          "meanCaptures": 3,
+          "meanRemainingLives": 2,
+          "simulationFrames": 23535,
+          "movementChoiceDensity": 0.12751221584873593,
+          "individualChoicesPerGhostFrame": 0.04001487146802634,
+          "wallSeconds": 87.40399999986403
+        },
+        "captureFreeEscapes": 2,
+        "escapesByMaze": {
+          "0": 11,
+          "1": 10
+        }
+      }
+    },
+    "paired": {
+      "pairedCases": 28,
+      "meanScoreGainSeconds": 2.4345238095239696,
+      "descriptivePairedBootstrap95": [
+        -5.021398809523776,
+        9.28360119047635
+      ],
+      "eliminationRateChange": 0.03571428571428571,
+      "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+    },
+    "matchedEscapes": 17,
+    "matchedEscapeTimeChange": 6.117647058823529,
+    "matchedCaptureFreeEscapes": 1,
+    "matchedCaptureFreeEscapeTimeChange": 0,
+    "trainingStatus": "2-second arm completed. Server restart ended the 5-second arm after episode 318; episode 316 last full PPO batch.",
+    "trainingDetail": {
+      "2": {
+        "choiceFrames": 1059,
+        "individualGhostChoices": 1336,
+        "savedFramesTotal": 23826,
+        "savedWallSeconds": 199.6569999998901
+      },
+      "5": {
+        "choiceFrames": 1158,
+        "individualGhostChoices": 1418,
+        "savedFramesTotal": 11339,
+        "savedWallSeconds": 54.79700000002049
+      },
+      "completedControl": {
+        "successfulEscapes": 23,
+        "eliminationRate": 0.17857142857142858,
+        "timeoutRate": 0,
+        "meanCaptures": 2.6785714285714284,
+        "meanFirstLifeSeconds": 5.58452380952381,
+        "meanPenalizedDelaySeconds": 12.923809523809723
+      }
+    },
+    "report": "Pivot/Reports/G1CapturePenalty18002/Report.md"
+  },
+  "g1CoverageAudit": {
+    "status": "verified",
+    "date": "2026-12-01",
+    "episodesReplayed": 22,
+    "checkpointEpisode": 316,
+    "checkpointSha256": "facdd05a25aa9dfc72230fa6fd2a4edd8380848227fac83ca7331b0fe0de9d5e",
+    "p0Sha256": "b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548",
+    "interceptionPossibleByLookbackSeconds": {
+      "0.5": 0,
+      "1": 0,
+      "2": 6
+    },
+    "realEnvironmentVerifiedCounterfactualCases": [
+      3,
+      4,
+      5,
+      8,
+      10,
+      27
+    ],
+    "report": "Pivot/Reports/G1Coverage316/Report.md"
+  }
 }

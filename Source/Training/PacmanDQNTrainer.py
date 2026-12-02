@@ -61,7 +61,7 @@ class PacmanDQNTrainer:
         mask = torch.tensor(np.stack(masks).tolist(), dtype=torch.bool)
         labels = torch.tensor(actions, dtype=torch.long)
         values = self.policy.network(tensor).squeeze(-1).masked_fill(~mask, -1e9)
-        # Margin-based demonstration loss leaves Q's absolute level unconstrained.
+
         chosen = values.gather(1, labels[:, None]).squeeze(1)
         margins = torch.full_like(values, 0.2)
         margins.scatter_(1, labels[:, None], 0)
@@ -128,7 +128,7 @@ class PacmanDQNTrainer:
                     reward += getPacmanLearningReward(info, config, 0, 0)
                     if terminated or truncated or info.lifeLost or observations['pacman'].state.agents[0].decisionReady:
                         break
-                    # Fixed reactive controller between nodes, exactly as evaluation.
+
                     action = teacher.selectAction(observations['pacman'])
                 nextFeatures, nextMask = getPacmanFeatures(observations['pacman'])
                 nextPotential = 0.0 if terminated or truncated else -float(nextFeatures[0, 11])

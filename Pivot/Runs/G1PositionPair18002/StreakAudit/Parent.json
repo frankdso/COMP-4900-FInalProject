@@ -1,0 +1,986 @@
+[
+  {
+    "episodeId": 0,
+    "mazeIndex": 0,
+    "environmentSeed": 119000000,
+    "ghostSeed": 120000000,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "outcome": "escaped",
+    "frames": 420,
+    "captures": 2,
+    "originalScore": 9.999999999999961,
+    "longestSeconds": 4.966666666666667,
+    "candidateScore": 0.9666666666666668,
+    "spells": [
+      {
+        "frames": 135,
+        "end": "capture",
+        "motionSamples": 133,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 3
+      },
+      {
+        "frames": 136,
+        "end": "capture",
+        "motionSamples": 134,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 70
+      },
+      {
+        "frames": 149,
+        "end": "escaped",
+        "motionSamples": 148,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 3
+      }
+    ]
+  },
+  {
+    "episodeId": 1,
+    "mazeIndex": 1,
+    "environmentSeed": 119000004,
+    "ghostSeed": 120000001,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "outcome": "escaped",
+    "frames": 1029,
+    "captures": 1,
+    "originalScore": 32.30000000000072,
+    "longestSeconds": 22.466666666666665,
+    "candidateScore": 20.466666666666665,
+    "spells": [
+      {
+        "frames": 355,
+        "end": "capture",
+        "motionSamples": 353,
+        "stationaryFrames": 9,
+        "reversals": 37,
+        "framesWithin32Pixels": 5
+      },
+      {
+        "frames": 674,
+        "end": "escaped",
+        "motionSamples": 673,
+        "stationaryFrames": 42,
+        "reversals": 143,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 2,
+    "mazeIndex": 0,
+    "environmentSeed": 119000003,
+    "ghostSeed": 120000002,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 758,
+    "captures": 3,
+    "originalScore": 19.26666666666676,
+    "longestSeconds": 10.366666666666667,
+    "candidateScore": 4.366666666666667,
+    "spells": [
+      {
+        "frames": 135,
+        "end": "capture",
+        "motionSamples": 133,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 3
+      },
+      {
+        "frames": 311,
+        "end": "capture",
+        "motionSamples": 309,
+        "stationaryFrames": 1,
+        "reversals": 32,
+        "framesWithin32Pixels": 15
+      },
+      {
+        "frames": 144,
+        "end": "capture",
+        "motionSamples": 142,
+        "stationaryFrames": 1,
+        "reversals": 2,
+        "framesWithin32Pixels": 3
+      },
+      {
+        "frames": 168,
+        "end": "escaped",
+        "motionSamples": 167,
+        "stationaryFrames": 1,
+        "reversals": 2,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 3,
+    "mazeIndex": 1,
+    "environmentSeed": 119000000,
+    "ghostSeed": 120000003,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "lives_exhausted",
+    "frames": 1103,
+    "captures": 5,
+    "originalScore": -9.999999999999336,
+    "longestSeconds": 10.666666666666666,
+    "candidateScore": -10,
+    "spells": [
+      {
+        "frames": 117,
+        "end": "capture",
+        "motionSamples": 115,
+        "stationaryFrames": 2,
+        "reversals": 11,
+        "framesWithin32Pixels": 3
+      },
+      {
+        "frames": 306,
+        "end": "capture",
+        "motionSamples": 304,
+        "stationaryFrames": 15,
+        "reversals": 41,
+        "framesWithin32Pixels": 5
+      },
+      {
+        "frames": 68,
+        "end": "capture",
+        "motionSamples": 66,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 3
+      },
+      {
+        "frames": 292,
+        "end": "capture",
+        "motionSamples": 290,
+        "stationaryFrames": 9,
+        "reversals": 19,
+        "framesWithin32Pixels": 3
+      },
+      {
+        "frames": 320,
+        "end": "capture",
+        "motionSamples": 318,
+        "stationaryFrames": 15,
+        "reversals": 39,
+        "framesWithin32Pixels": 3
+      }
+    ]
+  },
+  {
+    "episodeId": 4,
+    "mazeIndex": 0,
+    "environmentSeed": 119000001,
+    "ghostSeed": 120000004,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 268,
+    "captures": 0,
+    "originalScore": 8.933333333333312,
+    "longestSeconds": 8.933333333333334,
+    "candidateScore": 8.933333333333334,
+    "spells": [
+      {
+        "frames": 268,
+        "end": "escaped",
+        "motionSamples": 267,
+        "stationaryFrames": 0,
+        "reversals": 6,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 5,
+    "mazeIndex": 1,
+    "environmentSeed": 119000001,
+    "ghostSeed": 120000005,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "outcome": "escaped",
+    "frames": 200,
+    "captures": 0,
+    "originalScore": 6.666666666666653,
+    "longestSeconds": 6.666666666666667,
+    "candidateScore": 6.666666666666667,
+    "spells": [
+      {
+        "frames": 200,
+        "end": "escaped",
+        "motionSamples": 199,
+        "stationaryFrames": 3,
+        "reversals": 11,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 6,
+    "mazeIndex": 0,
+    "environmentSeed": 119000002,
+    "ghostSeed": 120000006,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "outcome": "escaped",
+    "frames": 149,
+    "captures": 0,
+    "originalScore": 4.966666666666659,
+    "longestSeconds": 4.966666666666667,
+    "candidateScore": 4.966666666666667,
+    "spells": [
+      {
+        "frames": 149,
+        "end": "escaped",
+        "motionSamples": 148,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 7,
+    "mazeIndex": 1,
+    "environmentSeed": 119000007,
+    "ghostSeed": 120000007,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 135,
+    "captures": 0,
+    "originalScore": 4.499999999999994,
+    "longestSeconds": 4.5,
+    "candidateScore": 4.5,
+    "spells": [
+      {
+        "frames": 135,
+        "end": "escaped",
+        "motionSamples": 134,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 8,
+    "mazeIndex": 0,
+    "environmentSeed": 119000007,
+    "ghostSeed": 120000008,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 149,
+    "captures": 0,
+    "originalScore": 4.966666666666659,
+    "longestSeconds": 4.966666666666667,
+    "candidateScore": 4.966666666666667,
+    "spells": [
+      {
+        "frames": 149,
+        "end": "escaped",
+        "motionSamples": 148,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 9,
+    "mazeIndex": 1,
+    "environmentSeed": 119000005,
+    "ghostSeed": 120000009,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "outcome": "escaped",
+    "frames": 1140,
+    "captures": 3,
+    "originalScore": 32.00000000000083,
+    "longestSeconds": 13.5,
+    "candidateScore": 7.5,
+    "spells": [
+      {
+        "frames": 261,
+        "end": "capture",
+        "motionSamples": 259,
+        "stationaryFrames": 1,
+        "reversals": 11,
+        "framesWithin32Pixels": 5
+      },
+      {
+        "frames": 248,
+        "end": "capture",
+        "motionSamples": 246,
+        "stationaryFrames": 2,
+        "reversals": 8,
+        "framesWithin32Pixels": 3
+      },
+      {
+        "frames": 405,
+        "end": "capture",
+        "motionSamples": 403,
+        "stationaryFrames": 31,
+        "reversals": 75,
+        "framesWithin32Pixels": 3
+      },
+      {
+        "frames": 226,
+        "end": "escaped",
+        "motionSamples": 225,
+        "stationaryFrames": 1,
+        "reversals": 3,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 10,
+    "mazeIndex": 0,
+    "environmentSeed": 119000004,
+    "ghostSeed": 120000010,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 247,
+    "captures": 0,
+    "originalScore": 8.233333333333315,
+    "longestSeconds": 8.233333333333333,
+    "candidateScore": 8.233333333333333,
+    "spells": [
+      {
+        "frames": 247,
+        "end": "escaped",
+        "motionSamples": 246,
+        "stationaryFrames": 1,
+        "reversals": 3,
+        "framesWithin32Pixels": 56
+      }
+    ]
+  },
+  {
+    "episodeId": 11,
+    "mazeIndex": 1,
+    "environmentSeed": 119000002,
+    "ghostSeed": 120000011,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 1054,
+    "captures": 4,
+    "originalScore": 27.133333333333987,
+    "longestSeconds": 14.066666666666666,
+    "candidateScore": 6.066666666666666,
+    "spells": [
+      {
+        "frames": 422,
+        "end": "capture",
+        "motionSamples": 420,
+        "stationaryFrames": 26,
+        "reversals": 80,
+        "framesWithin32Pixels": 8
+      },
+      {
+        "frames": 141,
+        "end": "capture",
+        "motionSamples": 139,
+        "stationaryFrames": 7,
+        "reversals": 19,
+        "framesWithin32Pixels": 16
+      },
+      {
+        "frames": 54,
+        "end": "capture",
+        "motionSamples": 52,
+        "stationaryFrames": 0,
+        "reversals": 2,
+        "framesWithin32Pixels": 5
+      },
+      {
+        "frames": 108,
+        "end": "capture",
+        "motionSamples": 106,
+        "stationaryFrames": 7,
+        "reversals": 15,
+        "framesWithin32Pixels": 6
+      },
+      {
+        "frames": 329,
+        "end": "escaped",
+        "motionSamples": 328,
+        "stationaryFrames": 3,
+        "reversals": 10,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 12,
+    "mazeIndex": 0,
+    "environmentSeed": 119000005,
+    "ghostSeed": 120000012,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "outcome": "escaped",
+    "frames": 149,
+    "captures": 0,
+    "originalScore": 4.966666666666659,
+    "longestSeconds": 4.966666666666667,
+    "candidateScore": 4.966666666666667,
+    "spells": [
+      {
+        "frames": 149,
+        "end": "escaped",
+        "motionSamples": 148,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 13,
+    "mazeIndex": 1,
+    "environmentSeed": 119000003,
+    "ghostSeed": 120000013,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "outcome": "escaped",
+    "frames": 1030,
+    "captures": 1,
+    "originalScore": 32.33333333333416,
+    "longestSeconds": 20.6,
+    "candidateScore": 18.6,
+    "spells": [
+      {
+        "frames": 618,
+        "end": "capture",
+        "motionSamples": 616,
+        "stationaryFrames": 51,
+        "reversals": 133,
+        "framesWithin32Pixels": 4
+      },
+      {
+        "frames": 412,
+        "end": "escaped",
+        "motionSamples": 411,
+        "stationaryFrames": 25,
+        "reversals": 57,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 14,
+    "mazeIndex": 0,
+    "environmentSeed": 119000023,
+    "ghostSeed": 120000014,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 149,
+    "captures": 0,
+    "originalScore": 4.966666666666659,
+    "longestSeconds": 4.966666666666667,
+    "candidateScore": 4.966666666666667,
+    "spells": [
+      {
+        "frames": 149,
+        "end": "escaped",
+        "motionSamples": 148,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 15,
+    "mazeIndex": 1,
+    "environmentSeed": 119000019,
+    "ghostSeed": 120000015,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 468,
+    "captures": 1,
+    "originalScore": 13.599999999999962,
+    "longestSeconds": 12.833333333333334,
+    "candidateScore": 10.833333333333334,
+    "spells": [
+      {
+        "frames": 83,
+        "end": "capture",
+        "motionSamples": 81,
+        "stationaryFrames": 1,
+        "reversals": 7,
+        "framesWithin32Pixels": 4
+      },
+      {
+        "frames": 385,
+        "end": "escaped",
+        "motionSamples": 384,
+        "stationaryFrames": 1,
+        "reversals": 21,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 16,
+    "mazeIndex": 0,
+    "environmentSeed": 119000006,
+    "ghostSeed": 120000016,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 178,
+    "captures": 0,
+    "originalScore": 5.933333333333322,
+    "longestSeconds": 5.933333333333334,
+    "candidateScore": 5.933333333333334,
+    "spells": [
+      {
+        "frames": 178,
+        "end": "escaped",
+        "motionSamples": 177,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 17,
+    "mazeIndex": 1,
+    "environmentSeed": 119000008,
+    "ghostSeed": 120000017,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "outcome": "escaped",
+    "frames": 276,
+    "captures": 0,
+    "originalScore": 9.199999999999978,
+    "longestSeconds": 9.2,
+    "candidateScore": 9.2,
+    "spells": [
+      {
+        "frames": 276,
+        "end": "escaped",
+        "motionSamples": 275,
+        "stationaryFrames": 2,
+        "reversals": 12,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 18,
+    "mazeIndex": 0,
+    "environmentSeed": 119000008,
+    "ghostSeed": 120000018,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "outcome": "escaped",
+    "frames": 284,
+    "captures": 1,
+    "originalScore": 7.466666666666643,
+    "longestSeconds": 4.966666666666667,
+    "candidateScore": 2.966666666666667,
+    "spells": [
+      {
+        "frames": 135,
+        "end": "capture",
+        "motionSamples": 133,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 3
+      },
+      {
+        "frames": 149,
+        "end": "escaped",
+        "motionSamples": 148,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 19,
+    "mazeIndex": 1,
+    "environmentSeed": 119000006,
+    "ghostSeed": 120000019,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 302,
+    "captures": 1,
+    "originalScore": 8.06666666666665,
+    "longestSeconds": 8.4,
+    "candidateScore": 6.4,
+    "spells": [
+      {
+        "frames": 50,
+        "end": "capture",
+        "motionSamples": 48,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 5
+      },
+      {
+        "frames": 252,
+        "end": "escaped",
+        "motionSamples": 251,
+        "stationaryFrames": 4,
+        "reversals": 9,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 20,
+    "mazeIndex": 0,
+    "environmentSeed": 119000024,
+    "ghostSeed": 120000020,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 149,
+    "captures": 0,
+    "originalScore": 4.966666666666659,
+    "longestSeconds": 4.966666666666667,
+    "candidateScore": 4.966666666666667,
+    "spells": [
+      {
+        "frames": 149,
+        "end": "escaped",
+        "motionSamples": 148,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 57
+      }
+    ]
+  },
+  {
+    "episodeId": 21,
+    "mazeIndex": 1,
+    "environmentSeed": 119000028,
+    "ghostSeed": 120000021,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "outcome": "escaped",
+    "frames": 727,
+    "captures": 3,
+    "originalScore": 18.23333333333338,
+    "longestSeconds": 8.466666666666667,
+    "candidateScore": 2.466666666666667,
+    "spells": [
+      {
+        "frames": 98,
+        "end": "capture",
+        "motionSamples": 96,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 31
+      },
+      {
+        "frames": 216,
+        "end": "capture",
+        "motionSamples": 214,
+        "stationaryFrames": 3,
+        "reversals": 14,
+        "framesWithin32Pixels": 4
+      },
+      {
+        "frames": 254,
+        "end": "capture",
+        "motionSamples": 252,
+        "stationaryFrames": 11,
+        "reversals": 19,
+        "framesWithin32Pixels": 4
+      },
+      {
+        "frames": 159,
+        "end": "escaped",
+        "motionSamples": 158,
+        "stationaryFrames": 0,
+        "reversals": 2,
+        "framesWithin32Pixels": 38
+      }
+    ]
+  },
+  {
+    "episodeId": 22,
+    "mazeIndex": 0,
+    "environmentSeed": 119000018,
+    "ghostSeed": 120000022,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 178,
+    "captures": 0,
+    "originalScore": 5.933333333333322,
+    "longestSeconds": 5.933333333333334,
+    "candidateScore": 5.933333333333334,
+    "spells": [
+      {
+        "frames": 178,
+        "end": "escaped",
+        "motionSamples": 177,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 23,
+    "mazeIndex": 1,
+    "environmentSeed": 119000022,
+    "ghostSeed": 120000023,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 531,
+    "captures": 2,
+    "originalScore": 13.699999999999953,
+    "longestSeconds": 11.2,
+    "candidateScore": 7.199999999999999,
+    "spells": [
+      {
+        "frames": 98,
+        "end": "capture",
+        "motionSamples": 96,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 31
+      },
+      {
+        "frames": 97,
+        "end": "capture",
+        "motionSamples": 95,
+        "stationaryFrames": 2,
+        "reversals": 10,
+        "framesWithin32Pixels": 5
+      },
+      {
+        "frames": 336,
+        "end": "escaped",
+        "motionSamples": 335,
+        "stationaryFrames": 12,
+        "reversals": 33,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 24,
+    "mazeIndex": 0,
+    "environmentSeed": 119000009,
+    "ghostSeed": 120000024,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "outcome": "escaped",
+    "frames": 343,
+    "captures": 2,
+    "originalScore": 7.4333333333333025,
+    "longestSeconds": 4.966666666666667,
+    "candidateScore": 0.9666666666666668,
+    "spells": [
+      {
+        "frames": 143,
+        "end": "capture",
+        "motionSamples": 141,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 64
+      },
+      {
+        "frames": 51,
+        "end": "capture",
+        "motionSamples": 49,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 3
+      },
+      {
+        "frames": 149,
+        "end": "escaped",
+        "motionSamples": 148,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 71
+      }
+    ]
+  },
+  {
+    "episodeId": 25,
+    "mazeIndex": 1,
+    "environmentSeed": 119000011,
+    "ghostSeed": 120000025,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "outcome": "escaped",
+    "frames": 442,
+    "captures": 1,
+    "originalScore": 12.733333333333292,
+    "longestSeconds": 8.133333333333333,
+    "candidateScore": 6.133333333333333,
+    "spells": [
+      {
+        "frames": 244,
+        "end": "capture",
+        "motionSamples": 242,
+        "stationaryFrames": 14,
+        "reversals": 29,
+        "framesWithin32Pixels": 4
+      },
+      {
+        "frames": 198,
+        "end": "escaped",
+        "motionSamples": 197,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  },
+  {
+    "episodeId": 26,
+    "mazeIndex": 0,
+    "environmentSeed": 119000025,
+    "ghostSeed": 120000026,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 352,
+    "captures": 2,
+    "originalScore": 7.733333333333308,
+    "longestSeconds": 4.966666666666667,
+    "candidateScore": 0.9666666666666668,
+    "spells": [
+      {
+        "frames": 92,
+        "end": "capture",
+        "motionSamples": 90,
+        "stationaryFrames": 0,
+        "reversals": 11,
+        "framesWithin32Pixels": 6
+      },
+      {
+        "frames": 111,
+        "end": "capture",
+        "motionSamples": 109,
+        "stationaryFrames": 1,
+        "reversals": 12,
+        "framesWithin32Pixels": 6
+      },
+      {
+        "frames": 149,
+        "end": "escaped",
+        "motionSamples": 148,
+        "stationaryFrames": 0,
+        "reversals": 0,
+        "framesWithin32Pixels": 71
+      }
+    ]
+  },
+  {
+    "episodeId": 27,
+    "mazeIndex": 1,
+    "environmentSeed": 119000009,
+    "ghostSeed": 120000027,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 623,
+    "captures": 1,
+    "originalScore": 18.76666666666675,
+    "longestSeconds": 11.933333333333334,
+    "candidateScore": 9.933333333333334,
+    "spells": [
+      {
+        "frames": 265,
+        "end": "capture",
+        "motionSamples": 263,
+        "stationaryFrames": 2,
+        "reversals": 13,
+        "framesWithin32Pixels": 5
+      },
+      {
+        "frames": 358,
+        "end": "escaped",
+        "motionSamples": 357,
+        "stationaryFrames": 26,
+        "reversals": 55,
+        "framesWithin32Pixels": 0
+      }
+    ]
+  }
+]

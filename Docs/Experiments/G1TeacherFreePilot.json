@@ -1,6 +1,6 @@
 {
   "experimentId": "G1-TeacherFree-Feasibility-20261114-Seed18001",
-  "status": "proposed_not_launched_requires_human_approval_and_bounded_runner",
+  "status": "pilot_completed_pending_human_review",
   "owner": "Francis D Souza",
   "hypothesis": "Teacher-free silent shared PPO improves penalized delay over its own initial movement policy against fixed P0 without increasing last-life elimination.",
   "p0Checkpoint": "Artifacts/PacmanTimeRuns/PilotV3Seed21000/FinalPacman.pt",
@@ -34,11 +34,36 @@
     "suiteSeed": 119000000,
     "cases": 28,
     "horizonSeconds": 120,
-    "checkpointEpisodes": [0, 25, 50, 100],
+    "checkpointEpisodes": [
+      0,
+      25,
+      50,
+      100
+    ],
     "ghostModes": "silent explicitly, including reload",
-    "baselines": ["same initial shared neural policy", "RandomGhostPolicy", "PursuitGhostPolicy", "CoordinatedGhostTeam"],
-    "primaryMetrics": ["paired penalized team-score gain seconds", "elimination rate", "alive timeout rate", "captures", "escape rate"],
-    "diagnostics": ["per-maze and exit-pair scores", "meaningful choice frames", "individual ghost choices", "optimizer updates", "training returns", "wall time", "finite parameters", "selected traces"],
+    "baselines": [
+      "same initial shared neural policy",
+      "RandomGhostPolicy",
+      "PursuitGhostPolicy",
+      "CoordinatedGhostTeam"
+    ],
+    "primaryMetrics": [
+      "paired penalized team-score gain seconds",
+      "elimination rate",
+      "alive timeout rate",
+      "captures",
+      "escape rate"
+    ],
+    "diagnostics": [
+      "per-maze and exit-pair scores",
+      "meaningful choice frames",
+      "individual ghost choices",
+      "optimizer updates",
+      "training returns",
+      "wall time",
+      "finite parameters",
+      "selected traces"
+    ],
     "interpretation": "Development feasibility only. No held-out superiority or learned-cooperation claim from one seed."
   },
   "progressCriterionProposed": {
@@ -48,12 +73,23 @@
     "uncertaintySpansZero": "inconclusive, not established improvement"
   },
   "fallbackGate": "If stable but no useful improvement, inspect choice density, gradients, reward scaling/GAE and exploration. Seek approval for one justified change or a second bounded independent-seed check. Teacher assistance is separately approved and must compare rule teacher, imitation-only and imitation-plus-PPO; never silently switch or claim independent discovery.",
-  "outputDirectoryProposed": "Artifacts/Version2/G1TeacherFreePilotSeed18001",
+  "outputDirectoryProposed": "Pivot/Runs/G1TeacherFreePilotSeed18001",
   "outputDirectoryMustBeNew": true,
-  "requiredArtifacts": ["plan and exact cases", "Git base/source hashes/patch identity", "initial/scheduled/final or interrupted checkpoints", "training and development histories", "frames/choices/updates/runtime", "P0 and output hashes", "failures and limitations", "AI-assistance/human-review record"],
+  "requiredArtifacts": [
+    "plan and exact cases",
+    "Git base/source hashes/patch identity",
+    "initial/scheduled/final or interrupted checkpoints",
+    "training and development histories",
+    "frames/choices/updates/runtime",
+    "P0 and output hashes",
+    "failures and limitations",
+    "AI-assistance/human-review record"
+  ],
   "captureSensitivity": "lambda2/5/10 is separate; no sweep in this pilot or main P1/control contrast",
   "finalHoldout": "Not used by this pilot; reserve and document a fresh suite only after checking experiment history.",
-  "runnerStatus": "Planned. Existing trainer callback is every100 episodes; implement a configurable or bounded runner callback for25/50/100 before execution. SmokeGhostV2 is not this runner.",
+  "runnerStatus": "Completed 2026-11-30: 100episodes,27313frames,672updates,302.75worker wall seconds; no larger run authorized.",
   "professorApproval": "pending; no documentary confirmation accessible",
-  "humanTrainingApproval": "pending"
+  "humanTrainingApproval": "Explicit human approval in chat; reaffirmed 2026-11-30: begin G1. No larger sweep or adaptation authorized.",
+  "scenarioSeparation": "Reject training (mazeIndex, environmentSeed) pairs reserved by development evaluation. Same seven layouts/exit pairs remain shared; this is not unseen-maze evaluation.",
+  "completedReport": "Pivot/Reports/G1TeacherFreePilotSeed18001/Review/Report.txt"
 }

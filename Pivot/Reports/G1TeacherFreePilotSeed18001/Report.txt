@@ -1,0 +1,51 @@
+G1 TEACHER-FREE PILOT -- DEVELOPMENT REPORT
+
+Status: completed_episode_budget; completed episodes: 100
+Frozen P0 SHA-256: b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548
+Git base: c292e2f800fc34baf8d16b95d8cce9ebede61e84 plus archived working-tree source (Source.zip).
+Training seed 18001; shared actor/central critic PPO; zero demonstrations/messages; capture cost 2s.
+28 development cases, two mazes/seven exit configurations; identical seeds for every evaluated team.
+Training reset seeds excluded from development. Layouts are shared, not unseen environments.
+
+Label          Score(s) Escape  Success time(s) Captures Eliminate Timeout
+Score is mean penalized ghost delay; success time excludes failed cases.
+Episode0          5.926 26/28           8.921    1.179      7.1%    0.0%
+random            6.875 28/28           8.018    0.571      0.0%    0.0%
+pursuit           6.836 28/28           7.121    0.143      0.0%    0.0%
+coordinated      13.436 28/28          14.436    0.500      0.0%    0.0%
+Episode25         6.964 28/28           7.964    0.500      0.0%    0.0%
+Episode50         7.213 28/28           8.356    0.571      0.0%    0.0%
+Episode100        7.290 28/28           8.219    0.464      0.0%    0.0%
+
+PAIRED CHECKPOINT CHANGES VERSUS EPISODE 0
+Episode25: gain 1.038s; descriptive paired bootstrap95 [-0.892, 3.729]; elimination-rate change -7.1%.
+  Maze 0: score 5.493s, change -0.236s.
+  Maze 1: score 8.436s, change +2.312s.
+Episode50: gain 1.287s; descriptive paired bootstrap95 [-0.317, 3.528]; elimination-rate change -7.1%.
+  Maze 0: score 5.588s, change -0.140s.
+  Maze 1: score 8.838s, change +2.714s.
+Episode100: gain 1.364s; descriptive paired bootstrap95 [-0.508, 3.530]; elimination-rate change -7.1%.
+  Maze 0: score 5.579s, change -0.150s.
+  Maze 1: score 9.002s, change +2.879s.
+
+TRAINING AND NUMERICAL DIAGNOSTICS
+Frames: 27313; choice frames: 3572 (13.08%); individual ghost choices: 4332.
+PPO minibatch optimizer steps: 672; actor steps: 670; critic steps: 672.
+Run wall time: 302.75s; completed evaluations 170.21s; training rollouts 107.33s.
+Remaining wall time includes optimization, setup, checkpointing and reporting; not measured separately.
+Changed networks: {'actor': True, 'critic': True, 'sender': False}. P0 unchanged: True; finite parameters: True.
+Training/development reset-seed overlaps: 0.
+PPO diagnostic summaries: {"actorLoss": {"mean": -0.007730717972749733, "median": -0.020721164532005787, "minimum": -1.2459683418273926, "maximum": 1.6064651012420654}, "valueLoss": {"mean": 0.013632217755435877, "median": 0.005562435137107968, "minimum": 0.00040323694702237844, "maximum": 0.34395483136177063}, "meanEntropy": {"mean": 0.11329492563492663, "median": 0.11371589824557304, "minimum": 0.0, "maximum": 0.34643587470054626}, "unclippedGradientNorm": {"mean": 0.24421226145655273, "median": 0.21331992000341415, "minimum": 0.044672075659036636, "maximum": 1.078223466873169}, "clipFraction": {"mean": 6.975446428571428e-05, "median": 0.0, "minimum": 0.0, "maximum": 0.015625}}
+
+INTERPRETATION AND LIMITATIONS
+A score gain can arise from fewer penalized captures/eliminations rather than stronger blocking.
+Inspect successful escape times and both-maze results alongside the score. An interval spanning zero is inconclusive.
+Many simulation frames have forced movement. Frame-level GAE(0.98) has an approximately 1.67-second decay scale; this concern remains unresolved.
+Bootstrap intervals describe these repeated layouts, not robustness across independent training seeds.
+No teacher fallback, larger sweep, Pac-Man adaptation or final-test selection was performed.
+Effective interception/role metrics are still planned; no learned-cooperation claim follows from this pilot.
+AI-assisted engineering; human code review and macOS execution remain outstanding.
+Next: human review of all checkpoints and diagnostics before approving any additional learning run.
+
+Full per-maze/exit-pair summaries, source/config identities and seed audit are in Summary.json.
+Raw checkpoints, episode journal and recovery evidence remain in the ignored run directory.

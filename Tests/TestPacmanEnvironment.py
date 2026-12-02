@@ -143,7 +143,7 @@ class PacmanEnvironmentTests(unittest.TestCase):
                 ghosts = RandomGhostPolicy(42)
                 goal = observations["pacman"].state.exits[exitIndex]
                 for _ in range(2000):
-                    # Restrict only the test policy's goal list, not the environment.
+
                     observation = observations["pacman"]
                     observation = replace(observation, state=replace(observation.state, exits=(goal, goal)))
                     observations, _, terminated, truncated, info = env.step(policy.selectAction(observation),

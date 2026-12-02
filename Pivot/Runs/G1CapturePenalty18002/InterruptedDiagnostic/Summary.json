@@ -1,0 +1,113 @@
+{
+  "status": "diagnostic_after_restart",
+  "checkpointEpisode": 316,
+  "matchedRoundCount": 28,
+  "evaluationCaptureCostSeconds": 2.0,
+  "trainingEpisodesCompleted": {
+    "2": 340,
+    "5": 318
+  },
+  "plannedEpisode340Completed": {
+    "2": true,
+    "5": false
+  },
+  "baselineEpisode300": {
+    "cases": 28,
+    "meanPenalizedDelaySeconds": 11.607142857142982,
+    "meanDurationSeconds": 15.277380952380952,
+    "medianDurationSeconds": 10.75,
+    "meanFirstLifeSeconds": 6.521428571428571,
+    "meanAfterFirstCaptureSeconds": 8.755952380952381,
+    "successfulEscapes": 27,
+    "meanSuccessfulEscapeSeconds": 14.481481481481481,
+    "escapeRate": 0.9642857142857143,
+    "eliminationRate": 0.03571428571428571,
+    "timeoutRate": 0.0,
+    "meanCaptures": 1.1785714285714286,
+    "meanRemainingLives": 3.8214285714285716,
+    "simulationFrames": 12833,
+    "movementChoiceDensity": 0.12787345125847424,
+    "individualChoicesPerGhostFrame": 0.03948803865035456,
+    "wallSeconds": 49.65599999972619
+  },
+  "sharedTrainingResetCases": 8,
+  "results": {
+    "2": {
+      "checkpointSha256": "facdd05a25aa9dfc72230fa6fd2a4edd8380848227fac83ca7331b0fe0de9d5e",
+      "checkpointEpisode": 316,
+      "trainingFramesAtCheckpoint": 8256,
+      "trainingUpdatesAtCheckpoint": 198,
+      "evaluationWallSeconds": 65.48400000017136,
+      "metrics": {
+        "cases": 28,
+        "meanPenalizedDelaySeconds": 10.917857142857244,
+        "meanDurationSeconds": 22.646428571428572,
+        "medianDurationSeconds": 19.383333333333333,
+        "meanFirstLifeSeconds": 5.939285714285714,
+        "meanAfterFirstCaptureSeconds": 16.707142857142856,
+        "successfulEscapes": 22,
+        "meanSuccessfulEscapeSeconds": 20.168181818181818,
+        "escapeRate": 0.7857142857142857,
+        "eliminationRate": 0.21428571428571427,
+        "timeoutRate": 0.0,
+        "meanCaptures": 2.4642857142857144,
+        "meanRemainingLives": 2.5357142857142856,
+        "simulationFrames": 19023,
+        "movementChoiceDensity": 0.12910687063028964,
+        "individualChoicesPerGhostFrame": 0.040477316932134785,
+        "wallSeconds": 65.31100000091828
+      },
+      "captureFreeEscapes": 3,
+      "escapesByMaze": {
+        "0": 10,
+        "1": 12
+      }
+    },
+    "5": {
+      "checkpointSha256": "2a95c5dbddf5213c6fc8ce6993bc40d0286b3fb70b3c0f19d3414dbe8f106be9",
+      "checkpointEpisode": 316,
+      "trainingFramesAtCheckpoint": 9082,
+      "trainingUpdatesAtCheckpoint": 219,
+      "evaluationWallSeconds": 87.53099999995902,
+      "metrics": {
+        "cases": 28,
+        "meanPenalizedDelaySeconds": 13.352380952381212,
+        "meanDurationSeconds": 28.017857142857142,
+        "medianDurationSeconds": 28.25,
+        "meanFirstLifeSeconds": 7.1,
+        "meanAfterFirstCaptureSeconds": 20.91785714285714,
+        "successfulEscapes": 21,
+        "meanSuccessfulEscapeSeconds": 25.803174603174604,
+        "escapeRate": 0.75,
+        "eliminationRate": 0.25,
+        "timeoutRate": 0.0,
+        "meanCaptures": 3,
+        "meanRemainingLives": 2,
+        "simulationFrames": 23535,
+        "movementChoiceDensity": 0.12751221584873593,
+        "individualChoicesPerGhostFrame": 0.04001487146802634,
+        "wallSeconds": 87.40399999986403
+      },
+      "captureFreeEscapes": 2,
+      "escapesByMaze": {
+        "0": 11,
+        "1": 10
+      }
+    }
+  },
+  "paired": {
+    "pairedCases": 28,
+    "meanScoreGainSeconds": 2.4345238095239696,
+    "descriptivePairedBootstrap95": [
+      -5.021398809523776,
+      9.28360119047635
+    ],
+    "eliminationRateChange": 0.03571428571428571,
+    "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+  },
+  "matchedEscapes": 17,
+  "matchedEscapeTimeChange": 6.117647058823529,
+  "matchedCaptureFreeEscapes": 1,
+  "matchedCaptureFreeEscapeTimeChange": 0.0,
+  "trainingStatus": "2-second arm completed. Server restart ended the 5-second arm after episode 318; episode 316 last full PPO batch."
+}

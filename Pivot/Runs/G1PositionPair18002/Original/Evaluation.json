@@ -1,0 +1,19 @@
+{
+  "cases": 28,
+  "meanPenalizedDelaySeconds": 6.9988095238095465,
+  "meanDurationSeconds": 24.195238095238096,
+  "medianDurationSeconds": 16.666666666666664,
+  "meanFirstLifeSeconds": 7.253571428571428,
+  "meanAfterFirstCaptureSeconds": 16.941666666666666,
+  "successfulEscapes": 20,
+  "meanSuccessfulEscapeSeconds": 16.098333333333333,
+  "escapeRate": 0.7142857142857143,
+  "eliminationRate": 0.2857142857142857,
+  "timeoutRate": 0.0,
+  "meanCaptures": 2.25,
+  "meanRemainingLives": 2.75,
+  "simulationFrames": 20324,
+  "movementChoiceDensity": 0.12541822475890574,
+  "individualChoicesPerGhostFrame": 0.03905481204487306,
+  "wallSeconds": 71.76699999952689
+}

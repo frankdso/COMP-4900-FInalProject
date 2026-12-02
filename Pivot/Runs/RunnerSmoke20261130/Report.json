@@ -1,0 +1,33 @@
+{
+  "status": "interrupted",
+  "reason": "simulation_frame_limit",
+  "episodesCompleted": 2,
+  "metrics": {
+    "simulationFrames": 60,
+    "movementChoiceFrames": 7,
+    "ghostMovementChoices": 11,
+    "messageDecisionFrames": 0,
+    "gradientUpdates": 3,
+    "actorGradientUpdates": 3,
+    "criticGradientUpdates": 3
+  },
+  "partialFrames": 0,
+  "wallSeconds": 2.452999999979511,
+  "p0Unchanged": true,
+  "senderUnchanged": true,
+  "parametersFinite": true,
+  "trainingDevelopmentResetSeedOverlap": 0,
+  "separation": "Reset-seed-disjoint cases; same seven layout/exit configurations, not unseen mazes.",
+  "checkpointHashes": {
+    "Episode0.pt": "46257a9896dc18efdd3aabfef48b6812eb67126c4f561a85b26c7213d1671d02",
+    "Episode1.pt": "cdcdbff7cb9e0fc1f39038df82e352ed5a6ba60ef271179961da304463aa3131",
+    "Recovery.Training.pt": "31eb3a2a5d8187329fdf86043f19b8f61af47b2bca8287a067e8f7e36e8085a2",
+    "Stopped.pt": "9eb2db685071d1202e9e27f3cbed96852e41d6ce79ee17db0e24e60ba7869482"
+  },
+  "limitations": [
+    "One development training seed; no final held-out test.",
+    "Partial trajectories saved but not converted to terminal episodes or PPO updates.",
+    "Recovery state is evidence; exact-resume tooling is not implemented.",
+    "AI-assisted implementation; human review and Mac verification outstanding."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "episodeId": 3,
+  "mazeIndex": 1,
+  "environmentSeed": 161140006,
+  "ghostSeed": 162140003,
+  "exitColumns": [
+    6,
+    21
+  ],
+  "opponent": "coordinated",
+  "seed": 161140006,
+  "outcome": "escaped",
+  "captures": 0,
+  "lifeLost": false,
+  "stepCount": 360,
+  "elapsedSeconds": 12.0,
+  "behavior": {
+    "traveledPixels": 1155.3333333333355,
+    "stationarySteps": 3,
+    "reversals": 35,
+    "captureFreeSteps": 0
+  },
+  "exits": [
+    [
+      96,
+      48
+    ],
+    [
+      336,
+      48
+    ]
+  ],
+  "objectiveSeconds": -12.0
+}

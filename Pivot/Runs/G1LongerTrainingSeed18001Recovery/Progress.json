@@ -1,0 +1,14 @@
+{
+  "episodes": 300,
+  "metrics": {
+    "simulationFrames": 125434,
+    "movementChoiceFrames": 16284,
+    "ghostMovementChoices": 20570,
+    "messageDecisionFrames": 0,
+    "gradientUpdates": 3042,
+    "actorGradientUpdates": 3033,
+    "criticGradientUpdates": 3042
+  },
+  "wallSeconds": 847.8900000001304,
+  "checkpoint": "Final.pt"
+}

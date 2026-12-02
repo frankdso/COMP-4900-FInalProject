@@ -1,0 +1,26 @@
+[
+  {
+    "episode": 300,
+    "mazeIndex": 0,
+    "environmentSeed": 2070168527,
+    "seed": 2070168527,
+    "outcome": "escaped",
+    "captures": 3,
+    "lifeLost": false,
+    "stepCount": 668,
+    "elapsedSeconds": 22.266666666666666,
+    "teamScoreSeconds": 16.26666666666675,
+    "simulationFrames": 668,
+    "movementChoiceFrames": 97,
+    "ghostMovementChoices": 120,
+    "messageDecisionFrames": 0,
+    "episodeWallSeconds": 8.155588600086048,
+    "initialPotentialSeconds": 0.17916666666666667,
+    "shapingSeconds": -0.1791666666666667,
+    "respawnBonusesSeconds": [
+      0.0625,
+      0.0625,
+      0.008333333333333331
+    ]
+  }
+]

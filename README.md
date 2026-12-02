@@ -4,9 +4,9 @@
 
 **Does training Pac-Man against a learned cooperative ghost team improve its escape performance compared with equal-budget training against a fixed, rule-based ghost team?**
 
-The mandatory experiment is **G1 → P1 versus P1-Control**. Learn four silent, shared-reward ghosts against frozen time-trained P0; freeze G1; compare Pac-Man adaptation against G1 with identical-start, equal-budget training against a rule-coordinated team. Ghosts optimize delay without elimination. Pac-Man minimizes escape time and may sacrifice spare lives.
+We train four ghosts against a fixed Pac-Man policy called P0. The ghosts share a reward and act without messages. Once we freeze that team (G1), we start two Pac-Man agents from the same P0 weights and give them the same number of training frames and updates. One trains against G1 (P1), and the other trains against ghosts that follow fixed rules (P1-Control). Our ghosts aim to delay escape while keeping Pac-Man alive. Pac-Man aims to escape quickly and can trade a spare life for time.
 
-Start with [AGENTS.md](AGENTS.md), [pickuphere.MD](pickuphere.MD) and [Docs/Version2Research.md](Docs/Version2Research.md). Professor approval of the pivot from the communication-focused PPD is **pending**. Small engineering checks are authorized; substantial training needs a protocol, budget and explicit approval.
+If you're picking this work up, start with the latest note at the top of [pickuphere.MD](pickuphere.MD). Check the experiment plan and output path with the team before starting a training run. [AGENTS.md](AGENTS.md) covers working in the repo, and [Docs/Version2Research.md](Docs/Version2Research.md) records the study design and approval status.
 
 ## Existing versus new
 
@@ -16,9 +16,8 @@ Start with [AGENTS.md](AGENTS.md), [pickuphere.MD](pickuphere.MD) and [Docs/Vers
 | Historical models | Heuristic, junction-DQN, planning-assisted and three time-trained Double DQN Pac-Man policies; random, pursuit, coordinated, linear learned and neural ghost teams. |
 | Verified V2 infrastructure | Zero-demo silent ghost PPO against the time-trained policy, correct episode resets, explicit freezing, choice/frame/update metrics and integration smoke. |
 | Verified V2 API building blocks | Specified frozen silent ghost checkpoints during Pac-Man training, identical policy-only initialization with copied target and fresh optimizer/replay/counters. |
-| Planned | Measured G1 learning pilot, validated cooperation metrics, fixed-interaction/fixed-update P1/control runner, held-out comparisons and a separate capture-penalty sweep. |
-
-No completed V2 learned strategy, P1 advantage, or instructor approval follows from the smoke test.
+| Completed development pilot | 100 teacher-free G1 episodes; finite updates, P0 unchanged. Score increase inconclusive; cooperation not established. [Report](Pivot/Reports/G1TeacherFreePilotSeed18001/Review/Report.txt). |
+| Completed development and evaluation | Frame- and update-matched P1 and P1-Control training, followed by locked tests and transfer comparisons. See [the handoff](pickuphere.MD) for results and limitations. |
 
 ## Setup and tests
 
@@ -55,11 +54,11 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s Tests -p 'Test*.py'
 ```
 
-The modified suite passed **90 tests** on Windows/conda Python3.11.18, torch2.5.1+cpu, NumPy2.4.6, Pygame2.6.1. Current V2 changes have not been runtime-tested on macOS; earlier macOS results are historical.
+See [the verification record](Docs/Version2Verification.json) for the latest saved test count and the Windows environment used to run it.
 
-Check current documentation links, P0 identity and recorded test count with `python -m Tools.CheckVersion2Docs --check-help`. This is a consistency check, not empirical evidence of cooperation or adaptation.
+Run `python -m Tools.CheckVersion2Docs --check-help` to check the documentation links, P0 checkpoint and recorded test count.
 
-## Short G1 smoke test — not a learning experiment
+## Quick G1 setup check
 
 Run from the repository root with the environment activated:
 
@@ -75,9 +74,17 @@ The verified November14 smoke used60 frames,6 movement-choice frames,10 individu
 
 P0 is time-trained seed21000, `time-objective-double-dqn-v1`, not the planning-assisted family. [P0Version2.json](Docs/P0Version2.json) records all three candidates, metadata, hashes and limitations. Selection retains the previously declared first seed rather than picking the strongest consumed test result. Training was demonstration-assisted; deployment has no planner/safety override. It is not proven optimal.
 
-The [first G1 learning pilot](Docs/Experiments/G1TeacherFreePilot.json) is **proposed, not launched**. A bounded runner with scheduled development checkpoints still needs implementation/verification after protocol approval. The smoke tool is not that experiment runner. Do not launch historical `TrainCommunicatingGhosts` defaults: they enable teacher assistance and messages.
+The [first G1 learning pilot](Docs/Experiments/G1TeacherFreePilot.json) completed on November 30: 100 episodes, 27,313 training frames, 672 PPO minibatch updates and 302.75 worker wall seconds including evaluations. Penalized score rose from 5.926 to 7.290 seconds, but the paired descriptive interval spans zero; capture penalties fell without stronger measured blocking. The rule-coordinated reference scored 13.436 seconds. [Read the full report](Pivot/Reports/G1TeacherFreePilotSeed18001/Review/Report.txt). Further training requires human review and approval. The tested runner evaluates episode 0 and references before training, saves every completed episode, evaluates 25/50/100 if reached, excludes development reset seeds from training and enforces frame/wall limits. Raw runs are local and ignored. See [the plain-language direction](Pivot/README.md).
 
-The Pac-Man frozen-opponent and initialization API is verified, but the historical `Tools.TrainPacmanTime` CLI does not expose it yet. It is not a ready P1 experiment command. Equal120-frame integration checks produced9 vs10 DQN updates because the update clock is decision-based. A fair paired runner must match interactions and learning updates, not just episodes. No exact P0 `.Training.pt` exists locally; any paired start is a fresh-state weight-only warm-start.
+Run from the root (same command on Windows/macOS), choosing a NEW output directory and obtaining approval for any additional training run:
+
+```sh
+python -m Pivot.RunG1Pilot --output Pivot/Runs/G1TeacherFreePilotSeed18001
+```
+
+Inspect `Plan.json`, `DevelopmentCases.json`, `Evaluations.json`, `EvaluationEpisodes.jsonl`, `TrainingHistory.json`, `PPOUpdates.json` and the final `Report.json`. A `SupervisorStop.json` instead identifies a hard wall stop; initial/per-episode checkpoints and completed-case journal survive. Interrupted recovery data is retained without claiming exact resume support. These are development results, not an untouched final test. The smoke tool is a separate infrastructure check. Do not launch historical `TrainCommunicatingGhosts` defaults: they enable teacher assistance and messages.
+
+Use `Pivot.RunP1Pair` for the matched P1 and P1-Control comparison. It matches training frames and updates, and starts each arm from the saved P0 weights with a fresh optimizer and replay buffer. The handoff links to the completed comparisons and their saved run folders.
 
 ## Environment checks and historical evidence
 

@@ -105,7 +105,7 @@ class ExitRoundTests(unittest.TestCase):
     def testAllGhostsCanLeaveHouse(self) -> None:
         self.game.pause.paused = False
         escaped = set()
-        # Keep the release scenario alive long enough to exercise Clyde's delay.
+
         with patch.object(self.game, "checkGhostEvents"):
             for _ in range(900):
                 self.game.update(1 / 30)
@@ -137,7 +137,7 @@ class ExitRoundTests(unittest.TestCase):
         self.assertEqual(self.game.lives, 4)
 
     def testCompleteNavigationRounds(self) -> None:
-        # Isolate navigation from opponents and drive actual movement to each exit.
+
         for level in (0, 1):
             self.game.level = level
             self.game.startGame()
@@ -167,7 +167,7 @@ class ExitRoundTests(unittest.TestCase):
                 node = target
 
             def selectRouteDirection() -> int:
-                # The game samples a requested turn before snapping to the target node.
+
                 node = pacman.target if pacman.overshotTarget() else pacman.node
                 return routeDirections.get(node, pacman.direction)
 

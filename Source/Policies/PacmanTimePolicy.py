@@ -60,8 +60,8 @@ class PacmanTimePolicy:
             features, mask = getPacmanTimeFeatures(observation)
             self.holdAction(observation, self.selectFromFeatures(features, mask, epsilon))
             return self.heldAction
-        # A reverse proposal is executed once; holding it means continuing in the
-        # new direction, not reversing again on each simulation frame.
+
+
         actor = observation.state.agents[0]
         return self.heldAction if actor.decisionReady else actor.direction
 
