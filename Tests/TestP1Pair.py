@@ -1,4 +1,4 @@
-"""Regression checks for frame-matched adaptation and its study cutoff."""
+
 
 from dataclasses import replace
 from pathlib import Path
@@ -8,11 +8,21 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 from Pivot.EvaluateP1Pair import TRANSFER_OPPONENTS, verifyRuntimeSources
-from Pivot.RunP1Pair import evaluatePair, fileHash, trainArm
+from Pivot.RunP1Pair import evaluatePair, fileHash, trainArm, validateGhostOpponent
 from Source.Training.PacmanTimeTrainer import PacmanFrameSchedule, PacmanTimeConfig, PacmanTimeTrainer
 
 
 class TestP1Pair(TestCase):
+    def testTeacherAssistedOpponentRequiresDeclaredProvenance(self):
+        profile = {'g1': {}}
+        metadata = {'pacmanCheckpointHash': 'p0', 'communicationEnabled': False, 'demonstrationAssisted': True}
+        with self.assertRaises(ValueError):
+            validateGhostOpponent(profile, metadata, 'p0')
+        profile['g1']['teacherAssisted'] = True
+        validateGhostOpponent(profile, metadata, 'p0')
+        with self.assertRaises(ValueError):
+            validateGhostOpponent(profile, metadata, 'different-p0')
+
     def setUp(self):
         self.config = PacmanTimeConfig(
             episodes=30, maxEpisodeSteps=30, demonstrationEpisodes=0, warmStartUpdates=0,

@@ -1,8 +1,8 @@
-"""Demonstration-assisted Double DQN with learned corridor decisions.
 
-Rollouts use only public environment APIs. Variable-duration transitions sum
-frame rewards at gamma=1. Old Pac-Man and ghost implementations remain frozen.
-"""
+
+
+
+
 from collections import deque
 import copy
 from dataclasses import dataclass, asdict
@@ -137,7 +137,7 @@ class PacmanFrameSchedule:
 
 def getDoubleDQNTargets(onlineValues: torch.Tensor, targetValues: torch.Tensor,
                         masks: torch.Tensor, rewards: torch.Tensor, terminal: torch.Tensor) -> torch.Tensor:
-    """Online selects a legal action; frozen target evaluates; terminal never bootstraps."""
+
     indexes = onlineValues.masked_fill(~masks, -torch.inf).argmax(dim=1)
     nextValues = targetValues.gather(1, indexes[:, None]).squeeze(1)
     return rewards + torch.where(terminal, torch.zeros_like(nextValues), nextValues)
@@ -182,7 +182,7 @@ class PacmanTimeTrainer:
                                 if config.navigationDemonstrationEpisodes else [])
 
     def initializeFromPolicyCheckpoint(self, path: Path) -> None:
-        """Weight-only warm-start with fresh optimizer/replay, never exact continuation."""
+
         if self.steps or self.updates or self.history or self.completedEpisodes:
             raise RuntimeError('Initialization must precede all data collection and updates')
         if (self.config.demonstrationEpisodes or self.config.warmStartUpdates
@@ -400,7 +400,7 @@ class PacmanTimeTrainer:
             environment.close()
 
     def warmStart(self, updates: int, *, navigation: bool = False) -> None:
-        """Fit successful demonstrations before collecting learned rollouts."""
+
         for _ in range(updates):
             loss = self.getImitationLoss(navigation=navigation)
             if not navigation and self.config.navigationImitationWeight:
@@ -448,7 +448,7 @@ class PacmanTimeTrainer:
                                          'reward': 'negative escape seconds; failure fixed negative twice horizon; potential shaping'})
 
     def saveTrainingState(self, path: Path) -> None:
-        """Local exact continuation state; contains optimizer, replay, and all RNGs."""
+
         if path.exists():
             raise FileExistsError(path)
         torch.save({'formatVersion': self.STATE_FORMAT, 'config': asdict(self.config),
@@ -461,11 +461,12 @@ class PacmanTimeTrainer:
                     'demonstrations': self.demonstrations, 'navigationDemonstrations': self.navigationDemonstrations,
                     'navigationComplete': self.navigationComplete, 'hardCases': self.hardCases,
                     'history': self.history, 'updates': self.updates, 'decisions': self.decisions, 'steps': self.steps,
-                    'completedEpisodes': self.completedEpisodes, 'demonstrationsComplete': self.demonstrationsComplete}, path)
+                    'completedEpisodes': self.completedEpisodes, 'demonstrationsComplete': self.demonstrationsComplete,
+                    'scheduledUpdateFrames': self.scheduledUpdateFrames}, path)
 
     @classmethod
     def loadTrainingState(cls, path: Path) -> 'PacmanTimeTrainer':
-        """Load only trusted locally produced trainer states (pickle includes replay)."""
+
         state = torch.load(path, map_location='cpu', weights_only=False)
         if state.get('formatVersion') not in (2, cls.STATE_FORMAT):
             raise ValueError('Trainer-state protocol differs; use the saved source archive to resume historical runs')
@@ -486,6 +487,7 @@ class PacmanTimeTrainer:
         trainer.demonstrationReplay.extend(state.get('demonstrationReplay', []))
         trainer.navigationDemonstrations = state.get('navigationDemonstrations', [])
         trainer.navigationComplete = state.get('navigationComplete', trainer.navigationComplete)
+        trainer.scheduledUpdateFrames = list(state.get('scheduledUpdateFrames', []))
         for name in ('demonstrations', 'hardCases', 'history', 'updates', 'decisions', 'steps', 'completedEpisodes', 'demonstrationsComplete'):
             setattr(trainer, name, state[name])
         return trainer

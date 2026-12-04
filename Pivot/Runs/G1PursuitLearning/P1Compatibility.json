@@ -1,0 +1,20 @@
+{
+  "matchedStartingWeights": true,
+  "trainingFrames": 0,
+  "gradientUpdates": 0,
+  "reproducedCase": {
+    "episodeId": 0,
+    "mazeIndex": 0,
+    "environmentSeed": 642000000,
+    "ghostSeed": 643000000,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "release": "standard"
+  },
+  "outcome": "escaped",
+  "captures": 2,
+  "g1Sha256": "f1e989c0a6988d08d02faeff2c33c1e1a65ff7df59a0f6bc78eb172088587cef",
+  "teacherAssisted": true
+}

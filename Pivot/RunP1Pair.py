@@ -1,4 +1,4 @@
-"""Train and compare a frame-matched P1 and P1-Control pair."""
+
 
 import argparse
 from dataclasses import asdict
@@ -29,6 +29,14 @@ RESET_FIELDS = ('mazeIndex', 'environmentSeed', 'ghostSeed')
 
 def fileHash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def validateGhostOpponent(profile: dict, metadata: dict, p0Hash: str) -> None:
+    expectsTeacher = profile['g1'].get('teacherAssisted', False)
+    if (not isinstance(expectsTeacher, bool) or metadata.get('pacmanCheckpointHash') != p0Hash
+            or metadata.get('communicationEnabled') is not False
+            or metadata.get('demonstrationAssisted') is not expectsTeacher):
+        raise ValueError('Expected a silent G1 trained against pinned P0 with the declared demonstration history')
 
 
 def makeArms(profile: dict, p0: Path, ghosts: Path, schedule: PacmanFrameSchedule) -> dict:
@@ -165,9 +173,7 @@ def runPair(profile: dict, output: Path, *, trainOnly: bool = False) -> dict:
 
     checkInputs()
     ghostData = torch.load(paths['g1'], map_location='cpu', weights_only=True)['metadata']
-    if (ghostData['pacmanCheckpointHash'] != expectedHashes['p0'] or ghostData['communicationEnabled']
-            or ghostData['demonstrationAssisted']):
-        raise ValueError('Expected a silent G1 policy trained against the pinned P0')
+    validateGhostOpponent(profile, ghostData, expectedHashes['p0'])
     cases = buildEpisodeSuite(suite['cases'], suite['seed'])
     if any(1000000 <= case['environmentSeed'] < 2000000 for case in cases):
         raise ValueError('Evaluation reset seeds overlap the training seed range')
@@ -249,7 +255,7 @@ def runPair(profile: dict, output: Path, *, trainOnly: bool = False) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser()
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--run-approved', action='store_true', help='Run a reviewed development profile')

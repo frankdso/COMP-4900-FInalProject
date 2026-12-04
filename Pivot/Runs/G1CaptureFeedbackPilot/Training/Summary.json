@@ -1,0 +1,10 @@
+{
+  "endpoint": "Episode332.pt",
+  "sha256": "db12c0f36a16f864c99c70728719fa81f5270e0f4b4a26b9f68f8466c22c9c76",
+  "episodes": 32,
+  "frames": 16544,
+  "updates": 399,
+  "reason": "episode_limit",
+  "wallSeconds": 85.32799999997951,
+  "totalFramesIncludingPartial": 16544
+}

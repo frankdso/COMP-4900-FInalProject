@@ -1,4 +1,4 @@
-"""Bounded tactical G1 pilot. Keep training outputs separate from historical PPO."""
+
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -46,8 +46,11 @@ def trainingSchedule(seed, development):
     return schedule
 
 
-def episode(case, pacman, team, *, training=False, check=None, render=None):
-    config = EnvironmentConfig(mazeIndex=case['mazeIndex'])
+def episode(case, pacman, team, *, training=False, check=None, render=None, maxEpisodeSteps=3600,
+            ghostReleaseSeconds=(0, 1)):
+    inkyRelease, clydeRelease = ghostReleaseSeconds
+    config = EnvironmentConfig(mazeIndex=case['mazeIndex'], maxEpisodeSteps=maxEpisodeSteps,
+                               inkyReleaseSeconds=inkyRelease, clydeReleaseSeconds=clydeRelease)
     env = PacmanEnvironment(config)
     pacman.reset()
     team.reset()
@@ -173,7 +176,7 @@ def prepare(output):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser()
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--worker',choices=('train','eval'))
     parser.add_argument('--label',choices=['Script','Initial',*map(str,SEEDS)])

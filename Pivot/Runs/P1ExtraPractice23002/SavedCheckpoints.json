@@ -1,0 +1,46 @@
+[
+  {
+    "label": 25000,
+    "checkpoint": "Saved/Frame25000.pt",
+    "sha256": "c3b98693a9597ef243a0e53528ad385803efd5995f3a06533a0fc433786fd35b",
+    "trainingState": "Saved/Frame25000.Training.pt",
+    "trainingStateSha256": "60455bc00b3fce0152ae246962293c95ac60533a3331484c3d3249fbdb69a7d0",
+    "steps": 25104,
+    "updates": 2043,
+    "decisions": 8572,
+    "completedEpisodes": 37
+  },
+  {
+    "label": 50000,
+    "checkpoint": "Saved/Frame50000.pt",
+    "sha256": "87a1d3a24d25ed7b146233578e8040ed01e87de8e74251bea69b45d4bb8aedc8",
+    "trainingState": "Saved/Frame50000.Training.pt",
+    "trainingStateSha256": "9039c203fcc8dab813cdb6afbe69cd94329719041eb605d3b8648700745528f8",
+    "steps": 50316,
+    "updates": 4144,
+    "decisions": 17162,
+    "completedEpisodes": 74
+  },
+  {
+    "label": 75000,
+    "checkpoint": "Saved/Frame75000.pt",
+    "sha256": "a09fd681253455e96121bbaf5ae65ad8a41dd68c694a1ce72a8a3f2bdad2c6cd",
+    "trainingState": "Saved/Frame75000.Training.pt",
+    "trainingStateSha256": "6d4441326328e68574b47a3f1c0921d4167b277c3d8ec2c48e02dada06eab0c7",
+    "steps": 75155,
+    "updates": 6213,
+    "decisions": 25640,
+    "completedEpisodes": 124
+  },
+  {
+    "label": 100000,
+    "checkpoint": "Saved/Frame100000.pt",
+    "sha256": "fb80d0a11f7c162a010d99995cdc87d5165643a8b45ff57c85a114f8caa53026",
+    "trainingState": "Saved/Frame100000.Training.pt",
+    "trainingStateSha256": "d991cca2022821a545ec5435be50d3557a41409bad661d7292447ece266bf0a8",
+    "steps": 100000,
+    "updates": 8284,
+    "decisions": 34156,
+    "completedEpisodes": 172
+  }
+]

@@ -1,3 +1,6 @@
 # Replays verify the original bytes of manifests, checkpoints and run evidence.
 Pivot/Runs/** -text
 Docs/Experiments/*.json -text
+Game/maze*.txt -text
+Pivot/ValidationG/*.py -text
+Source/Environment/*.py -text

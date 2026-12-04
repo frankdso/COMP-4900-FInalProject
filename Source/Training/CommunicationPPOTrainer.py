@@ -1,4 +1,4 @@
-"""Shared-actor, centralized-critic ghost PPO; optional demonstration warm start."""
+
 from dataclasses import dataclass, asdict
 import hashlib
 import math
@@ -49,7 +49,7 @@ class CommunicationPPOConfig:
 
 
 def getAdvantages(rewards, values, gaeLambda):
-    """Full episode, gamma=1; environment timeout is terminal for this objective."""
+
     advantages = np.zeros(len(rewards), dtype=np.float32)
     running = 0.0
     for index in reversed(range(len(rewards))):
@@ -185,7 +185,7 @@ class CommunicationPPOTrainer:
                 self.metrics['actorGradientUpdates'] += int(selected.any())
 
     def train(self, progress=None, *, stopCheck=None, progressEvery=100, reservedScenarios=(),
-              resumeBatch=None, episodeSeeds=None, potentialSeconds=None):
+              resumeBatch=None, episodeSeeds=None, potentialSeconds=None, stepReward=None, episodeReleases=None):
         if resumeBatch is not None and (self.config.demonstrationEpisodes or self.config.communication):
             raise ValueError('Batch recovery is limited to teacher-free silent training')
         if self.config.demonstrationEpisodes:
@@ -201,8 +201,10 @@ class CommunicationPPOTrainer:
             if stopCheck:
                 stopCheck()
             started = time.perf_counter()
+            inkyRelease, clydeRelease = (0, 1) if episodeReleases is None else episodeReleases[episode]
             config = EnvironmentConfig(mazeIndex=episode % 2, maxEpisodeSteps=self.config.maxEpisodeSteps,
-                                       ghostCapturePenaltySeconds=self.config.capturePenaltySeconds)
+                                       ghostCapturePenaltySeconds=self.config.capturePenaltySeconds,
+                                       inkyReleaseSeconds=inkyRelease, clydeReleaseSeconds=clydeRelease)
             environment = PacmanEnvironment(config)
             self.team.reset()
             rows = []
@@ -224,6 +226,7 @@ class CommunicationPPOTrainer:
                 previousPotential = initialPotential = potentialSeconds(observations['pacman'], config) if potentialSeconds else 0.0
                 totalBonus = 0.0
                 respawnBonuses = []
+                environmentScore = 0.0
                 while True:
                     if stopCheck:
                         stopCheck()
@@ -231,6 +234,9 @@ class CommunicationPPOTrainer:
                     rows.append(self.team.lastDecision)
                     observations, _, terminated, truncated, info = environment.step(self.pacman.selectAction(observations['pacman']), actions)
                     taskReward = getGhostLearningReward(info, config)
+                    if stepReward is not None:
+                        environmentScore += taskReward
+                        taskReward = stepReward(info, config)
                     if potentialSeconds:
                         following = 0.0 if terminated or truncated else potentialSeconds(observations['pacman'], config)
                         bonus = following - previousPotential
@@ -259,6 +265,11 @@ class CommunicationPPOTrainer:
                                      'teamScoreSeconds': sum(rewards) * 10 - totalBonus,
                                      **episodeMetrics,
                                      'episodeWallSeconds': time.perf_counter() - started})
+                if stepReward is not None:
+                    self.history[-1].update(teamScoreSeconds=environmentScore,
+                                            trainingReturnSeconds=sum(rewards) * 10)
+                if episodeReleases is not None:
+                    self.history[-1]['ghostReleaseSeconds'] = [inkyRelease, clydeRelease]
                 if potentialSeconds:
                     if not math.isclose(totalBonus, -initialPotential, abs_tol=1e-8):
                         raise ArithmeticError('Position bonuses did not telescope over the episode')

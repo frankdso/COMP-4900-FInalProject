@@ -1,0 +1,14 @@
+{
+  "teams": {
+    "31001": {
+      "name": "G31001.json",
+      "sha256": "a3d16d9412e99afc3fbff56cf11a35fc51440b5e2edfcf540ed47311456cd795"
+    },
+    "31002": {
+      "name": "G31002.json",
+      "sha256": "8642f54285ca3417fca2ba8f7771ad97dd5d748ebbbd791c67a3b4af31368df4"
+    }
+  },
+  "planSha256": "b8546fe6fcd7d9c29612e197d1e804c5f24630ac51fad8475c7661142c75dbdb",
+  "wallSeconds": 149.2819999998901
+}

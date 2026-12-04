@@ -1,0 +1,1076 @@
+{
+  "teams": {
+    "31003": {
+      "stats": {
+        "P0": {
+          "games": 28,
+          "wins": 12,
+          "escapes": 16,
+          "timeouts": 0,
+          "captures": 80,
+          "meanSuccessfulSeconds": 15.150000000000002,
+          "meanPacmanObjective": -111.51428571428573
+        },
+        "P1": {
+          "games": 28,
+          "wins": 8,
+          "escapes": 20,
+          "timeouts": 0,
+          "captures": 68,
+          "meanSuccessfulSeconds": 25.086666666666662,
+          "meanPacmanObjective": -86.49047619047619
+        },
+        "P1-Control": {
+          "games": 28,
+          "wins": 28,
+          "escapes": 0,
+          "timeouts": 0,
+          "captures": 140,
+          "meanSuccessfulSeconds": null,
+          "meanPacmanObjective": -240.0
+        }
+      },
+      "p1VsControl": {
+        "matchedCases": 28,
+        "meanCandidateMinusReferenceObjectiveSeconds": 153.5095238095238,
+        "gainedEscapes": 20,
+        "lostEscapes": 0,
+        "bothEscaped": 0,
+        "meanCandidateMinusReferenceEscapeSeconds": null
+      },
+      "p1VsP0": {
+        "matchedCases": 28,
+        "meanCandidateMinusReferenceObjectiveSeconds": 25.023809523809526,
+        "gainedEscapes": 4,
+        "lostEscapes": 0,
+        "bothEscaped": 16,
+        "meanCandidateMinusReferenceEscapeSeconds": 9.575
+      },
+      "controlVsP0": {
+        "matchedCases": 28,
+        "meanCandidateMinusReferenceObjectiveSeconds": -128.4857142857143,
+        "gainedEscapes": 0,
+        "lostEscapes": 16,
+        "bothEscaped": 0,
+        "meanCandidateMinusReferenceEscapeSeconds": null
+      },
+      "layouts": {
+        "P0": [
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              15
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              12,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 0,
+            "escapes": 4,
+            "timeouts": 0,
+            "captures": 0,
+            "meanSuccessfulSeconds": 8.333333333333334,
+            "meanPacmanObjective": -8.333333333333334,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 0,
+            "escapes": 4,
+            "timeouts": 0,
+            "captures": 0,
+            "meanSuccessfulSeconds": 10.833333333333334,
+            "meanPacmanObjective": -10.833333333333334,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 0,
+            "escapes": 4,
+            "timeouts": 0,
+            "captures": 12,
+            "meanSuccessfulSeconds": 22.03333333333333,
+            "meanPacmanObjective": -22.03333333333333,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 0,
+            "escapes": 4,
+            "timeouts": 0,
+            "captures": 8,
+            "meanSuccessfulSeconds": 19.4,
+            "meanPacmanObjective": -19.4,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              21
+            ]
+          }
+        ],
+        "P1": [
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              15
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 0,
+            "escapes": 4,
+            "timeouts": 0,
+            "captures": 16,
+            "meanSuccessfulSeconds": 26.53333333333333,
+            "meanPacmanObjective": -26.53333333333333,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              12,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 0,
+            "escapes": 4,
+            "timeouts": 0,
+            "captures": 0,
+            "meanSuccessfulSeconds": 14.833333333333334,
+            "meanPacmanObjective": -14.833333333333334,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 0,
+            "escapes": 4,
+            "timeouts": 0,
+            "captures": 8,
+            "meanSuccessfulSeconds": 41.8,
+            "meanPacmanObjective": -41.8,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 0,
+            "escapes": 4,
+            "timeouts": 0,
+            "captures": 4,
+            "meanSuccessfulSeconds": 26.03333333333333,
+            "meanPacmanObjective": -26.03333333333333,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 0,
+            "escapes": 4,
+            "timeouts": 0,
+            "captures": 0,
+            "meanSuccessfulSeconds": 16.233333333333334,
+            "meanPacmanObjective": -16.233333333333334,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              21
+            ]
+          }
+        ],
+        "P1-Control": [
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              15
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              12,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              21
+            ]
+          }
+        ]
+      }
+    },
+    "31004": {
+      "stats": {
+        "P0": {
+          "games": 28,
+          "wins": 20,
+          "escapes": 8,
+          "timeouts": 0,
+          "captures": 104,
+          "meanSuccessfulSeconds": 10.116666666666667,
+          "meanPacmanObjective": -174.3190476190476
+        },
+        "P1": {
+          "games": 28,
+          "wins": 28,
+          "escapes": 0,
+          "timeouts": 0,
+          "captures": 140,
+          "meanSuccessfulSeconds": null,
+          "meanPacmanObjective": -240.0
+        },
+        "P1-Control": {
+          "games": 28,
+          "wins": 28,
+          "escapes": 0,
+          "timeouts": 0,
+          "captures": 140,
+          "meanSuccessfulSeconds": null,
+          "meanPacmanObjective": -240.0
+        }
+      },
+      "p1VsControl": {
+        "matchedCases": 28,
+        "meanCandidateMinusReferenceObjectiveSeconds": 0.0,
+        "gainedEscapes": 0,
+        "lostEscapes": 0,
+        "bothEscaped": 0,
+        "meanCandidateMinusReferenceEscapeSeconds": null
+      },
+      "p1VsP0": {
+        "matchedCases": 28,
+        "meanCandidateMinusReferenceObjectiveSeconds": -65.68095238095238,
+        "gainedEscapes": 0,
+        "lostEscapes": 8,
+        "bothEscaped": 0,
+        "meanCandidateMinusReferenceEscapeSeconds": null
+      },
+      "controlVsP0": {
+        "matchedCases": 28,
+        "meanCandidateMinusReferenceObjectiveSeconds": -65.68095238095238,
+        "gainedEscapes": 0,
+        "lostEscapes": 8,
+        "bothEscaped": 0,
+        "meanCandidateMinusReferenceEscapeSeconds": null
+      },
+      "layouts": {
+        "P0": [
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              15
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              12,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 0,
+            "escapes": 4,
+            "timeouts": 0,
+            "captures": 4,
+            "meanSuccessfulSeconds": 13.7,
+            "meanPacmanObjective": -13.7,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 0,
+            "escapes": 4,
+            "timeouts": 0,
+            "captures": 0,
+            "meanSuccessfulSeconds": 6.533333333333333,
+            "meanPacmanObjective": -6.533333333333333,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              21
+            ]
+          }
+        ],
+        "P1": [
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              15
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              12,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              21
+            ]
+          }
+        ],
+        "P1-Control": [
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              15
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              12,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              21
+            ]
+          }
+        ]
+      }
+    },
+    "31002": {
+      "stats": {
+        "P0": {
+          "games": 28,
+          "wins": 24,
+          "escapes": 4,
+          "timeouts": 0,
+          "captures": 124,
+          "meanSuccessfulSeconds": 13.7,
+          "meanPacmanObjective": -207.67142857142855
+        },
+        "P1": {
+          "games": 28,
+          "wins": 16,
+          "escapes": 12,
+          "timeouts": 0,
+          "captures": 112,
+          "meanSuccessfulSeconds": 26.855555555555558,
+          "meanPacmanObjective": -148.65238095238095
+        },
+        "P1-Control": {
+          "games": 28,
+          "wins": 24,
+          "escapes": 4,
+          "timeouts": 0,
+          "captures": 128,
+          "meanSuccessfulSeconds": 18.833333333333332,
+          "meanPacmanObjective": -208.40476190476193
+        }
+      },
+      "p1VsControl": {
+        "matchedCases": 28,
+        "meanCandidateMinusReferenceObjectiveSeconds": 59.75238095238095,
+        "gainedEscapes": 12,
+        "lostEscapes": 4,
+        "bothEscaped": 0,
+        "meanCandidateMinusReferenceEscapeSeconds": null
+      },
+      "p1VsP0": {
+        "matchedCases": 28,
+        "meanCandidateMinusReferenceObjectiveSeconds": 59.01904761904762,
+        "gainedEscapes": 12,
+        "lostEscapes": 4,
+        "bothEscaped": 0,
+        "meanCandidateMinusReferenceEscapeSeconds": null
+      },
+      "controlVsP0": {
+        "matchedCases": 28,
+        "meanCandidateMinusReferenceObjectiveSeconds": -0.7333333333333363,
+        "gainedEscapes": 4,
+        "lostEscapes": 4,
+        "bothEscaped": 0,
+        "meanCandidateMinusReferenceEscapeSeconds": null
+      },
+      "layouts": {
+        "P0": [
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              15
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              12,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 0,
+            "escapes": 4,
+            "timeouts": 0,
+            "captures": 4,
+            "meanSuccessfulSeconds": 13.7,
+            "meanPacmanObjective": -13.7,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              21
+            ]
+          }
+        ],
+        "P1": [
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              15
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 0,
+            "escapes": 4,
+            "timeouts": 0,
+            "captures": 16,
+            "meanSuccessfulSeconds": 25.833333333333332,
+            "meanPacmanObjective": -25.833333333333332,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              12,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 0,
+            "escapes": 4,
+            "timeouts": 0,
+            "captures": 12,
+            "meanSuccessfulSeconds": 36.13333333333333,
+            "meanPacmanObjective": -36.13333333333333,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 0,
+            "escapes": 4,
+            "timeouts": 0,
+            "captures": 4,
+            "meanSuccessfulSeconds": 18.6,
+            "meanPacmanObjective": -18.6,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              21
+            ]
+          }
+        ],
+        "P1-Control": [
+          {
+            "games": 4,
+            "wins": 0,
+            "escapes": 4,
+            "timeouts": 0,
+            "captures": 8,
+            "meanSuccessfulSeconds": 18.833333333333332,
+            "meanPacmanObjective": -18.833333333333332,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              15
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 0,
+            "exitColumns": [
+              12,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              6,
+              21
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              18
+            ]
+          },
+          {
+            "games": 4,
+            "wins": 4,
+            "escapes": 0,
+            "timeouts": 0,
+            "captures": 20,
+            "meanSuccessfulSeconds": null,
+            "meanPacmanObjective": -240.0,
+            "mazeIndex": 1,
+            "exitColumns": [
+              9,
+              21
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "wallSeconds": 128.9220000000205
+}

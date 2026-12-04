@@ -1,0 +1,172 @@
+{
+  "frozenLearned": {
+    "stats": {
+      "p0": {
+        "episodes": 28,
+        "escapes": 7,
+        "escapeRate": 0.25,
+        "escapeRateWilson95": [
+          0.12676494919293316,
+          0.4335567031899896
+        ],
+        "gameOvers": 21,
+        "timeouts": 0,
+        "meanCapturesAllEpisodes": 4.321428571428571,
+        "meanCapturesSuccessfulEscapes": 2.2857142857142856,
+        "meanSuccessfulEscapeSeconds": 12.933333333333334,
+        "medianSuccessfulEscapeSeconds": 13.433333333333334,
+        "distinctMazeExitPairs": 7,
+        "meanObjectiveSeconds": -183.23333333333332,
+        "meanReversals": 11.321428571428571,
+        "meanTraveledPixels": 1403.9523809523766
+      },
+      "p1": {
+        "episodes": 28,
+        "escapes": 19,
+        "escapeRate": 0.6785714285714286,
+        "escapeRateWilson95": [
+          0.49338843180857617,
+          0.8206675307750504
+        ],
+        "gameOvers": 9,
+        "timeouts": 0,
+        "meanCapturesAllEpisodes": 2.25,
+        "meanCapturesSuccessfulEscapes": 0.9473684210526315,
+        "meanSuccessfulEscapeSeconds": 14.840350877192982,
+        "medianSuccessfulEscapeSeconds": 13.4,
+        "distinctMazeExitPairs": 7,
+        "meanObjectiveSeconds": -87.21309523809524,
+        "meanReversals": 21.571428571428573,
+        "meanTraveledPixels": 1948.7380952381052
+      },
+      "control": {
+        "episodes": 28,
+        "escapes": 13,
+        "escapeRate": 0.4642857142857143,
+        "escapeRateWilson95": [
+          0.2953156998279538,
+          0.6418731076553209
+        ],
+        "gameOvers": 15,
+        "timeouts": 0,
+        "meanCapturesAllEpisodes": 3.5714285714285716,
+        "meanCapturesSuccessfulEscapes": 1.9230769230769231,
+        "meanSuccessfulEscapeSeconds": 19.361538461538462,
+        "medianSuccessfulEscapeSeconds": 19.03333333333333,
+        "distinctMazeExitPairs": 7,
+        "meanObjectiveSeconds": -137.56071428571428,
+        "meanReversals": 53.142857142857146,
+        "meanTraveledPixels": 1834.0476190476172
+      }
+    },
+    "p1VsControl": {
+      "matchedCases": 28,
+      "meanCandidateMinusReferenceObjectiveSeconds": 50.34761904761905,
+      "gainedEscapes": 9,
+      "lostEscapes": 3,
+      "bothEscaped": 10,
+      "meanCandidateMinusReferenceEscapeSeconds": -5.836666666666666
+    },
+    "p1VsP0": {
+      "matchedCases": 28,
+      "meanCandidateMinusReferenceObjectiveSeconds": 96.0202380952381,
+      "gainedEscapes": 15,
+      "lostEscapes": 3,
+      "bothEscaped": 4,
+      "meanCandidateMinusReferenceEscapeSeconds": -0.15833333333333366
+    },
+    "controlVsP0": {
+      "matchedCases": 28,
+      "meanCandidateMinusReferenceObjectiveSeconds": 45.67261904761905,
+      "gainedEscapes": 9,
+      "lostEscapes": 3,
+      "bothEscaped": 4,
+      "meanCandidateMinusReferenceEscapeSeconds": 13.75
+    }
+  },
+  "coordinated": {
+    "stats": {
+      "p0": {
+        "episodes": 28,
+        "escapes": 28,
+        "escapeRate": 1.0,
+        "escapeRateWilson95": [
+          0.8793566952341543,
+          0.9999999999999998
+        ],
+        "gameOvers": 0,
+        "timeouts": 0,
+        "meanCapturesAllEpisodes": 0.5714285714285714,
+        "meanCapturesSuccessfulEscapes": 0.5714285714285714,
+        "meanSuccessfulEscapeSeconds": 15.180952380952382,
+        "medianSuccessfulEscapeSeconds": 12.0,
+        "distinctMazeExitPairs": 7,
+        "meanObjectiveSeconds": -15.180952380952382,
+        "meanReversals": 29,
+        "meanTraveledPixels": 1439.523809523817
+      },
+      "p1": {
+        "episodes": 28,
+        "escapes": 28,
+        "escapeRate": 1.0,
+        "escapeRateWilson95": [
+          0.8793566952341543,
+          0.9999999999999998
+        ],
+        "gameOvers": 0,
+        "timeouts": 0,
+        "meanCapturesAllEpisodes": 0.2857142857142857,
+        "meanCapturesSuccessfulEscapes": 0.2857142857142857,
+        "meanSuccessfulEscapeSeconds": 20.038095238095238,
+        "medianSuccessfulEscapeSeconds": 13.4,
+        "distinctMazeExitPairs": 7,
+        "meanObjectiveSeconds": -20.038095238095238,
+        "meanReversals": 29.571428571428573,
+        "meanTraveledPixels": 1518.2857142857179
+      },
+      "control": {
+        "episodes": 28,
+        "escapes": 24,
+        "escapeRate": 0.8571428571428571,
+        "escapeRateWilson95": [
+          0.685101978364747,
+          0.9430099468025059
+        ],
+        "gameOvers": 4,
+        "timeouts": 0,
+        "meanCapturesAllEpisodes": 1.1428571428571428,
+        "meanCapturesSuccessfulEscapes": 0.5,
+        "meanSuccessfulEscapeSeconds": 21.316666666666666,
+        "medianSuccessfulEscapeSeconds": 12.016666666666666,
+        "distinctMazeExitPairs": 7,
+        "meanObjectiveSeconds": -52.55714285714286,
+        "meanReversals": 48.857142857142854,
+        "meanTraveledPixels": 2090.666666666655
+      }
+    },
+    "p1VsControl": {
+      "matchedCases": 28,
+      "meanCandidateMinusReferenceObjectiveSeconds": 32.51904761904762,
+      "gainedEscapes": 4,
+      "lostEscapes": 0,
+      "bothEscaped": 24,
+      "meanCandidateMinusReferenceEscapeSeconds": 1.000000000000001
+    },
+    "p1VsP0": {
+      "matchedCases": 28,
+      "meanCandidateMinusReferenceObjectiveSeconds": -4.857142857142857,
+      "gainedEscapes": 0,
+      "lostEscapes": 0,
+      "bothEscaped": 28,
+      "meanCandidateMinusReferenceEscapeSeconds": 4.857142857142857
+    },
+    "controlVsP0": {
+      "matchedCases": 28,
+      "meanCandidateMinusReferenceObjectiveSeconds": -37.37619047619047,
+      "gainedEscapes": 0,
+      "lostEscapes": 4,
+      "bothEscaped": 24,
+      "meanCandidateMinusReferenceEscapeSeconds": 6.227777777777776
+    }
+  }
+}
