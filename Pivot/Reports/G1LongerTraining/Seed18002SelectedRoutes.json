@@ -1,0 +1,349 @@
+{
+  "run": "Pivot\\Runs\\G1LongerTrainingSeed18002",
+  "cases": {
+    "13": {
+      "selection": [
+        "largestFirstLifeGain"
+      ],
+      "Episode100": {
+        "episodeId": 13,
+        "mazeIndex": 1,
+        "outcome": "escaped",
+        "elapsedSeconds": 10.0,
+        "captures": 1,
+        "behavior": {
+          "traveledPixels": 971.333333333338,
+          "stationarySteps": 0,
+          "reversals": 10,
+          "captureFreeSteps": 0
+        },
+        "firstCaptureSeconds": 2.6,
+        "firstLifeSeconds": 2.6,
+        "afterFirstCaptureSeconds": 7.3999999999999995,
+        "longerJunctionChoices": 0,
+        "junctionEvents": []
+      },
+      "Episode300": {
+        "episodeId": 13,
+        "mazeIndex": 1,
+        "outcome": "escaped",
+        "elapsedSeconds": 34.333333333333336,
+        "captures": 1,
+        "behavior": {
+          "traveledPixels": 3139.3333333333644,
+          "stationarySteps": 0,
+          "reversals": 190,
+          "captureFreeSteps": 0
+        },
+        "firstCaptureSeconds": 20.6,
+        "firstLifeSeconds": 20.6,
+        "afterFirstCaptureSeconds": 13.733333333333333,
+        "longerJunctionChoices": 1,
+        "junctionEvents": [
+          {
+            "seconds": 0.4,
+            "position": [
+              176,
+              416
+            ],
+            "chosen": "LEFT",
+            "shortest": "UP",
+            "extraRoutePixels": 64.0,
+            "shortestNextNode": [
+              176,
+              368
+            ],
+            "closestGhostToShorterSegment": "inky",
+            "ghostPosition": [
+              190.66666666666669,
+              272.0
+            ],
+            "ghostTarget": [
+              216.0,
+              272
+            ],
+            "distanceToShorterSegmentPixels": 97.11390791802744
+          }
+        ]
+      }
+    },
+    "23": {
+      "selection": [
+        "largestFirstLifeRegression"
+      ],
+      "Episode100": {
+        "episodeId": 23,
+        "mazeIndex": 1,
+        "outcome": "escaped",
+        "elapsedSeconds": 7.3,
+        "captures": 0,
+        "behavior": {
+          "traveledPixels": 710.0000000000016,
+          "stationarySteps": 0,
+          "reversals": 2,
+          "captureFreeSteps": 0
+        },
+        "firstCaptureSeconds": null,
+        "firstLifeSeconds": 7.3,
+        "afterFirstCaptureSeconds": 0.0,
+        "longerJunctionChoices": 3,
+        "junctionEvents": [
+          {
+            "seconds": 1.1,
+            "position": [
+              176,
+              368
+            ],
+            "chosen": "LEFT",
+            "shortest": "UP",
+            "extraRoutePixels": 96.0,
+            "shortestNextNode": [
+              176,
+              320
+            ],
+            "closestGhostToShorterSegment": "inky",
+            "ghostPosition": [
+              184.0,
+              262.00000000000006
+            ],
+            "ghostTarget": [
+              184.0,
+              256
+            ],
+            "distanceToShorterSegmentPixels": 58.54912467321773
+          },
+          {
+            "seconds": 2.7333333333333334,
+            "position": [
+              96,
+              288
+            ],
+            "chosen": "UP",
+            "shortest": "RIGHT",
+            "extraRoutePixels": 64.0,
+            "shortestNextNode": [
+              144,
+              288
+            ],
+            "closestGhostToShorterSegment": "clyde",
+            "ghostPosition": [
+              144.0,
+              240.6666666666667
+            ],
+            "ghostTarget": [
+              144,
+              288
+            ],
+            "distanceToShorterSegmentPixels": 47.333333333333286
+          },
+          {
+            "seconds": 3.9,
+            "position": [
+              64,
+              208
+            ],
+            "chosen": "LEFT",
+            "shortest": "UP",
+            "extraRoutePixels": 96.0,
+            "shortestNextNode": [
+              64,
+              160
+            ],
+            "closestGhostToShorterSegment": "inky",
+            "ghostPosition": [
+              144.0,
+              257.3333333333334
+            ],
+            "ghostTarget": [
+              144,
+              288
+            ],
+            "distanceToShorterSegmentPixels": 93.98817892574463
+          }
+        ]
+      },
+      "Episode300": {
+        "episodeId": 23,
+        "mazeIndex": 1,
+        "outcome": "escaped",
+        "elapsedSeconds": 17.7,
+        "captures": 2,
+        "behavior": {
+          "traveledPixels": 1689.9999999999911,
+          "stationarySteps": 0,
+          "reversals": 43,
+          "captureFreeSteps": 0
+        },
+        "firstCaptureSeconds": 3.2666666666666666,
+        "firstLifeSeconds": 3.2666666666666666,
+        "afterFirstCaptureSeconds": 14.433333333333334,
+        "longerJunctionChoices": 2,
+        "junctionEvents": [
+          {
+            "seconds": 0.9,
+            "position": [
+              176,
+              368
+            ],
+            "chosen": "LEFT",
+            "shortest": "UP",
+            "extraRoutePixels": 96.0,
+            "shortestNextNode": [
+              176,
+              320
+            ],
+            "closestGhostToShorterSegment": "inky",
+            "ghostPosition": [
+              184.0,
+              262.66666666666663
+            ],
+            "ghostTarget": [
+              184.0,
+              272
+            ],
+            "distanceToShorterSegmentPixels": 57.888782256246465
+          },
+          {
+            "seconds": 2.533333333333333,
+            "position": [
+              96,
+              288
+            ],
+            "chosen": "UP",
+            "shortest": "RIGHT",
+            "extraRoutePixels": 64.0,
+            "shortestNextNode": [
+              144,
+              288
+            ],
+            "closestGhostToShorterSegment": "pinky",
+            "ghostPosition": [
+              96.0,
+              274.66666666666674
+            ],
+            "ghostTarget": [
+              96,
+              256
+            ],
+            "distanceToShorterSegmentPixels": 13.333333333333258
+          }
+        ]
+      }
+    },
+    "4": {
+      "selection": [
+        "largestMatchedCaptureFreeDelayGain"
+      ],
+      "Episode100": {
+        "episodeId": 4,
+        "mazeIndex": 0,
+        "outcome": "escaped",
+        "elapsedSeconds": 5.933333333333334,
+        "captures": 0,
+        "behavior": {
+          "traveledPixels": 577.9999999999998,
+          "stationarySteps": 0,
+          "reversals": 0,
+          "captureFreeSteps": 0
+        },
+        "firstCaptureSeconds": null,
+        "firstLifeSeconds": 5.933333333333334,
+        "afterFirstCaptureSeconds": 0.0,
+        "longerJunctionChoices": 1,
+        "junctionEvents": [
+          {
+            "seconds": 0.26666666666666666,
+            "position": [
+              192,
+              416
+            ],
+            "chosen": "LEFT",
+            "shortest": "RIGHT",
+            "extraRoutePixels": 48.0,
+            "shortestNextNode": [
+              240,
+              416
+            ],
+            "closestGhostToShorterSegment": "clyde",
+            "ghostPosition": [
+              248.0,
+              278.00000000000006
+            ],
+            "ghostTarget": [
+              248.0,
+              272
+            ],
+            "distanceToShorterSegmentPixels": 138.23168956501974
+          }
+        ]
+      },
+      "Episode300": {
+        "episodeId": 4,
+        "mazeIndex": 0,
+        "outcome": "escaped",
+        "elapsedSeconds": 8.933333333333334,
+        "captures": 0,
+        "behavior": {
+          "traveledPixels": 878.0000000000032,
+          "stationarySteps": 0,
+          "reversals": 6,
+          "captureFreeSteps": 0
+        },
+        "firstCaptureSeconds": null,
+        "firstLifeSeconds": 8.933333333333334,
+        "afterFirstCaptureSeconds": 0.0,
+        "longerJunctionChoices": 2,
+        "junctionEvents": [
+          {
+            "seconds": 0.26666666666666666,
+            "position": [
+              192,
+              416
+            ],
+            "chosen": "LEFT",
+            "shortest": "RIGHT",
+            "extraRoutePixels": 48.0,
+            "shortestNextNode": [
+              240,
+              416
+            ],
+            "closestGhostToShorterSegment": "inky",
+            "ghostPosition": [
+              184.0,
+              265.99999999999994
+            ],
+            "ghostTarget": [
+              184.0,
+              272
+            ],
+            "distanceToShorterSegmentPixels": 150.21318184500325
+          },
+          {
+            "seconds": 5.666666666666667,
+            "position": [
+              96,
+              64
+            ],
+            "chosen": "LEFT",
+            "shortest": "RIGHT",
+            "extraRoutePixels": 160.0,
+            "shortestNextNode": [
+              192,
+              64
+            ],
+            "closestGhostToShorterSegment": "pinky",
+            "ghostPosition": [
+              242.66666666666708,
+              64.0
+            ],
+            "ghostTarget": [
+              240,
+              64
+            ],
+            "distanceToShorterSegmentPixels": 50.66666666666708
+          }
+        ]
+      }
+    }
+  }
+}

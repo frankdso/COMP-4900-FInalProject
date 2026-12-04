@@ -1,0 +1,319 @@
+{
+  "approvalSha256": "d34953f8301f1079532c5792bea912c24ea26a57b9fe13c340baf0927f566e6b",
+  "sourceSha256": "e0486996fa7ae638fda0e7eeb28b3e80b6f3b6ffaf742e2ec3dbbfb3865c528a",
+  "primarySeeds": [
+    "31003",
+    "31004"
+  ],
+  "secondarySeed": "31002",
+  "cases": [
+    {
+      "episodeId": 0,
+      "mazeIndex": 0,
+      "environmentSeed": 664000001,
+      "ghostSeed": 665000000,
+      "exitColumns": [
+        6,
+        15
+      ]
+    },
+    {
+      "episodeId": 1,
+      "mazeIndex": 1,
+      "environmentSeed": 664000001,
+      "ghostSeed": 665000001,
+      "exitColumns": [
+        6,
+        18
+      ]
+    },
+    {
+      "episodeId": 2,
+      "mazeIndex": 0,
+      "environmentSeed": 664000000,
+      "ghostSeed": 665000002,
+      "exitColumns": [
+        6,
+        21
+      ]
+    },
+    {
+      "episodeId": 3,
+      "mazeIndex": 1,
+      "environmentSeed": 664000012,
+      "ghostSeed": 665000003,
+      "exitColumns": [
+        6,
+        21
+      ]
+    },
+    {
+      "episodeId": 4,
+      "mazeIndex": 0,
+      "environmentSeed": 664000003,
+      "ghostSeed": 665000004,
+      "exitColumns": [
+        12,
+        21
+      ]
+    },
+    {
+      "episodeId": 5,
+      "mazeIndex": 1,
+      "environmentSeed": 664000002,
+      "ghostSeed": 665000005,
+      "exitColumns": [
+        9,
+        18
+      ]
+    },
+    {
+      "episodeId": 6,
+      "mazeIndex": 0,
+      "environmentSeed": 664000012,
+      "ghostSeed": 665000006,
+      "exitColumns": [
+        6,
+        15
+      ]
+    },
+    {
+      "episodeId": 7,
+      "mazeIndex": 1,
+      "environmentSeed": 664000000,
+      "ghostSeed": 665000007,
+      "exitColumns": [
+        9,
+        21
+      ]
+    },
+    {
+      "episodeId": 8,
+      "mazeIndex": 0,
+      "environmentSeed": 664000002,
+      "ghostSeed": 665000008,
+      "exitColumns": [
+        6,
+        21
+      ]
+    },
+    {
+      "episodeId": 9,
+      "mazeIndex": 1,
+      "environmentSeed": 664000005,
+      "ghostSeed": 665000009,
+      "exitColumns": [
+        6,
+        18
+      ]
+    },
+    {
+      "episodeId": 10,
+      "mazeIndex": 0,
+      "environmentSeed": 664000005,
+      "ghostSeed": 665000010,
+      "exitColumns": [
+        12,
+        21
+      ]
+    },
+    {
+      "episodeId": 11,
+      "mazeIndex": 1,
+      "environmentSeed": 664000013,
+      "ghostSeed": 665000011,
+      "exitColumns": [
+        6,
+        21
+      ]
+    },
+    {
+      "episodeId": 12,
+      "mazeIndex": 0,
+      "environmentSeed": 664000016,
+      "ghostSeed": 665000012,
+      "exitColumns": [
+        6,
+        15
+      ]
+    },
+    {
+      "episodeId": 13,
+      "mazeIndex": 1,
+      "environmentSeed": 664000004,
+      "ghostSeed": 665000013,
+      "exitColumns": [
+        9,
+        18
+      ]
+    },
+    {
+      "episodeId": 14,
+      "mazeIndex": 0,
+      "environmentSeed": 664000004,
+      "ghostSeed": 665000014,
+      "exitColumns": [
+        6,
+        21
+      ]
+    },
+    {
+      "episodeId": 15,
+      "mazeIndex": 1,
+      "environmentSeed": 664000003,
+      "ghostSeed": 665000015,
+      "exitColumns": [
+        9,
+        21
+      ]
+    },
+    {
+      "episodeId": 16,
+      "mazeIndex": 0,
+      "environmentSeed": 664000007,
+      "ghostSeed": 665000016,
+      "exitColumns": [
+        12,
+        21
+      ]
+    },
+    {
+      "episodeId": 17,
+      "mazeIndex": 1,
+      "environmentSeed": 664000014,
+      "ghostSeed": 665000017,
+      "exitColumns": [
+        6,
+        18
+      ]
+    },
+    {
+      "episodeId": 18,
+      "mazeIndex": 0,
+      "environmentSeed": 664000021,
+      "ghostSeed": 665000018,
+      "exitColumns": [
+        6,
+        15
+      ]
+    },
+    {
+      "episodeId": 19,
+      "mazeIndex": 1,
+      "environmentSeed": 664000016,
+      "ghostSeed": 665000019,
+      "exitColumns": [
+        6,
+        21
+      ]
+    },
+    {
+      "episodeId": 20,
+      "mazeIndex": 0,
+      "environmentSeed": 664000006,
+      "ghostSeed": 665000020,
+      "exitColumns": [
+        6,
+        21
+      ]
+    },
+    {
+      "episodeId": 21,
+      "mazeIndex": 1,
+      "environmentSeed": 664000006,
+      "ghostSeed": 665000021,
+      "exitColumns": [
+        9,
+        18
+      ]
+    },
+    {
+      "episodeId": 22,
+      "mazeIndex": 0,
+      "environmentSeed": 664000008,
+      "ghostSeed": 665000022,
+      "exitColumns": [
+        12,
+        21
+      ]
+    },
+    {
+      "episodeId": 23,
+      "mazeIndex": 1,
+      "environmentSeed": 664000007,
+      "ghostSeed": 665000023,
+      "exitColumns": [
+        9,
+        21
+      ]
+    },
+    {
+      "episodeId": 24,
+      "mazeIndex": 1,
+      "environmentSeed": 664000018,
+      "ghostSeed": 665000025,
+      "exitColumns": [
+        6,
+        18
+      ]
+    },
+    {
+      "episodeId": 25,
+      "mazeIndex": 1,
+      "environmentSeed": 664000023,
+      "ghostSeed": 665000027,
+      "exitColumns": [
+        6,
+        21
+      ]
+    },
+    {
+      "episodeId": 26,
+      "mazeIndex": 1,
+      "environmentSeed": 664000017,
+      "ghostSeed": 665000029,
+      "exitColumns": [
+        9,
+        18
+      ]
+    },
+    {
+      "episodeId": 27,
+      "mazeIndex": 1,
+      "environmentSeed": 664000008,
+      "ghostSeed": 665000031,
+      "exitColumns": [
+        9,
+        21
+      ]
+    }
+  ],
+  "ghosts": {
+    "31003": {
+      "path": "Pivot/Runs/ValidationG/Stronger/G31003.json",
+      "sha256": "c0b50ce0496ea54261726b52d29fa7e41a42e4260e071d8626eab61614e803c9"
+    },
+    "31004": {
+      "path": "Pivot/Runs/ValidationG/Stronger/G31004.json",
+      "sha256": "7f721371059fbfc715f1ccd8e6275086204ed21bd1dcbb8ad9e7507f89a99e16"
+    },
+    "31002": {
+      "path": "Pivot/Runs/ValidationG/First/G31002.json",
+      "sha256": "8642f54285ca3417fca2ba8f7771ad97dd5d748ebbbd791c67a3b4af31368df4"
+    }
+  },
+  "pacmen": {
+    "P0": {
+      "path": "Artifacts/PacmanTimeRuns/PilotV3Seed21000/FinalPacman.pt",
+      "sha256": "b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548"
+    },
+    "P1": {
+      "path": "Pivot/Runs/P1ExtraPractice23002/Saved/Frame100000.pt",
+      "sha256": "fb80d0a11f7c162a010d99995cdc87d5165643a8b45ff57c85a114f8caa53026"
+    },
+    "P1-Control": {
+      "path": "Pivot/Runs/P1ControlExtraPractice23002/Saved/Frame100000.pt",
+      "sha256": "eec175a46a6753fabcee10a37d12329a09e96079d79c5ccb9e3bf9c063f2e7df"
+    }
+  }
+}

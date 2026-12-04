@@ -1,0 +1,509 @@
+COMP 4900 PAC-MAN MARL — COMPLETE CAMPUS AGENT HANDOFF
+Prepared 13 October 2026. This document is intended to work WITHOUT chat history.
+
+MESSAGE TO THE NEW AGENT
+Read this entire document, then read the repository's AGENTS.md and relevant files.
+Explain your understanding of the objective, evidence, limitations and next steps.
+Do not launch extensive training, change rewards/rules, or push changes merely
+because a possible next step is mentioned here. Follow the student's current request.
+This document records prior work and decisions; it is not blanket authorization.
+
+1. WHAT WE ARE BUILDING, STARTING FROM THE BASICS
+
+This is a university research project exploring cooperative multi-agent
+reinforcement learning (MARL) using a modified Pac-Man game.
+
+Pac-Man tries to escape through either of two exits. Four ghosts form a team.
+The research goal is to teach the ghosts to DELAY escape while deliberately
+keeping Pac-Man alive. Occasional collisions/captures are acceptable, but killing
+all its lives is undesirable. We want blocking, detours and coordinated coverage,
+not just conventional Pac-Man pursuit or maximizing kills.
+
+Pac-Man's agreed priority: escape while preserving lives, then minimize time.
+There is a separate newer experiment whose reward permits sacrificing spare
+lives to escape faster. That objective is NOT the same as the agreed priority.
+Do not quietly collapse these objectives into one.
+
+The student is relatively new to RL/MARL. Explain both what the code does and
+why the experiment means something. Use concrete examples and plain language.
+Do not stop after every small implementation step when a larger task is authorized.
+
+Immediate deadline: Wednesday, 14 October 2026. The student wants a defensible
+baseline model and solid evidence explaining why it is a good reference, before
+adding further MARL ideas or investing in extensive additional training.
+
+2. REPOSITORY AND MACHINE CONTEXT
+
+GitHub: https://github.com/frankdso/COMP-4900-FInalProject
+Branch at handoff: main
+Latest local/GitHub commit checked: b64c3e5
+Clone location on the home Windows machine:
+C:\Users\petle\OneDrive\Desktop\Desktop\Carleton\FALL 2026\COMP 4900 MARL\COMP-4900-FInalProject
+Use the actual campus clone path instead of hard-coding this home path.
+
+Important commits:
+52215e7 — two-exit environment, ghost learning/communication, models and results.
+47c936c — restore classic Pac-Man sprite appearance.
+4510ee9 — teammate's independent time-objective Pac-Man Deep RL implementation.
+b64c3e5 — publishes three final Pac-Man time models and detailed held-out reports.
+
+At handoff, these HOME-machine audit files are UNTRACKED and NOT on GitHub:
+Tools/AuditPacmanBaseline.py
+Docs/BaselineAudit20261012.txt
+Docs/BaselineReadiness20261011.txt
+Artifacts/BaselineAudit20261012/
+Artifacts/BaselineReadiness20261011/
+The campus companion ZIP contains the relevant audit files. This handoff itself
+contains the key findings, so it remains useful if only this document is transferred.
+Do not assume a fresh clone contains uncommitted audit code/results.
+
+brain.MD / BRAIN.md records local session context and is Git-ignored. It will
+usually be absent from a new clone. AGENTS.md says to read it if it exists;
+absence is expected. Historical notes can contain obsolete intermediate statuses.
+This document's completed 12 October audit supersedes older 'pending models' notes.
+
+3. CURRENT RESEARCH GAME RULES
+
+- Two mazes: mazeIndex 0 is blue; mazeIndex 1 is red.
+- Two exit gaps at the top of the maze; no pellets, power pellets or fruit now.
+- Seven supported maze/exit-pair combinations across both layouts.
+- Exits are seeded/randomized between rounds. They remain FIXED within a round,
+  including life-loss respawns. They do not move periodically during play.
+- Five Pac-Man lives. Normal collisions cost a life. Last-life loss ends the round.
+- Timer continues across instantaneous research respawns; resets do not erase time.
+- Episodes terminate on escape, life exhaustion or a configured time horizon.
+- Research movement is 100 pixels/second for both sides at 30 simulation steps/s.
+- Pac-Man may reverse. Ghosts cannot freely stop or voluntarily reverse; legal
+  masks and timed mode reversals are enforced by the environment.
+- Existing side tunnels wrap across the map for BOTH Pac-Man and ghosts. They are
+  designated portal connections, not permission to walk through arbitrary walls.
+- Blue maze has one tunnel pair; tutorial red maze has two. The red layout and
+  equal speeds are intentional research simplifications, not exact arcade fidelity.
+- A tunnel wrap is not an escape; only reaching a designated exit wins.
+- Full-state observations explicitly permit positions and motion information.
+
+IMPORTANT: Game/ is the original visual/code foundation. Its keyboard demo is
+an older single-exit demo. Source/Environment/ is the authoritative two-exit
+research environment. Do not evaluate the keyboard demo as though it were the
+current learning environment. Use the research Tools modules.
+
+Classic-mechanics reference: Pac-Man Dossier, https://pacman.holenet.info/
+When changing classic movement/modes/tunnels, consult it and document deliberate
+research deviations. Do not reimplement mechanics casually from memory.
+
+4. RL/MARL THEORY IN THIS PROJECT
+
+Environment: the game rules and state transitions. Agents cannot rewrite them.
+Observation: the permitted information a policy receives.
+Action: a proposed legal movement direction; the environment executes it.
+Policy: the decision-making rule or neural network used to choose an action.
+Reward: a number defining what learning tries to achieve.
+Episode: one complete round ending in escape, failure or timeout.
+Training: collect experiences and update network parameters.
+Evaluation: freeze parameters and measure saved policies on declared cases.
+Checkpoint: saved trained parameters. Source code alone does not include learning.
+
+The ghosts cooperate and share a team objective. Pac-Man opposes their delay
+objective, but this is not a simple zero-sum game: both sides have life/failure
+constraints and different scores. Do not claim exact zero-sum properties.
+
+Current ghost neural method: demonstration-assisted shared movement/message
+actors, a centralized critic, and joint PPO updates. PPO limits update size using
+clipped probability ratios; the critic estimates returns to help train the actor.
+All ghosts share actor parameters, with identity/state features distinguishing them.
+They communicate fixed semantic intents: exit A, exit B, or none, every 15 steps.
+A rule-based exit-reservation teacher supplies demonstrations before RL refinement.
+
+Do not call this emergent language, exact MAPPO, RIAL/DIAL, or private-observation
+CTDE. Actors currently see full state. The central critic exists, but full-state
+execution and joint likelihood updates must be described accurately.
+The rule-coordinated teacher is explicitly a HANDWRITTEN baseline, not MARL.
+
+Double DQN Pac-Man: an online network selects a legal next action and a separate
+frozen target network estimates its value. Replay stores experience for learning.
+The newer learner uses returns spanning up to 32 decisions to propagate delayed
+consequences faster. Off-policy multi-step returns have bias/variance tradeoffs;
+it is not full Rainbow and has no prioritized transition replay/distributional head.
+
+5. MODELS: WHICH IS WHICH?
+
+A. Heuristic Pac-Man
+Source/Policies/HeuristicPacmanPolicy.py
+Fixed route/risk planning, no neural training. Useful simple reference.
+
+B. Junction Double DQN
+Source/Policies/DQNPacmanPolicy.py
+Artifacts/PacmanDQNJunction/FinalPacman.pt
+Learned node/junction choices with fixed reactive corridor control.
+29 candidate features; 64/64 tanh network.
+Training: 100 demonstrations, 1500 RL episodes, 1500 warm-start updates.
+It escaped all 300 original qualification rounds but FAILED the solo speed gate:
+mean 11.473 seconds versus required <=6 seconds. Preserve this failed result.
+
+C. Planning-assisted Double DQN — CURRENT STRONGEST REFERENCE
+Source/Policies/PlanningDQNPacmanPolicy.py
+Artifacts/PlanningPacman/FinalPacman.pt
+Same trained junction weights, with fixed planning when ghosts are disabled or
+none is within 96 pixels; learned junction choices near ghosts, fixed corridor
+avoidance. Explicit HYBRID, not pure RL and not proven optimal.
+Original fresh qualification: all 300 rounds escaped; all six gates passed.
+Solo 4.943 seconds; random 6.952 seconds / 0.23 captures; pursuit 5.751 seconds / 0 captures.
+This is the frozen Pac-Man opponent used to train communicating ghosts.
+
+D. NEW TEAMMATE TIME-OBJECTIVE LEARNERS
+Source/Policies/PacmanTimePolicy.py
+Source/Networks/PacmanTimeNetwork.py
+Artifacts/PacmanTimeRuns/PilotV3Seed21000/FinalPacman.pt
+Artifacts/PacmanTimeRuns/PilotV3Seed21001/FinalPacman.pt
+Artifacts/PacmanTimeRuns/PilotV3Seed21002/FinalPacman.pt
+All movement choices learned, including corridor reversals. No planner override.
+100 engineered candidate features; 128/128 ReLU network; three-frame decision
+interval interrupted at node arrival, changed legal actions or life loss.
+Three prescribed seeds: 500 RL rounds EACH, 72 demonstrations, 2500 warm-start
+updates. Training mixes solo, random, pursuit, rule-coordinated, and both fixed
+communicating ghost teams. Difficult training seeds can be replayed as a curriculum.
+Successful-only imitation decreases to zero halfway through RL; successful demo
+transitions remain in replay. Ghost weights do not learn during this training.
+
+NEW REWARD: successful total return is negative escape seconds; no extra penalty
+for losing a spare life. Failure is negative twice the horizon (e.g. -240 at 120s).
+It therefore prefers a 10-second escape losing two lives over a 15-second
+capture-free escape. This differs from the student's life-preservation priority.
+Potential shaping telescopes at gamma=1 with zero terminal potential; it does not
+change the declared objective. It is not an oracle of optimal future movement.
+
+E. COMMUNICATING GHOST MODELS
+Artifacts/CommunicatingGhosts/Seed12000/Communication/FinalGhosts.pt
+Artifacts/CommunicatingGhosts/Seed12001/Communication/FinalGhosts.pt
+Separately trained silent controls:
+Artifacts/CommunicatingGhosts/Seed12000/NoCommunication/FinalGhosts.pt
+Artifacts/CommunicatingGhosts/Seed12001/NoCommunication/FinalGhosts.pt
+Four models each trained for 1000 RL rounds, plus 20 demonstration rounds and
+500 warm-start updates. These weights are retained as references/stress opponents.
+
+New neural ghost reward: accumulate elapsed delay, subtract 2 seconds per capture,
+forfeit elapsed delay on last-life kill. Old linear-model reward defaults remain
+unchanged for compatibility. Do not silently compare differently scored experiments.
+Occasional captures are possible; penalties do not prove intentional mercy.
+
+6. COMPLETED GHOST MILESTONE (HISTORICAL, NOT NEW PAC-MAN AUDIT)
+
+4000 ghost training rounds, 2000 held-out evaluation rounds, plus 600 matched
+solo/random/pursuit reference rounds. Two training seeds, with communicating and
+separately trained silent models. Normal/muted/shuffled message interventions.
+Versus trained silent teams, penalized delay gain was 1.067 seconds for seed12000
+(episode bootstrap95% -0.244 to 2.351) and 7.627 seconds for seed12001 (5.672 to 9.531).
+These intervals describe rounds for fixed models, not many independent training runs.
+Normal communicating teams exhausted all lives in 24/400 rounds; silent teams 2/400.
+Useful communication-dependent blocking exists, but reliable keep-alive behavior
+and broad training robustness are unfinished. Only two training seeds were used.
+
+Selected clean example: maze1, reset120027, ghost1120039:
+normal communication 20.267s, muted 6.133s, separately trained silent 11.233s,
+solo 4.500s. All capture-free. Selected illustrative success, not average evidence.
+Learned tunnel interception is NOT established just because policies use tunnels.
+
+7. NEWEST INDEPENDENT PAC-MAN AUDIT — MOST IMPORTANT CURRENT EVIDENCE
+
+Completed 12 October 2026 on Windows, after teammate uploaded actual weights.
+10,080 FRESH matched frozen-policy rounds:
+6 Pac-Man policies x 6 opponents x 280 cases. 1680 rounds per Pac-Man policy.
+Suite seed92011000; 120-second horizon; two known mazes and all seven exit pairs.
+140 cases per maze. Three blue exit pairs get46-47 cases; four red pairs get35 each.
+Eight spawned CPU workers; evaluation took14.642 minutes on the home machine.
+No training, reward changes or environment changes. No best-seed selection.
+
+policy       escapes/1680  capture-free  captures/round  last-life failures  timeouts
+heuristic    1497          1181          0.898           183                 0
+junction     1589          1292          0.557            91                 0
+planning     1640          1333          0.463            40                 0
+time21000    1615          1055          0.783            65                 0
+time21001    1614          1063          0.901            64                 2
+time21002    1499          1029          1.108           181                 0
+
+Planning escape rate97.62%; new models96.13%,96.07%,89.23%.
+Planning capture-free rate79.35%; new models62.80%,63.27%,61.25%.
+
+ESCAPES OUT OF280 FOR EACH OPPONENT
+opponent             heuristic junction planning time21000 time21001 time21002
+solo                 280       280      280      280       280       280
+random               266       280      280      272       277       271
+pursuit              280       280      280      280       280       280
+rule-coordinated     245       245      280      280       280       210
+communicating12000   230       243      258      260       242       241
+communicating12001   196       261      262      243       255       217
+
+Planning escaped1120/1120 across solo/random/pursuit/coordinated, but failed40/560
+against communicating ghosts (7.14%). It is a useful reference, not universally safe.
+New21000 beat planning slightly on one communicating opponent's escape count,
+but lost more escapes elsewhere and more lives overall. No new model is an
+across-opponent replacement under the measured reliability/life-preservation priorities.
+
+Mean standardized ALL-case time score (less negative is better):
+heuristic -33.558; junction -24.008; planning -16.507;
+time21000 -21.177; time21001 -22.361; time21002 -36.203.
+New models sometimes take longer AND lose more lives; objective mismatch alone
+does not explain their regressions. They are worse overall even on this time score.
+
+VERIFICATION
+- All78 automated tests passed on Windows.
+- Independent parallel-run smoke test passed.
+- Model hashes match uploaded reports; model weights finite; configs match plans.
+- 18 sampled published held-out cases reproduced exact outcomes/captures/steps/time
+  on Windows. Do not claim universal cross-platform bitwise determinism.
+- 52 raw source-hash differences per teammate training plan were fully explained
+  by CRLF/LF line endings; no unexplained source difference remained.
+- Audit source and seven model-file hashes remained unchanged during execution.
+- 18 selected paired trace replays plus6 supplemental replays were executed;
+  selection categories overlap, so some trajectories were repeated.
+- Representative rendered PNGs from all three new seeds were visually inspected.
+
+CONCRETE DIAGNOSTIC FINDINGS
+- New21002 against rule-coordinated ghosts: red pairs[6,18] and[6,21] each failed
+  35/35 with all five lives lost. These are TWO repeated deterministic placement
+  weaknesses, not70 independent failure modes.
+- New21001 against pursuit: red pair[6,21] escaped35/35 but lost FOUR lives each
+  round. Planning preserved lives. Escape rate alone hides the weakness.
+- New21001 random timeout: maze1/reset92011082/ghost93011155; lost4 lives and
+  waited35.8 seconds at nodes within120 seconds. Planning escaped capture-free in5.9s.
+- Selected21000 slow escape:63.633s/4 captures; matched planning20.600s/1 capture.
+- Selected21002 slow escape:69s/4 captures; matched planning11.833s/0 captures.
+- In one selected21002 failure, planning also died. The reference has real weaknesses.
+- Captures do not prove deliberate optimal sacrifice; tunnel use does not prove
+  learned landing-side interception. Those need explicit counterfactual experiments.
+
+LIMITATIONS THAT MUST APPEAR IN ANY COURSE REPORT
+Only two known mazes and known opponents. Unseen seeds are not unseen layouts.
+Deterministic opponents repeat trajectories for the same placement. More seeds
+alone do not create independent difficulty. Report by maze/exit pair, not just totals.
+Pooled success includes easy contact-disabled solo cases; examine each opponent.
+Successful timing excludes failed cases. Report lost escapes, captures and timeouts.
+Conditional equal-capture timing is useful but does not remove selection bias.
+Three newer training seeds are not thousands of independent trained agents.
+Episode bootstrap intervals do not establish training-seed robustness.
+Models differ in training budgets, features, objectives and planner assistance.
+This is an operational opponent comparison, not a controlled algorithm superiority claim.
+Full-state engineered observations; no claim about learning from raw game pixels.
+Pursuit policy is not complete original-arcade four-personality Ghost AI.
+BehaviorMetrics reversal counts are proposals, not necessarily completed reversals.
+runTimeEpisode leaves captureFreeSteps at0; audit intentionally does not analyze it.
+No agreed absolute numerical baseline-readiness threshold has been invented.
+
+8. BASELINE RECOMMENDATION AND WHAT REMAINS TO DO
+
+Recommendation: freeze planning-assisted Pac-Man as the CURRENT reference,
+with random/pursuit/rule-coordinated ghost baselines and two communicating teams
+as named stress tests. Label it a HYBRID and document its40 stress-test failures.
+Do not promote a new pure learner merely because it is newer.
+
+A defensible baseline does not have to be optimal. It must have:
+clear objective; fixed checkpoint/version/rules; reproducible measurements;
+appropriate comparisons; measurable competence; and explicit limitations.
+The current evidence supports a useful hybrid reference, not absolute optimality
+or reliable superiority of the latest purely neural Pac-Man.
+
+Next steps toward Wednesday:
+1. Confirm whether the course requires purely learned Pac-Man or permits a hybrid
+   reference. Do not invent the course requirement; ask the student if necessary.
+2. Write/finalize a baseline specification using existing evidence, model hashes,
+   game rules, per-opponent results, life-preservation weaknesses and limitations.
+3. If developing the pure learner, first agree reward priority. The currently
+   sacrifice-permitting experiment does not implement preserve-lives-first.
+4. Diagnose development/training failures: repeated risky corridors, waiting,
+   reversals, bad value estimates, deterministic placement traps and tunnel choices.
+   Do not assume 'more episodes' alone fixes them.
+5. Keep ghost models frozen while improving Pac-Man. Preserve old models/reports
+   and use new versioned outputs; do not overwrite or quietly weaken acceptance gates.
+6. Use fresh reserved evaluation cases after any tuning. Suite90000000 and this
+   audit's92011000 have already been consumed. Do not tune on them then report them
+   as untouched tests. Reproduction is fine if clearly labelled reproduction.
+7. Retest the SAME frozen ghosts against improved Pac-Man to separate who improved.
+8. Later improve ghost life-preserving delay and replicate over more training seeds.
+   Adaptive opponent training/self-play, fog-of-war, new mechanics or more algorithms
+   are not automatically authorized by this handoff.
+
+9. FILES TO READ, IN ORDER
+
+AGENTS.md — binding repository instructions, naming, architecture and portability.
+README.md — installation and available tools; some sections describe older demos.
+Docs/EnvironmentSpecification.md and Docs/MazeSpecification.md — authoritative local rules.
+Docs/CommunicationMilestone.md — completed ghost results; latest section matters most.
+Docs/PacmanTimeLearning.md — new learner, changed objective, failed pilots, qualification.
+Docs/CourseConcepts.md — mapping actual implementation to course RL/MARL topics.
+Docs/BaselineEvaluation.md — historical baseline criteria and earlier evaluations.
+Docs/PacmanDQNAssessment.md — external reference assessment, not adopted pretrained baseline.
+
+Environment:
+Source/Environment/EnvironmentConfig.py, PacmanEnvironment.py, GameState.py,
+MovementManager.py, ObservationManager.py, RewardManager.py.
+Policies:
+Source/Policies/HeuristicPacmanPolicy.py, DQNPacmanPolicy.py,
+PlanningDQNPacmanPolicy.py, PacmanTimePolicy.py.
+Latest Pac-Man learning:
+Source/Environment/PacmanTimeFeatures.py and PacmanTimeRewards.py;
+Source/Networks/PacmanTimeNetwork.py;
+Source/Training/PacmanTimeTrainer.py and PacmanTimeReturns.py;
+Source/Evaluation/PacmanTimeEvaluation.py and PacmanTimeQualification.py.
+Ghost learning:
+Source/Communication/MessageBus.py and GhostFeatures.py;
+Source/Policies/CommunicatingGhostTeam.py and CoordinatedGhostTeam.py;
+Source/Training/CommunicationPPOTrainer.py;
+Source/Environment/GhostLearningRewards.py.
+Evaluation/tooling:
+Source/Evaluation/BaselineEvaluation.py and BehaviorMetrics.py;
+Tools/EvaluatePacmanTime.py, ReplayPacmanTime.py, TrainPacmanTime.py,
+PreservePacmanTimeBaselines.py, SummarizePacmanTime.py;
+Tools/ReplayCommunicatingGhosts.py and InspectCommunicationBlocking.py.
+Tests: Tests/TestPacmanTime.py, TestPacmanDQN.py, TestCommunication.py,
+TestPacmanEnvironment.py, TestRewardManager.py, TestExitRound.py.
+
+COMMITTED evidence in a fresh GitHub clone:
+Artifacts/PlanningPacman/Report.json
+Artifacts/CommunicatingGhosts/Report.json and Summary.csv
+Artifacts/PacmanTimeBaseline/HeldOutV3.json and PreservedHashes.json
+Artifacts/PacmanTimeRuns/PilotV3Seed21000/Plan.json and HeldOut.json
+Equivalent21001/21002 directories and all three FinalPacman.pt files
+Artifacts/PacmanTimeRuns/V3Qualification.json and V3Qualification.md
+Docs/PacmanSuccessfulCases.html — embedded selected replay gallery, not average evidence.
+
+HOME AUDIT / COMPANION ZIP evidence:
+Docs/BaselineAudit20261012.txt — readable complete report.
+Artifacts/BaselineAudit20261012/Report.json — all10080 individual rounds,
+  maze/exit breakdowns, distributions and paired comparisons/intervals.
+Summary.csv and Report.html — accessible tables.
+Plan.json — exact cases, hashes, runtime, protocol.
+PublishedArtifactAudit.json, PublishedReplayVerification.json, Verification.json,
+FrozenInferenceCheck.json, DiagnosticCases.json, SupplementalDiagnostics.json.
+EvaluationSource.zip — source snapshot used for evaluation.
+Tools/AuditPacmanBaseline.py — portable eight-worker audit runner, not committed yet.
+Visual screenshots/large training states are not included in the campus evidence ZIP.
+
+10. CAMPUS SETUP: WINDOWS POWERSHELL
+
+Do not copy/share the home .venv. Create a fresh virtual environment on campus.
+Python3.11 and Git must be installed. Run from the repository root:
+
+git clone https://github.com/frankdso/COMP-4900-FInalProject.git
+Set-Location COMP-4900-FInalProject
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover -s Tests -p "Test*.py"
+
+If the py launcher is absent, use an installed Python3.11 executable with
+'python -m venv .venv'. Check its version first. Do not assume any Python is3.11.
+Using the explicit venv executable avoids PowerShell activation-policy problems.
+No administrative permission or GPU should be necessary for portable CPU use.
+
+macOS/Linux equivalent (requirements have platform-specific PyTorch markers):
+git clone https://github.com/frankdso/COMP-4900-FInalProject.git
+cd COMP-4900-FInalProject
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s Tests -p 'Test*.py'
+
+Dependencies: pygame2.6.1, numpy2.4.6, torch2.5.1 for Windows/Apple Silicon;
+torch2.2.2 for Intel macOS. Keep requirements.txt platform markers. CPU default.
+Home test runtime: Python3.11.7, torch2.5.1+cpu. Teammate trained/tested on macOS.
+This independent full audit ran on Windows. Backend speed varies by campus hardware.
+
+11. REPLAYS YOU CAN RUN WITHOUT SHELL VARIABLES
+
+Run from repo root. Close one replay before starting another.
+Planning Pac-Man versus communicating ghosts, 30.033s capture-free:
+.\.venv\Scripts\python.exe -m Tools.ReplayCommunicatingGhosts --ghosts "Artifacts/CommunicatingGhosts/Seed12000/Communication/FinalGhosts.pt" --maze 1 --seed 120017 --ghost-seed 1120015 --rounds 1 --wait
+
+Planning Pac-Man loses3 lives then escapes in35.2s:
+.\.venv\Scripts\python.exe -m Tools.ReplayCommunicatingGhosts --ghosts "Artifacts/CommunicatingGhosts/Seed12000/Communication/FinalGhosts.pt" --maze 1 --seed 120083 --ghost-seed 1120131 --rounds 1 --wait
+
+Selected communication-dependent blocking case:
+.\.venv\Scripts\python.exe -m Tools.ReplayCommunicatingGhosts --ghosts "Artifacts/CommunicatingGhosts/Seed12000/Communication/FinalGhosts.pt" --maze 1 --seed 120027 --ghost-seed 1120039 --rounds 1 --wait
+Same case with muted messages: append --mode silent.
+These commands use planning Pac-Man by default and wait for Space to start.
+Do NOT pass a PacmanTime checkpoint to this older replay loader; it is incompatible.
+
+New teammate model replay — use the correct separate tool:
+.\.venv\Scripts\python.exe -m Tools.ReplayPacmanTime --checkpoint "Artifacts/PacmanTimeRuns/PilotV3Seed21000/FinalPacman.pt" --opponent communicating12000 --seed 80000000 --case 0 --output "Artifacts/VisualTests/CampusTime21000Run1"
+This tool starts directly and has no --wait flag. Use a NEW output directory each
+time; it refuses overwrites. Set SDL dummy video/audio externally for headless mode.
+On Mac/Linux replace .\.venv\Scripts\python.exe with activated 'python'.
+Do not use an unset $ghostModel variable; earlier attempts failed for this reason.
+
+12. EVALUATION COMMANDS AND EVIDENCE TRANSFER
+
+To reproduce the complete independent audit, first extract the companion ZIP
+INTO the campus repo root so Tools/ and Artifacts/ paths retain their structure.
+Inspect existing paths first; do not overwrite local work or existing results.
+It includes the audit runner and results, not a whole Git repository or venv.
+
+Then, only if another run is requested (existing report already contains evidence):
+.\.venv\Scripts\python.exe -m Tools.AuditPacmanBaseline --episodes 280 --suite-seed 92011000 --workers 4 --output "Artifacts/CampusAuditReproduction"
+This is a REPRODUCTION on a consumed suite, not a new untouched qualification.
+Use4 workers or fewer if campus resources are limited. Output must not already exist.
+
+Without the ZIP, existing committed tools can evaluate saved models:
+.\.venv\Scripts\python.exe -m Tools.EvaluatePacmanTime --episodes 14 --suite-seed 95013000 --policies heuristic junction planning --output "Artifacts/CampusDevelopmentReferences.json"
+.\.venv\Scripts\python.exe -m Tools.EvaluatePacmanTime --episodes 14 --suite-seed 95013000 --policies learned --checkpoint "Artifacts/PacmanTimeRuns/PilotV3Seed21000/FinalPacman.pt" --baseline-report "Artifacts/CampusDevelopmentReferences.json" --output "Artifacts/CampusDevelopment21000.json"
+Repeat with21001/21002 if requested. These14-case commands are development checks,
+not final baseline qualification. They compare identical suites/horizons.
+The baseline-report cache is reused only for exactly matching cases/horizon.
+Choose fresh output names and preserve all model seeds/results.
+
+13. CHECKPOINT IDENTITY (SHA-256)
+
+Planning baseline:
+2d599cb5f1a4cb8ada417562d1a4a9ee3fcdaee25fd7a48a963d568a14954e2e
+Junction baseline:
+626444fb8522bf214d17dde27e1f26f208540664cc6a13897efd293c7b32e0a5
+Time21000:
+b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548
+Time21001:
+726dab13b148840c82c398108c59fe1c3d728e6f12f96cc1d6a7a4267b7d1afa
+Time21002:
+b9ede41d26d67394ab6e2743c0393d97dd2d894ada9d16d5d594262a6f219872
+Communicating ghost12000:
+bfb128eeb92f0164a289e942aed7b95f22561a4f81e0577bccade9a392ee3666
+Communicating ghost12001:
+75dc1cc9ad833073f3f255f65db375a65234cfa89d0496c13635de3bf57316f5
+
+Windows check:
+Get-FileHash "Artifacts/PlanningPacman/FinalPacman.pt" -Algorithm SHA256
+Mac check:
+shasum -a 256 Artifacts/PlanningPacman/FinalPacman.pt
+
+14. ENGINEERING AND RESEARCH RULES FOR THE NEW AGENT
+
+- Read AGENTS.md; user instructions take precedence over historical context.
+- PascalCase project Python files; camelCase functions/variables; typed interfaces.
+- Keep environment, policies/networks, training, evaluation and rendering separate.
+- Immutable public observations; no hidden-state shortcut or trainer position edits.
+- Legal actions and collision logic stay authoritative in environment subsystems.
+- All changes support Windows and macOS: pathlib, exact filename case, portable deps.
+- Headless training; simulation-time steps independent of rendering/wall-clock speed.
+- Explicit seeds and saved configs/source/checkpoint hashes; no silent overwrite.
+- Tests plus representative deterministic runtime/visual inspection for game changes.
+- Do not use training rounds as held-out evidence or cherry-pick a best checkpoint.
+- Do not claim pure RL, optimality, emergent communication or exact MAPPO incorrectly.
+- Preserve negative results. No gate weakening after seeing evaluation results.
+- Do not commit virtualenvs, caches, screenshots, large temporary training states,
+  secrets or unnecessary checkpoints. Final replay models and concise evidence matter.
+- Do not start alternative repos/environment rewrites just because old Pac-Man
+  tutorials or tychovdo/PacmanDQN are mentioned. Existing environment is the foundation.
+- Course PDFs were read previously; they are outside this repo and not redistributed.
+  Docs/CourseConcepts.md records relevant connections; book site https://www.marl-book.com/.
+- No subagent delegation is required/authorized by this handoff; honor current agent rules.
+- No automatic push, reward change, new mechanics or adaptive self-play authorization.
+
+15. FIRST RESPONSE / FIRST ACTIONS EXPECTED FROM THE CAMPUS AGENT
+
+1. State what project we are building and the life-preserving delay objective.
+2. Check actual repository commit/status, AGENTS.md, model availability and hashes.
+3. Distinguish the strongest hybrid reference from the newer time-objective learners.
+4. Inspect this audit/committed evidence before proposing more training.
+5. Explain the strongest evidence and its limitations to the student in plain language.
+6. Propose a concrete task aligned with the student's CURRENT request and Wednesday
+   baseline deadline. A sound baseline report/specification is a valid next task.
+7. If authorized to implement, make a short plan, preserve old artifacts, test/run
+   appropriately, record measured results and update documentation/context.
+
+The student should not have to reconstruct this history from scratch.

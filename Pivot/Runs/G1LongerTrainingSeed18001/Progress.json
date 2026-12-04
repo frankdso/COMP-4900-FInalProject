@@ -1,0 +1,14 @@
+{
+  "episodes": 189,
+  "metrics": {
+    "simulationFrames": 61433,
+    "movementChoiceFrames": 7833,
+    "ghostMovementChoices": 9664,
+    "messageDecisionFrames": 0,
+    "gradientUpdates": 1494,
+    "actorGradientUpdates": 1489,
+    "criticGradientUpdates": 1494
+  },
+  "wallSeconds": 444.38999999989755,
+  "checkpoint": "Stopped.pt"
+}

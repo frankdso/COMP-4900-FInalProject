@@ -16,5 +16,5 @@ class PursuitGhostPolicy:
         destinations = {Action(edge.direction): edge.destination for edge in observation.connections
                         if edge.origin == ghost.node and observation.agentId in edge.allowedAgents
                         and edge.direction in [int(action) for action in legalActions]}
-        # Stable ties use canonical action order. Masks enforce house/reversal rules.
+
         return min(legalActions, key=lambda action: math.dist(destinations.get(action, ghost.position), target))

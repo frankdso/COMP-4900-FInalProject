@@ -34,3 +34,6 @@ Artifacts/PacmanDQN/
 /Artifacts/PacmanTimeBaseline/*
 !/Artifacts/PacmanTimeBaseline/HeldOutV3.json
 !/Artifacts/PacmanTimeBaseline/PreservedHashes.json
+
+# New pivot runs are local evidence; publish reviewed compact reports explicitly.
+/Pivot/Runs/

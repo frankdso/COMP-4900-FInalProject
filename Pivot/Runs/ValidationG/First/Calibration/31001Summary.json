@@ -1,0 +1,41 @@
+{
+  "overall": {
+    "games": 28,
+    "wins": 20,
+    "escapes": 8,
+    "timeouts": 0,
+    "captures": 104,
+    "meanSuccessfulSeconds": 7.8500000000000005,
+    "meanPacmanObjective": -173.67142857142855
+  },
+  "byStyle": {
+    "fixedExit": {
+      "games": 10,
+      "wins": 10,
+      "escapes": 0,
+      "timeouts": 0,
+      "captures": 50,
+      "meanSuccessfulSeconds": null,
+      "meanPacmanObjective": -240.0
+    },
+    "avoidTraffic": {
+      "games": 9,
+      "wins": 5,
+      "escapes": 4,
+      "timeouts": 0,
+      "captures": 25,
+      "meanSuccessfulSeconds": 5.466666666666667,
+      "meanPacmanObjective": -135.76296296296297
+    },
+    "fallbackExit": {
+      "games": 9,
+      "wins": 5,
+      "escapes": 4,
+      "timeouts": 0,
+      "captures": 29,
+      "meanSuccessfulSeconds": 10.233333333333333,
+      "meanPacmanObjective": -137.8814814814815
+    }
+  },
+  "wallSeconds": 17.594000000040978
+}

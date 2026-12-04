@@ -1,0 +1,674 @@
+[
+  {
+    "episodeId": 0,
+    "mazeIndex": 0,
+    "environmentSeed": 119000000,
+    "ghostSeed": 120000000,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "escapeFrame": 269,
+    "captures": 1,
+    "exitUsed": [
+      96,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {}
+      }
+    }
+  },
+  {
+    "episodeId": 3,
+    "mazeIndex": 1,
+    "environmentSeed": 119000000,
+    "ghostSeed": 120000003,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "escapeFrame": 1248,
+    "captures": 4,
+    "exitUsed": [
+      96,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {
+          "clyde": 1211
+        }
+      }
+    }
+  },
+  {
+    "episodeId": 4,
+    "mazeIndex": 0,
+    "environmentSeed": 119000001,
+    "ghostSeed": 120000004,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "escapeFrame": 975,
+    "captures": 4,
+    "exitUsed": [
+      192,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {
+          "blinky": 964
+        }
+      }
+    }
+  },
+  {
+    "episodeId": 5,
+    "mazeIndex": 1,
+    "environmentSeed": 119000001,
+    "ghostSeed": 120000005,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "escapeFrame": 792,
+    "captures": 3,
+    "exitUsed": [
+      288,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {
+          "pinky": 786
+        }
+      }
+    }
+  },
+  {
+    "episodeId": 6,
+    "mazeIndex": 0,
+    "environmentSeed": 119000002,
+    "ghostSeed": 120000006,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "escapeFrame": 149,
+    "captures": 0,
+    "exitUsed": [
+      96,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {}
+      }
+    }
+  },
+  {
+    "episodeId": 7,
+    "mazeIndex": 1,
+    "environmentSeed": 119000007,
+    "ghostSeed": 120000007,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "escapeFrame": 874,
+    "captures": 3,
+    "exitUsed": [
+      144,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {}
+      }
+    }
+  },
+  {
+    "episodeId": 8,
+    "mazeIndex": 0,
+    "environmentSeed": 119000007,
+    "ghostSeed": 120000008,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "escapeFrame": 437,
+    "captures": 1,
+    "exitUsed": [
+      96,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {
+          "blinky": 396
+        }
+      }
+    }
+  },
+  {
+    "episodeId": 9,
+    "mazeIndex": 1,
+    "environmentSeed": 119000005,
+    "ghostSeed": 120000009,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "escapeFrame": 521,
+    "captures": 1,
+    "exitUsed": [
+      288,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {}
+      }
+    }
+  },
+  {
+    "episodeId": 10,
+    "mazeIndex": 0,
+    "environmentSeed": 119000004,
+    "ghostSeed": 120000010,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "escapeFrame": 396,
+    "captures": 1,
+    "exitUsed": [
+      192,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {
+          "pinky": 393
+        }
+      }
+    }
+  },
+  {
+    "episodeId": 11,
+    "mazeIndex": 1,
+    "environmentSeed": 119000002,
+    "ghostSeed": 120000011,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "escapeFrame": 388,
+    "captures": 1,
+    "exitUsed": [
+      336,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {}
+      }
+    }
+  },
+  {
+    "episodeId": 14,
+    "mazeIndex": 0,
+    "environmentSeed": 119000023,
+    "ghostSeed": 120000014,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "escapeFrame": 288,
+    "captures": 0,
+    "exitUsed": [
+      336,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {}
+      }
+    }
+  },
+  {
+    "episodeId": 15,
+    "mazeIndex": 1,
+    "environmentSeed": 119000019,
+    "ghostSeed": 120000015,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "escapeFrame": 553,
+    "captures": 1,
+    "exitUsed": [
+      336,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {}
+      }
+    }
+  },
+  {
+    "episodeId": 16,
+    "mazeIndex": 0,
+    "environmentSeed": 119000006,
+    "ghostSeed": 120000016,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "escapeFrame": 476,
+    "captures": 1,
+    "exitUsed": [
+      192,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {}
+      }
+    }
+  },
+  {
+    "episodeId": 17,
+    "mazeIndex": 1,
+    "environmentSeed": 119000008,
+    "ghostSeed": 120000017,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "escapeFrame": 648,
+    "captures": 2,
+    "exitUsed": [
+      288,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {}
+      }
+    }
+  },
+  {
+    "episodeId": 18,
+    "mazeIndex": 0,
+    "environmentSeed": 119000008,
+    "ghostSeed": 120000018,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "escapeFrame": 409,
+    "captures": 1,
+    "exitUsed": [
+      96,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {}
+      }
+    }
+  },
+  {
+    "episodeId": 19,
+    "mazeIndex": 1,
+    "environmentSeed": 119000006,
+    "ghostSeed": 120000019,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "escapeFrame": 294,
+    "captures": 1,
+    "exitUsed": [
+      96,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {}
+      }
+    }
+  },
+  {
+    "episodeId": 21,
+    "mazeIndex": 1,
+    "environmentSeed": 119000028,
+    "ghostSeed": 120000021,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "escapeFrame": 1249,
+    "captures": 4,
+    "exitUsed": [
+      144,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {}
+      }
+    }
+  },
+  {
+    "episodeId": 22,
+    "mazeIndex": 0,
+    "environmentSeed": 119000018,
+    "ghostSeed": 120000022,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "escapeFrame": 745,
+    "captures": 3,
+    "exitUsed": [
+      192,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {}
+      }
+    }
+  },
+  {
+    "episodeId": 23,
+    "mazeIndex": 1,
+    "environmentSeed": 119000022,
+    "ghostSeed": 120000023,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "escapeFrame": 509,
+    "captures": 2,
+    "exitUsed": [
+      144,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {}
+      }
+    }
+  },
+  {
+    "episodeId": 25,
+    "mazeIndex": 1,
+    "environmentSeed": 119000011,
+    "ghostSeed": 120000025,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "escapeFrame": 625,
+    "captures": 2,
+    "exitUsed": [
+      96,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {}
+      }
+    }
+  },
+  {
+    "episodeId": 26,
+    "mazeIndex": 0,
+    "environmentSeed": 119000025,
+    "ghostSeed": 120000026,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "escapeFrame": 263,
+    "captures": 0,
+    "exitUsed": [
+      96,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {}
+      }
+    }
+  },
+  {
+    "episodeId": 27,
+    "mazeIndex": 1,
+    "environmentSeed": 119000009,
+    "ghostSeed": 120000027,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "escapeFrame": 1203,
+    "captures": 3,
+    "exitUsed": [
+      336,
+      48
+    ],
+    "windows": {
+      "15": {
+        "framesObserved": 15,
+        "interceptingGhosts": {}
+      },
+      "30": {
+        "framesObserved": 30,
+        "interceptingGhosts": {}
+      },
+      "60": {
+        "framesObserved": 60,
+        "interceptingGhosts": {
+          "pinky": 1191
+        }
+      }
+    }
+  }
+]

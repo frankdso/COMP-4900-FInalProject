@@ -34,7 +34,7 @@ def evaluatePolicies(policy, suite, maxSteps):
     initial = {row["episodeId"]: row for row in results if row["matchup"] == "untrained"}
     learned = [row for row in results if row["matchup"] == "learned"]
     differences = np.array([(row["returns"]["blinky"]-initial[row["episodeId"]]["returns"]["blinky"])*horizonSeconds for row in learned])
-    # Descriptive paired bootstrap; fixed layouts limit population generalization.
+
     rng = np.random.default_rng(91023)
     bootstrap = [float(rng.choice(differences, size=len(differences), replace=True).mean()) for _ in range(2000)]
     comparison = {"pairedMeanTeamScoreGainSeconds": float(differences.mean()),
@@ -67,7 +67,7 @@ def main():
         trainer.saveCheckpoint(args.output / "LatestGhostPolicy.json")
     training = trainer.train(progress)
     trainer.saveCheckpoint(args.output / "FinalGhostPolicy.json")
-    # All policy updates finish before the evaluation suite is run.
+
     evaluationSuite = buildEpisodeSuite(args.eval_episodes, args.eval_seed)
     trainingSeeds = {row["seed"] for row in training}
     if trainingSeeds.intersection(case["environmentSeed"] for case in evaluationSuite):

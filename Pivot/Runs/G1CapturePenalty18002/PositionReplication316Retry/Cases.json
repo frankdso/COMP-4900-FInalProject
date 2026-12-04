@@ -1,0 +1,1126 @@
+[
+  {
+    "episodeId": 0,
+    "mazeIndex": 0,
+    "environmentSeed": 273641004,
+    "ghostSeed": 274641000,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "outcome": "escaped",
+    "atTwoSeconds": {
+      "step": 60,
+      "lives": 4,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          240,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          137,
+          182
+        ],
+        [
+          108,
+          153
+        ],
+        [
+          123,
+          152
+        ],
+        [
+          143,
+          172
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "teamScore": 0.4916666666666667,
+      "possiblyCovered": [
+        true,
+        true
+      ]
+    },
+    "beforeEscape": {
+      "step": 544,
+      "lives": 2,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          240,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          56,
+          101
+        ],
+        [
+          68,
+          54
+        ],
+        [
+          87,
+          3
+        ],
+        [
+          107,
+          23
+        ],
+        [
+          127,
+          43
+        ]
+      ],
+      "teamScore": 0.4,
+      "possiblyCovered": [
+        false,
+        true
+      ]
+    },
+    "exitIndex": 0,
+    "legalOpportunity": false,
+    "category": "trueNegative"
+  },
+  {
+    "episodeId": 1,
+    "mazeIndex": 1,
+    "environmentSeed": 273641005,
+    "ghostSeed": 274641001,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "outcome": "lives_exhausted",
+    "atTwoSeconds": {
+      "step": 60,
+      "lives": 5,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          150,
+          130
+        ],
+        [
+          115,
+          145
+        ],
+        [
+          130,
+          160
+        ],
+        [
+          208,
+          136
+        ],
+        [
+          190,
+          176
+        ]
+      ],
+      "teamScore": 0.2416666666666667,
+      "possiblyCovered": [
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "episodeId": 2,
+    "mazeIndex": 0,
+    "environmentSeed": 273641001,
+    "ghostSeed": 274641002,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "lives_exhausted",
+    "atTwoSeconds": {
+      "step": 60,
+      "lives": 5,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          92,
+          150
+        ],
+        [
+          57,
+          131
+        ],
+        [
+          130,
+          72
+        ],
+        [
+          112,
+          170
+        ],
+        [
+          142,
+          142
+        ]
+      ],
+      "teamScore": 0.7916666666666667,
+      "possiblyCovered": [
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "episodeId": 3,
+    "mazeIndex": 1,
+    "environmentSeed": 273641004,
+    "ghostSeed": 274641003,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "escaped",
+    "atTwoSeconds": {
+      "step": 60,
+      "lives": 5,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          132,
+          156
+        ],
+        [
+          115,
+          173
+        ],
+        [
+          188,
+          130
+        ],
+        [
+          208,
+          150
+        ],
+        [
+          170,
+          228
+        ]
+      ],
+      "teamScore": 0.35833333333333334,
+      "possiblyCovered": [
+        true,
+        true
+      ]
+    },
+    "beforeEscape": {
+      "step": 350,
+      "lives": 4,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          56,
+          114
+        ],
+        [
+          177,
+          235
+        ],
+        [
+          48,
+          106
+        ],
+        [
+          86,
+          144
+        ],
+        [
+          106,
+          164
+        ]
+      ],
+      "teamScore": -0.18333333333333335,
+      "possiblyCovered": [
+        true,
+        true
+      ]
+    },
+    "exitIndex": 0,
+    "legalOpportunity": true,
+    "category": "truePositive"
+  },
+  {
+    "episodeId": 4,
+    "mazeIndex": 0,
+    "environmentSeed": 273641000,
+    "ghostSeed": 274641004,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "outcome": "lives_exhausted",
+    "atTwoSeconds": {
+      "step": 60,
+      "lives": 5,
+      "exits": [
+        [
+          192,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          165,
+          156
+        ],
+        [
+          86,
+          131
+        ],
+        [
+          101,
+          130
+        ],
+        [
+          157,
+          112
+        ],
+        [
+          161,
+          132
+        ]
+      ],
+      "teamScore": 0.8666666666666667,
+      "possiblyCovered": [
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "episodeId": 5,
+    "mazeIndex": 1,
+    "environmentSeed": 273641001,
+    "ghostSeed": 274641005,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "outcome": "escaped",
+    "atTwoSeconds": {
+      "step": 60,
+      "lives": 5,
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          105,
+          129
+        ],
+        [
+          101,
+          145
+        ],
+        [
+          116,
+          160
+        ],
+        [
+          136,
+          180
+        ],
+        [
+          200,
+          156
+        ]
+      ],
+      "teamScore": -0.19166666666666668,
+      "possiblyCovered": [
+        true,
+        false
+      ]
+    },
+    "beforeEscape": {
+      "step": 470,
+      "lives": 3,
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          101,
+          57
+        ],
+        [
+          137,
+          93
+        ],
+        [
+          81,
+          27
+        ],
+        [
+          3,
+          47
+        ],
+        [
+          43,
+          87
+        ]
+      ],
+      "teamScore": 0.75,
+      "possiblyCovered": [
+        true,
+        true
+      ]
+    },
+    "exitIndex": 1,
+    "legalOpportunity": true,
+    "category": "truePositive"
+  },
+  {
+    "episodeId": 6,
+    "mazeIndex": 0,
+    "environmentSeed": 273641005,
+    "ghostSeed": 274641006,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "outcome": "lives_exhausted",
+    "atTwoSeconds": {
+      "step": 60,
+      "lives": 5,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          240,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          86,
+          131
+        ],
+        [
+          57,
+          102
+        ],
+        [
+          130,
+          101
+        ],
+        [
+          150,
+          121
+        ],
+        [
+          170,
+          141
+        ]
+      ],
+      "teamScore": 0.4916666666666667,
+      "possiblyCovered": [
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "episodeId": 7,
+    "mazeIndex": 1,
+    "environmentSeed": 273641000,
+    "ghostSeed": 274641007,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "outcome": "lives_exhausted",
+    "atTwoSeconds": {
+      "step": 60,
+      "lives": 5,
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          101,
+          160
+        ],
+        [
+          165,
+          183
+        ],
+        [
+          116,
+          188
+        ],
+        [
+          136,
+          208
+        ],
+        [
+          156,
+          228
+        ]
+      ],
+      "teamScore": -0.31666666666666665,
+      "possiblyCovered": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "episodeId": 8,
+    "mazeIndex": 0,
+    "environmentSeed": 273641002,
+    "ghostSeed": 274641008,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "escaped",
+    "atTwoSeconds": {
+      "step": 60,
+      "lives": 4,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          140,
+          152
+        ],
+        [
+          108,
+          166
+        ],
+        [
+          123,
+          123
+        ],
+        [
+          143,
+          143
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "teamScore": 0.5083333333333333,
+      "possiblyCovered": [
+        true,
+        true
+      ]
+    },
+    "beforeEscape": {
+      "step": 514,
+      "lives": 2,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          129,
+          57
+        ],
+        [
+          74,
+          89
+        ],
+        [
+          78,
+          104
+        ],
+        [
+          113,
+          0
+        ],
+        [
+          20,
+          94
+        ]
+      ],
+      "teamScore": 0.975,
+      "possiblyCovered": [
+        true,
+        true
+      ]
+    },
+    "exitIndex": 1,
+    "legalOpportunity": true,
+    "category": "truePositive"
+  },
+  {
+    "episodeId": 9,
+    "mazeIndex": 1,
+    "environmentSeed": 273641006,
+    "ghostSeed": 274641009,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "outcome": "escaped",
+    "atTwoSeconds": {
+      "step": 60,
+      "lives": 5,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          144,
+          153
+        ],
+        [
+          173,
+          101
+        ],
+        [
+          130,
+          160
+        ],
+        [
+          228,
+          156
+        ],
+        [
+          228,
+          156
+        ]
+      ],
+      "teamScore": 0.55,
+      "possiblyCovered": [
+        true,
+        true
+      ]
+    },
+    "beforeEscape": {
+      "step": 1085,
+      "lives": 3,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          57,
+          86
+        ],
+        [
+          119,
+          149
+        ],
+        [
+          144,
+          174
+        ],
+        [
+          120,
+          77
+        ],
+        [
+          137,
+          38
+        ]
+      ],
+      "teamScore": -0.09999999999999998,
+      "possiblyCovered": [
+        false,
+        true
+      ]
+    },
+    "exitIndex": 0,
+    "legalOpportunity": false,
+    "category": "trueNegative"
+  },
+  {
+    "episodeId": 10,
+    "mazeIndex": 0,
+    "environmentSeed": 273641008,
+    "ghostSeed": 274641010,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "outcome": "escaped",
+    "atTwoSeconds": {
+      "step": 60,
+      "lives": 5,
+      "exits": [
+        [
+          192,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          159,
+          162
+        ],
+        [
+          86,
+          131
+        ],
+        [
+          101,
+          130
+        ],
+        [
+          157,
+          112
+        ],
+        [
+          171,
+          142
+        ]
+      ],
+      "teamScore": 0.9166666666666667,
+      "possiblyCovered": [
+        true,
+        true
+      ]
+    },
+    "beforeEscape": {
+      "step": 327,
+      "lives": 4,
+      "exits": [
+        [
+          192,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          51,
+          135
+        ],
+        [
+          31,
+          125
+        ],
+        [
+          46,
+          61
+        ],
+        [
+          86,
+          2
+        ],
+        [
+          86,
+          2
+        ]
+      ],
+      "teamScore": 0.6666666666666666,
+      "possiblyCovered": [
+        true,
+        true
+      ]
+    },
+    "exitIndex": 0,
+    "legalOpportunity": false,
+    "category": "falsePositive"
+  },
+  {
+    "episodeId": 11,
+    "mazeIndex": 1,
+    "environmentSeed": 273641009,
+    "ghostSeed": 274641011,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "escaped",
+    "atTwoSeconds": {
+      "step": 60,
+      "lives": 5,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          116,
+          160
+        ],
+        [
+          173,
+          115
+        ],
+        [
+          130,
+          188
+        ],
+        [
+          170,
+          228
+        ],
+        [
+          170,
+          228
+        ]
+      ],
+      "teamScore": 0.2583333333333333,
+      "possiblyCovered": [
+        false,
+        true
+      ]
+    },
+    "beforeEscape": {
+      "step": 260,
+      "lives": 4,
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          56,
+          114
+        ],
+        [
+          83,
+          141
+        ],
+        [
+          176,
+          234
+        ],
+        [
+          127,
+          69
+        ],
+        [
+          127,
+          69
+        ]
+      ],
+      "teamScore": 0.15,
+      "possiblyCovered": [
+        false,
+        true
+      ]
+    },
+    "exitIndex": 0,
+    "legalOpportunity": false,
+    "category": "trueNegative"
+  },
+  {
+    "episodeId": 13,
+    "mazeIndex": 1,
+    "environmentSeed": 273641007,
+    "ghostSeed": 274641013,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "outcome": "escaped",
+    "atTwoSeconds": {
+      "step": 60,
+      "lives": 5,
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          142,
+          123
+        ],
+        [
+          169,
+          165
+        ],
+        [
+          116,
+          160
+        ],
+        [
+          180,
+          136
+        ],
+        [
+          156,
+          200
+        ]
+      ],
+      "teamScore": 0.10833333333333334,
+      "possiblyCovered": [
+        true,
+        false
+      ]
+    },
+    "beforeEscape": {
+      "step": 995,
+      "lives": 1,
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          53,
+          97
+        ],
+        [
+          113,
+          157
+        ],
+        [
+          35,
+          89
+        ],
+        [
+          65,
+          21
+        ],
+        [
+          65,
+          21
+        ]
+      ],
+      "teamScore": 0.65,
+      "possiblyCovered": [
+        true,
+        true
+      ]
+    },
+    "exitIndex": 0,
+    "legalOpportunity": false,
+    "category": "falsePositive"
+  },
+  {
+    "episodeId": 15,
+    "mazeIndex": 1,
+    "environmentSeed": 273641002,
+    "ghostSeed": 274641015,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "outcome": "escaped",
+    "atTwoSeconds": {
+      "step": 60,
+      "lives": 5,
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          72,
+          131
+        ],
+        [
+          101,
+          173
+        ],
+        [
+          160,
+          130
+        ],
+        [
+          180,
+          150
+        ],
+        [
+          200,
+          170
+        ]
+      ],
+      "teamScore": -0.23333333333333334,
+      "possiblyCovered": [
+        false,
+        true
+      ]
+    },
+    "beforeEscape": {
+      "step": 75,
+      "lives": 5,
+      "exits": [
+        [
+          144,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "arrivalFrames": [
+        [
+          57,
+          116
+        ],
+        [
+          86,
+          158
+        ],
+        [
+          145,
+          115
+        ],
+        [
+          165,
+          135
+        ],
+        [
+          185,
+          155
+        ]
+      ],
+      "teamScore": -0.23333333333333334,
+      "possiblyCovered": [
+        false,
+        true
+      ]
+    },
+    "exitIndex": 0,
+    "legalOpportunity": false,
+    "category": "trueNegative"
+  }
+]

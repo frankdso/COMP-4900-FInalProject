@@ -71,7 +71,7 @@ Examples include:
 
 The immediate goal is:
 
-> Verify teacher-free silent G1 PPO, then prepare G1 -> P1 versus P1-Control with preserved baselines and matched controls.
+> Review the first bounded teacher-free silent G1 pilot (November 30; results in Pivot/Reports), then agree the smallest next experiment. No larger training, teacher fallback or P1 run before explicit human review/approval. Preserve baselines and matched controls.
 
 ---
 

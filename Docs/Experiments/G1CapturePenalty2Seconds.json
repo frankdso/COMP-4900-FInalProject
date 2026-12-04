@@ -1,0 +1,88 @@
+{
+  "owner": "Francis D Souza",
+  "p0Checkpoint": "Artifacts/PacmanTimeRuns/PilotV3Seed21000/FinalPacman.pt",
+  "p0Sha256": "b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548",
+  "policyFamily": "time-objective-double-dqn-v1",
+  "experimentId": "G1-Capture-Penalty-Pilot-Seed18002",
+  "status": "approved",
+  "hypothesis": "Five seconds per capture shifts G1 toward delaying P0 before capture.",
+  "config": {
+    "seed": 18002,
+    "episodes": 340,
+    "demonstrationEpisodes": 0,
+    "demonstrationUpdates": 0,
+    "communication": false,
+    "maxEpisodeSteps": 3600,
+    "capturePenaltySeconds": 2.0,
+    "batchEpisodes": 4,
+    "epochs": 3,
+    "minibatchSize": 128,
+    "learningRate": 0.0003,
+    "clipRatio": 0.2,
+    "gaeLambda": 0.98,
+    "entropyWeight": 0.005
+  },
+  "budget": {
+    "maximumTrainingFrames": 148209,
+    "wallLimitMinutesIncludingEvaluations": 7.5,
+    "additionalTrainingEpisodes": 40,
+    "additionalTrainingFrames": 30000,
+    "interpretation": "Matched 40-episode cap. A separate 30,000-frame and 7.5-minute cap for each arm. Report actual frames and updates; PPO batches are formed by episode."
+  },
+  "developmentEvaluation": {
+    "suiteSeed": 119000000,
+    "cases": 28,
+    "horizonSeconds": 120,
+    "checkpointEpisodes": [
+      340
+    ],
+    "ghostModes": "silent explicitly, including reload",
+    "baselines": [
+      "same initial shared neural policy",
+      "RandomGhostPolicy",
+      "PursuitGhostPolicy",
+      "CoordinatedGhostTeam"
+    ],
+    "primaryMetrics": [
+      "paired penalized team-score gain seconds",
+      "elimination rate",
+      "alive timeout rate",
+      "captures",
+      "escape rate"
+    ],
+    "diagnostics": [
+      "per-maze and exit-pair scores",
+      "meaningful choice frames",
+      "individual ghost choices",
+      "optimizer updates",
+      "training returns",
+      "wall time",
+      "finite parameters",
+      "selected traces"
+    ],
+    "interpretation": "Two matched training-budget checks on the original development suite. Report both seeds and preserve the final test."
+  },
+  "parentRun": "Pivot/Runs/G1LongerTrainingSeed18002",
+  "parentPlanSha256": "5f50603d536ac831b274ba1dc471a3d3c98341627521b45561691e5ccfb82d75",
+  "parentFinalSha256": "47da6ceb6009aba801d2a34b07d2e8026fbd6dd178e8ea2d284de896d45e2e9a",
+  "parentTrainingStateSha256": "dc2aec76dd3cd3d029a38c5843937b2029bc7fc548b9620aa68e68261b799db0",
+  "outputDirectory": "Pivot/Runs/G1CapturePenalty18002/Cost2",
+  "proposedGate": {
+    "escapeCountMin": 1,
+    "escapeCountMax": 5,
+    "cases": 28,
+    "maxFinalLifeEliminations": 1,
+    "additionalEvidence": "Report escape counts by maze, delay before first capture or round end, captures, and timeouts. Investigate timeouts dominated by stalls.",
+    "next": "Proceed to P1 only after the checkpoint meets the gate on development and a separate matched confirmation suite. Otherwise evaluate the learning trend before authorizing a further bounded block or a reward change.",
+    "escapeCountTarget": 5,
+    "interpretation": "Five or fewer escapes meets the escape ceiling. Require at least one escape to show that P0 can still succeed, and count at most one final-life elimination."
+  },
+  "approvedAtUtc": "2026-12-02T03:06:49.986610+00:00",
+  "approval": "User approved the two-versus-five-second capture-cost pilot. Use the previous 60,000-frame and 15-minute budget across both arms.",
+  "rewardComparison": {
+    "parentCapturePenaltySeconds": 2.0,
+    "evaluationCapturePenaltySeconds": 2.0
+  },
+  "decisionRule": "Compare fixed episode 340 on the same 28 development cases. Primary metrics: P0 escapes, time before first capture or round end, captures and final-life eliminations. Treat scores as supporting evidence at the common two-second evaluation cost. Both arms need to finish their 40-episode budget for the planned comparison.",
+  "limitations": "Single parent training seed. Episode length can change the actual frames, PPO update counts and later reset draws despite identical initial RNG. This is separate from P1/control training. A ten-second training arm remains outside this pilot."
+}

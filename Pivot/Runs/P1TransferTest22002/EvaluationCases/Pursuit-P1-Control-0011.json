@@ -1,0 +1,35 @@
+{
+  "episodeId": 11,
+  "mazeIndex": 1,
+  "environmentSeed": 173260003,
+  "ghostSeed": 174260011,
+  "exitColumns": [
+    6,
+    21
+  ],
+  "opponent": "pursuit",
+  "seed": 173260003,
+  "outcome": "lives_exhausted",
+  "captures": 5,
+  "lifeLost": true,
+  "stepCount": 580,
+  "elapsedSeconds": 19.333333333333332,
+  "behavior": {
+    "traveledPixels": 1882.6666666666542,
+    "stationarySteps": 0,
+    "reversals": 22,
+    "captureFreeSteps": 0
+  },
+  "exits": [
+    [
+      96,
+      48
+    ],
+    [
+      336,
+      48
+    ]
+  ],
+  "objectiveSeconds": -240.0,
+  "reusedLayoutFromCaseId": 3
+}

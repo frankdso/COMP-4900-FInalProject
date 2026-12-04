@@ -1,0 +1,263 @@
+[
+  {
+    "policy": "time21001",
+    "result": {
+      "episodeId": 155,
+      "mazeIndex": 1,
+      "environmentSeed": 92011082,
+      "ghostSeed": 93011155,
+      "exitColumns": [
+        6,
+        21
+      ],
+      "opponent": "random",
+      "seed": 92011082,
+      "outcome": "timeout",
+      "captures": 4,
+      "lifeLost": false,
+      "stepCount": 3600,
+      "elapsedSeconds": 120.0,
+      "behavior": {
+        "traveledPixels": 8258.666666666382,
+        "stationarySteps": 1074,
+        "reversals": 186,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "objectiveSeconds": -240.0
+    },
+    "captureSteps": [
+      1073,
+      1484,
+      2139,
+      2253
+    ],
+    "traceFile": "Artifacts\\VisualTests\\BaselineAuditDiagnostics20261012\\Supplement155_time21001.json",
+    "selection": "First timeout and known red-maze coordinated exit-pair failures; post-audit diagnostics, not representative means"
+  },
+  {
+    "policy": "planning",
+    "result": {
+      "episodeId": 155,
+      "mazeIndex": 1,
+      "environmentSeed": 92011082,
+      "ghostSeed": 93011155,
+      "exitColumns": [
+        6,
+        21
+      ],
+      "opponent": "random",
+      "seed": 92011082,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 177,
+      "elapsedSeconds": 5.9,
+      "behavior": {
+        "traveledPixels": 568.6666666666669,
+        "stationarySteps": 0,
+        "reversals": 1,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "objectiveSeconds": -5.9
+    },
+    "captureSteps": [],
+    "traceFile": "Artifacts\\VisualTests\\BaselineAuditDiagnostics20261012\\Supplement155_planning.json",
+    "selection": "First timeout and known red-maze coordinated exit-pair failures; post-audit diagnostics, not representative means"
+  },
+  {
+    "policy": "time21002",
+    "result": {
+      "episodeId": 1,
+      "mazeIndex": 1,
+      "environmentSeed": 92011004,
+      "ghostSeed": 93011001,
+      "exitColumns": [
+        6,
+        18
+      ],
+      "opponent": "coordinated",
+      "seed": 92011004,
+      "outcome": "lives_exhausted",
+      "captures": 5,
+      "lifeLost": true,
+      "stepCount": 400,
+      "elapsedSeconds": 13.333333333333334,
+      "behavior": {
+        "traveledPixels": 1296.6666666666679,
+        "stationarySteps": 0,
+        "reversals": 5,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "objectiveSeconds": -240.0
+    },
+    "captureSteps": [
+      78,
+      156,
+      234,
+      312,
+      400
+    ],
+    "traceFile": "Artifacts\\VisualTests\\BaselineAuditDiagnostics20261012\\Supplement1_time21002.json",
+    "selection": "First timeout and known red-maze coordinated exit-pair failures; post-audit diagnostics, not representative means"
+  },
+  {
+    "policy": "planning",
+    "result": {
+      "episodeId": 1,
+      "mazeIndex": 1,
+      "environmentSeed": 92011004,
+      "ghostSeed": 93011001,
+      "exitColumns": [
+        6,
+        18
+      ],
+      "opponent": "coordinated",
+      "seed": 92011004,
+      "outcome": "escaped",
+      "captures": 3,
+      "lifeLost": false,
+      "stepCount": 945,
+      "elapsedSeconds": 31.5,
+      "behavior": {
+        "traveledPixels": 3054.6666666666947,
+        "stationarySteps": 2,
+        "reversals": 24,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          288,
+          48
+        ]
+      ],
+      "objectiveSeconds": -31.5
+    },
+    "captureSteps": [
+      198,
+      396,
+      594
+    ],
+    "traceFile": "Artifacts\\VisualTests\\BaselineAuditDiagnostics20261012\\Supplement1_planning.json",
+    "selection": "First timeout and known red-maze coordinated exit-pair failures; post-audit diagnostics, not representative means"
+  },
+  {
+    "policy": "time21002",
+    "result": {
+      "episodeId": 3,
+      "mazeIndex": 1,
+      "environmentSeed": 92011000,
+      "ghostSeed": 93011003,
+      "exitColumns": [
+        6,
+        21
+      ],
+      "opponent": "coordinated",
+      "seed": 92011000,
+      "outcome": "lives_exhausted",
+      "captures": 5,
+      "lifeLost": true,
+      "stepCount": 2088,
+      "elapsedSeconds": 69.6,
+      "behavior": {
+        "traveledPixels": 6054.666666666565,
+        "stationarySteps": 219,
+        "reversals": 105,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "objectiveSeconds": -240.0
+    },
+    "captureSteps": [
+      287,
+      715,
+      1146,
+      1617,
+      2088
+    ],
+    "traceFile": "Artifacts\\VisualTests\\BaselineAuditDiagnostics20261012\\Supplement3_time21002.json",
+    "selection": "First timeout and known red-maze coordinated exit-pair failures; post-audit diagnostics, not representative means"
+  },
+  {
+    "policy": "planning",
+    "result": {
+      "episodeId": 3,
+      "mazeIndex": 1,
+      "environmentSeed": 92011000,
+      "ghostSeed": 93011003,
+      "exitColumns": [
+        6,
+        21
+      ],
+      "opponent": "coordinated",
+      "seed": 92011000,
+      "outcome": "escaped",
+      "captures": 0,
+      "lifeLost": false,
+      "stepCount": 498,
+      "elapsedSeconds": 16.6,
+      "behavior": {
+        "traveledPixels": 1600.6666666666574,
+        "stationarySteps": 0,
+        "reversals": 9,
+        "captureFreeSteps": 0
+      },
+      "exits": [
+        [
+          96,
+          48
+        ],
+        [
+          336,
+          48
+        ]
+      ],
+      "objectiveSeconds": -16.6
+    },
+    "captureSteps": [],
+    "traceFile": "Artifacts\\VisualTests\\BaselineAuditDiagnostics20261012\\Supplement3_planning.json",
+    "selection": "First timeout and known red-maze coordinated exit-pair failures; post-audit diagnostics, not representative means"
+  }
+]

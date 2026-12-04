@@ -1,0 +1,466 @@
+{
+  "profile": {
+    "trainingSeed": 23001,
+    "episodeSteps": 3600,
+    "purpose": "development",
+    "status": "qualified_opponent_pending_paired_training",
+    "p0": {
+      "checkpoint": "Artifacts/PacmanTimeRuns/PilotV3Seed21000/FinalPacman.pt",
+      "sha256": "b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548"
+    },
+    "g1": {
+      "checkpoint": "Pivot/Runs/G1PursuitLearning/Candidate.pt",
+      "sha256": "f1e989c0a6988d08d02faeff2c33c1e1a65ff7df59a0f6bc78eb172088587cef",
+      "teacherAssisted": true,
+      "selection": "Highest development win count (22/28), pinned before qualification. Teacher-free PPO parent followed by pursuit imitation.",
+      "qualification": {
+        "objective": "capture_all_five_lives",
+        "mixedReleaseWins": 17,
+        "standardReleaseWins": 19,
+        "casesPerSuite": 28,
+        "report": "Pivot/Reports/G1PursuitLearning/Report.md"
+      }
+    },
+    "wallSeconds": 1800,
+    "schedule": {
+      "frames": 100000,
+      "firstUpdateFrame": 600,
+      "updateEveryFrames": 12
+    },
+    "evaluation": {
+      "cases": 28,
+      "seed": 643000000,
+      "purpose": "paired development evaluation using standard ghost releases"
+    },
+    "hypothesis": "Matched Pac-Man practice against the qualified learned pursuit policy changes escape performance relative to practice against the fixed coordinated team.",
+    "comparison": "Both Pac-Man arms warm-start from identical P0 weights with fresh optimizer and replay states. Evaluate P0, P1 and P1-Control against both opponents."
+  },
+  "gitBase": "6419fc60c4a9d06e3d2e1cbc2dc296c19d507888",
+  "inputHashes": {
+    "p0": "b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548",
+    "g1": "f1e989c0a6988d08d02faeff2c33c1e1a65ff7df59a0f6bc78eb172088587cef"
+  },
+  "dateUtc": "2026-12-02T17:26:15.517192+00:00",
+  "runtime": {
+    "python": "3.11.18",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.5.1+cpu"
+  },
+  "sourceHashes": {
+    "Game/animation.py": "468e83a0486f8dbb70ee32fb93a95368c06f58eec09da67b7ac7340b11f2298c",
+    "Game/constants.py": "18a4103809714a31f9e16b69507a826cfa9983eaca39a4ba40c3f865a1ae61aa",
+    "Game/entity.py": "167a12fde2afd4687c1538fa1ac9740ca71c52d77b88d4148cb0fce2da3166a9",
+    "Game/ExitTile.py": "3d608d18a10935557a1bef3cb389ca2c87c05d8397dd48c2c7ea630c076ef9bb",
+    "Game/fruit.py": "cc0f5744766f5bfd81cd56d40034dceb998c35942acef98aecc0b21e1c331fca",
+    "Game/ghosts.py": "abd8260ac45d04cdc89ddec68cd70fa79d4516c9ab412b95928f22b768ef380b",
+    "Game/junk.py": "00d5a9193c57ba59c71fdd04e687c49932bc36b664f75d8d17c9332bdc518273",
+    "Game/maze1.txt": "8be7a21ec614033554f1027a18475ec0e14cf2fec33da7ec84c0ed54e45d3336",
+    "Game/maze1_rotation.txt": "010ae1d50f671ac91453a688fd8840313f3e7abad24adab9b32a07acdf9543af",
+    "Game/maze2.txt": "7e9600635299d2a327e141a6cdd68179a84a7d60c3d139bb66fbf1e8c07db8eb",
+    "Game/maze2_rotation.txt": "bdcb304aeda3413d9b861c0a3419a4ea4d45ef33250083595ebaf55c7438f7df",
+    "Game/mazedata.py": "7d9b91b1b260960a40f1b73ace7ec2ace47164a5bc8fd2fcce40ca4ab97d1706",
+    "Game/mazetest.txt": "152d3452ad647be093e76eb5a88c4004e966fe85d67a90341fbf7804ea0cc9b7",
+    "Game/modes.py": "2c016905d66a71c2e9459f71ecc2e68e0faacdca1e6e611331cb34efcac40266",
+    "Game/nodes.py": "fa20a4547ea3bd58d69ccf8803e1c0d1c1e3876affdd6c3ebcd57659f3d0051d",
+    "Game/pacman.py": "45a42d11da189d67cd2dba79797a91a3d071e9a167b6cb7e017c007acae969e4",
+    "Game/pauser.py": "2c8cad392f1eca73b7e75db83dd2d8a4c864e0b657936798d05c3b9dccccaa19",
+    "Game/pellets.py": "8880c49e3ccb48042d0dcf55252206ee362b9531005533fd213893b62f7013a3",
+    "Game/run.py": "e2d6e446b27b599e4a7ebe33f499117a7915b5e053615863374bc9de3583cb45",
+    "Game/sprites.py": "d79dd3fccb795f98b2b1ca631e7b5bf8065c94f6b5790f205e6532cb76b0054d",
+    "Game/text.py": "1ade6f633a141f5bf854479652ef824f4804ee67dac6070f1d775cdd53f38ec4",
+    "Game/vector.py": "46c59111f7669edc301d90b7298c24973c6ace1e613be5b721a26e6446f25e67",
+    "Pivot/RunG1Pilot.py": "49ea9e1d35771b8fcccd0e3afb8f52cf9cb14db70ff5d697827340956f5d0cda",
+    "Pivot/RunP1Pair.py": "0666e0b2d2d161dbe437b663ebd540b4a0ba19f0e3a53b96dffd79d9dd15aae2",
+    "requirements.txt": "f1c1e9c33e8e903f7ee25ef260be6ec8f978e94476f3f15d49730587246960c0",
+    "Source/Communication/GhostFeatures.py": "771e1b0508a7a9c7d88f157694bf7a9ae22e06a931503cd7a44a1c0f0b1b58b9",
+    "Source/Communication/MessageBus.py": "8afc2dfa70fe9a3c9bfdacecddc2ad150334900af80dec27801552549164664b",
+    "Source/Environment/Action.py": "e5519caf1bc6cfad59f6462e586ca007fe4886aaee96a9f4018589c37e4816c1",
+    "Source/Environment/CollisionManager.py": "6e0af624ef168971f51e3e2c19644c1ecda79755db049e8e2cf04915944be9bc",
+    "Source/Environment/EnvironmentConfig.py": "6c5c9644ef55bf1575c59c54531ca5a143a85d3ddefc3c0ed3e9a18b2ca6f8b6",
+    "Source/Environment/GameState.py": "eb742b63f485172b32df2573e73a7ee4eb3aaf598b0a5dc25cf0f831a6d8028f",
+    "Source/Environment/GhostLearningRewards.py": "e691a1b3047afce7be4057d3eb0e990eae637e0cd5b27ac707db9008977f165e",
+    "Source/Environment/Maze.py": "f1c2240799e31441112794ccaebc12e5115712bf2971042236601dcca4b3b8d3",
+    "Source/Environment/MovementManager.py": "69a64f2153785923345201de4d44eabfd4afe87ee53c8aea557519c302ebd7ee",
+    "Source/Environment/ObservationManager.py": "fcd5361e2c62a33477c2be73720fc5c6bd3e483076aedba55255e099b939a4eb",
+    "Source/Environment/PacmanEnvironment.py": "9875912635e973b93e87d40f2454b842305405d6f9aeabec327c0606c2cd0bdb",
+    "Source/Environment/PacmanFeatures.py": "5e6793352bf2c7caf5976d2eb0e13d9b1ca131b094354167618043cfa7494c9b",
+    "Source/Environment/PacmanLearningRewards.py": "97c65df7073d6281581a5050674e2d8926a16895c9fbd32391dce8af938330a5",
+    "Source/Environment/PacmanTimeFeatures.py": "55aee1da329f10678a1502381abc0d28f141408f0bfe31acdfffa2d45868d467",
+    "Source/Environment/PacmanTimeRewards.py": "562ddeff197052c813508cb96c6a12fe388135bd46b925813b5aaa0309665e99",
+    "Source/Environment/RewardManager.py": "6fb1c8da4b5f1ea3eb82d8ccec67be30765bf2fb7d177b775d8b928d63b43afe",
+    "Source/Evaluation/BaselineEvaluation.py": "77b115cf6f23ce6a2e4405bfb033bae4d6499088f8051e87cd1cd68665042908",
+    "Source/Evaluation/BehaviorMetrics.py": "ddf3ac1360aeffc46c3acd353f2f17d260506100b1eef4674954b2200403d1f3",
+    "Source/Evaluation/NeuralEvaluation.py": "3046c1714ea15390ce60e0c4438dc7729e14db914bd9ba7486cbe55770bbc948",
+    "Source/Evaluation/PacmanTimeEvaluation.py": "76ac193e2320fa1373c39b8ee645098ced550b953c6adfb6d62b0dd38267d592",
+    "Source/Evaluation/PacmanTimeQualification.py": "0f22dac286b7d71cf494b45ba220b3c20f57613930fda3bb48e331f81bc7212a",
+    "Source/Evaluation/ReplicationAnalysis.py": "486193c8dead404dc0ed6b6ff4ccd179e62bd27b7d79f101bba0f8c384fe7b3f",
+    "Source/Networks/PacmanTimeNetwork.py": "5b0ead18cd0be13678e5b279f44a1a8c8ecdd33d22f07e8ad664efcd9bedaac7",
+    "Source/Policies/CommunicatingGhostTeam.py": "bbc01a1de18df4b86a0004a0aa29effe1a73fc6ec8bd5facf5457569709b5fca",
+    "Source/Policies/CoordinatedGhostTeam.py": "b6d37285dcde598770aa976b88aa566705363e9a9ef9c4a74f8ae240f9162bd4",
+    "Source/Policies/DQNPacmanPolicy.py": "b50f45b880912d1de17733bf68315157d6471e8bd7b7771ffb3bd512b90e61b2",
+    "Source/Policies/HeuristicPacmanPolicy.py": "b4b715188043bdc845161609dce851554e5d183b9e8294e0b465a8bafd81e67c",
+    "Source/Policies/LearnedGhostPolicy.py": "d0530f87177674bbec4b611152f93217499e274cb1fc75cbd3847dbb705d0dfc",
+    "Source/Policies/PacmanTimePolicy.py": "906fc6617542ffb1c89200b5bdd46c4dab37fec3b587c83e22be085bb2eafe7b",
+    "Source/Policies/PlanningDQNPacmanPolicy.py": "170c1d78e6dfc6b5ebca3e1b3258cb78937eceac51530973d1bc1c1ee89db4aa",
+    "Source/Policies/PursuitGhostPolicy.py": "7b9d5383e4dd4b0554cc338be97463226dc6a740a352203ecf57b89100f0ad79",
+    "Source/Policies/RandomGhostPolicy.py": "b2be4f65130fcd8775917199940ac87cbb09dcdfb301a5000b95ad742f4583c0",
+    "Source/Policies/RouteGhostPolicy.py": "dc45d0bcb326e5638e7dba3f397d288273971b28d75f031c9fd070a16ca38e4e",
+    "Source/Presentation/CommunicationRenderer.py": "188b3e07c07b78731074383e2cb4e51b61ac1b2e1016e0ea434d0061c521cbe1",
+    "Source/Presentation/GameRenderer.py": "61c3f30830e9110ccaf3502aa6b1c14bdb6b7b5868d8525ba497314df2f42569",
+    "Source/Training/CommunicationPPOTrainer.py": "9c944b484aa9bd8400cebce4026f9425269c74bb522bcc608d73306b6e048fb1",
+    "Source/Training/GhostTrainer.py": "6d7f21f18fb596481cf1de0e8809c1ea9033803beb595e29fcba70e652fb7966",
+    "Source/Training/PacmanDQNTrainer.py": "540e0c8325d277e73a39d03d1405444f6f2ff99408fb426deb48325da8a857af",
+    "Source/Training/PacmanTimeReturns.py": "3d2c5881fd99101eaafd75617a0db9457b992615800dc97f33dfcff22ec1e5e1",
+    "Source/Training/PacmanTimeTrainer.py": "68e2c3647d7135dc3b8d57b4b2f1d8eea3e5ccc06561f1a2a0d8b985dd986a7f"
+  },
+  "armConfigs": {
+    "P1": {
+      "seed": 23001,
+      "episodes": 100000,
+      "demonstrationEpisodes": 0,
+      "warmStartUpdates": 0,
+      "maxEpisodeSteps": 3600,
+      "decisionSteps": 3,
+      "returnDecisions": 32,
+      "learningRate": 5e-05,
+      "batchSize": 64,
+      "replayCapacity": 50000,
+      "trainEveryDecisions": 4,
+      "targetEveryUpdates": 200,
+      "epsilonStart": 0.08,
+      "epsilonEnd": 0.02,
+      "rewardScale": 10.0,
+      "potentialWeight": 1.0,
+      "imitationWeight": 0.0,
+      "demonstrationReplayFraction": 0.0,
+      "curriculumFraction": 0.0,
+      "checkpointEveryEpisodes": 50,
+      "device": "cpu",
+      "opponents": [
+        "frozenLearned"
+      ],
+      "navigationDemonstrationEpisodes": 0,
+      "navigationWarmStartUpdates": 0,
+      "navigationTrainingEpisodes": 0,
+      "navigationImitationWeight": 0.0,
+      "frozenGhostCheckpoint": "Pivot/Runs/G1PursuitLearning/Candidate.pt"
+    },
+    "P1-Control": {
+      "seed": 23001,
+      "episodes": 100000,
+      "demonstrationEpisodes": 0,
+      "warmStartUpdates": 0,
+      "maxEpisodeSteps": 3600,
+      "decisionSteps": 3,
+      "returnDecisions": 32,
+      "learningRate": 5e-05,
+      "batchSize": 64,
+      "replayCapacity": 50000,
+      "trainEveryDecisions": 4,
+      "targetEveryUpdates": 200,
+      "epsilonStart": 0.08,
+      "epsilonEnd": 0.02,
+      "rewardScale": 10.0,
+      "potentialWeight": 1.0,
+      "imitationWeight": 0.0,
+      "demonstrationReplayFraction": 0.0,
+      "curriculumFraction": 0.0,
+      "checkpointEveryEpisodes": 50,
+      "device": "cpu",
+      "opponents": [
+        "coordinated"
+      ],
+      "navigationDemonstrationEpisodes": 0,
+      "navigationWarmStartUpdates": 0,
+      "navigationTrainingEpisodes": 0,
+      "navigationImitationWeight": 0.0,
+      "frozenGhostCheckpoint": null
+    }
+  },
+  "cases": [
+    {
+      "episodeId": 0,
+      "mazeIndex": 0,
+      "environmentSeed": 643000000,
+      "ghostSeed": 644000000,
+      "exitColumns": [
+        6,
+        15
+      ]
+    },
+    {
+      "episodeId": 1,
+      "mazeIndex": 1,
+      "environmentSeed": 643000000,
+      "ghostSeed": 644000001,
+      "exitColumns": [
+        6,
+        18
+      ]
+    },
+    {
+      "episodeId": 2,
+      "mazeIndex": 0,
+      "environmentSeed": 643000005,
+      "ghostSeed": 644000002,
+      "exitColumns": [
+        6,
+        21
+      ]
+    },
+    {
+      "episodeId": 3,
+      "mazeIndex": 1,
+      "environmentSeed": 643000008,
+      "ghostSeed": 644000003,
+      "exitColumns": [
+        6,
+        21
+      ]
+    },
+    {
+      "episodeId": 4,
+      "mazeIndex": 0,
+      "environmentSeed": 643000003,
+      "ghostSeed": 644000004,
+      "exitColumns": [
+        12,
+        21
+      ]
+    },
+    {
+      "episodeId": 5,
+      "mazeIndex": 1,
+      "environmentSeed": 643000004,
+      "ghostSeed": 644000005,
+      "exitColumns": [
+        9,
+        18
+      ]
+    },
+    {
+      "episodeId": 6,
+      "mazeIndex": 0,
+      "environmentSeed": 643000001,
+      "ghostSeed": 644000006,
+      "exitColumns": [
+        6,
+        15
+      ]
+    },
+    {
+      "episodeId": 7,
+      "mazeIndex": 1,
+      "environmentSeed": 643000011,
+      "ghostSeed": 644000007,
+      "exitColumns": [
+        9,
+        21
+      ]
+    },
+    {
+      "episodeId": 8,
+      "mazeIndex": 0,
+      "environmentSeed": 643000006,
+      "ghostSeed": 644000008,
+      "exitColumns": [
+        6,
+        21
+      ]
+    },
+    {
+      "episodeId": 9,
+      "mazeIndex": 1,
+      "environmentSeed": 643000001,
+      "ghostSeed": 644000009,
+      "exitColumns": [
+        6,
+        18
+      ]
+    },
+    {
+      "episodeId": 10,
+      "mazeIndex": 0,
+      "environmentSeed": 643000004,
+      "ghostSeed": 644000010,
+      "exitColumns": [
+        12,
+        21
+      ]
+    },
+    {
+      "episodeId": 11,
+      "mazeIndex": 1,
+      "environmentSeed": 643000009,
+      "ghostSeed": 644000011,
+      "exitColumns": [
+        6,
+        21
+      ]
+    },
+    {
+      "episodeId": 12,
+      "mazeIndex": 0,
+      "environmentSeed": 643000002,
+      "ghostSeed": 644000012,
+      "exitColumns": [
+        6,
+        15
+      ]
+    },
+    {
+      "episodeId": 13,
+      "mazeIndex": 1,
+      "environmentSeed": 643000005,
+      "ghostSeed": 644000013,
+      "exitColumns": [
+        9,
+        18
+      ]
+    },
+    {
+      "episodeId": 14,
+      "mazeIndex": 0,
+      "environmentSeed": 643000014,
+      "ghostSeed": 644000014,
+      "exitColumns": [
+        6,
+        21
+      ]
+    },
+    {
+      "episodeId": 15,
+      "mazeIndex": 1,
+      "environmentSeed": 643000016,
+      "ghostSeed": 644000015,
+      "exitColumns": [
+        9,
+        21
+      ]
+    },
+    {
+      "episodeId": 16,
+      "mazeIndex": 0,
+      "environmentSeed": 643000007,
+      "ghostSeed": 644000016,
+      "exitColumns": [
+        12,
+        21
+      ]
+    },
+    {
+      "episodeId": 17,
+      "mazeIndex": 1,
+      "environmentSeed": 643000002,
+      "ghostSeed": 644000017,
+      "exitColumns": [
+        6,
+        18
+      ]
+    },
+    {
+      "episodeId": 18,
+      "mazeIndex": 0,
+      "environmentSeed": 643000012,
+      "ghostSeed": 644000018,
+      "exitColumns": [
+        6,
+        15
+      ]
+    },
+    {
+      "episodeId": 19,
+      "mazeIndex": 1,
+      "environmentSeed": 643000012,
+      "ghostSeed": 644000019,
+      "exitColumns": [
+        6,
+        21
+      ]
+    },
+    {
+      "episodeId": 20,
+      "mazeIndex": 0,
+      "environmentSeed": 643000016,
+      "ghostSeed": 644000020,
+      "exitColumns": [
+        6,
+        21
+      ]
+    },
+    {
+      "episodeId": 21,
+      "mazeIndex": 1,
+      "environmentSeed": 643000006,
+      "ghostSeed": 644000021,
+      "exitColumns": [
+        9,
+        18
+      ]
+    },
+    {
+      "episodeId": 22,
+      "mazeIndex": 0,
+      "environmentSeed": 643000008,
+      "ghostSeed": 644000022,
+      "exitColumns": [
+        12,
+        21
+      ]
+    },
+    {
+      "episodeId": 23,
+      "mazeIndex": 1,
+      "environmentSeed": 643000023,
+      "ghostSeed": 644000023,
+      "exitColumns": [
+        9,
+        21
+      ]
+    },
+    {
+      "episodeId": 24,
+      "mazeIndex": 0,
+      "environmentSeed": 643000013,
+      "ghostSeed": 644000024,
+      "exitColumns": [
+        6,
+        15
+      ]
+    },
+    {
+      "episodeId": 25,
+      "mazeIndex": 1,
+      "environmentSeed": 643000003,
+      "ghostSeed": 644000025,
+      "exitColumns": [
+        6,
+        18
+      ]
+    },
+    {
+      "episodeId": 26,
+      "mazeIndex": 0,
+      "environmentSeed": 643000018,
+      "ghostSeed": 644000026,
+      "exitColumns": [
+        6,
+        21
+      ]
+    },
+    {
+      "episodeId": 27,
+      "mazeIndex": 1,
+      "environmentSeed": 643000013,
+      "ghostSeed": 644000027,
+      "exitColumns": [
+        6,
+        21
+      ]
+    }
+  ],
+  "startingWeightsMatch": true,
+  "optimizerAndReplayStartFresh": true,
+  "studyCutoff": "Flush pending returns with bootstrap from the observed board. Preserve natural endings.",
+  "frameSchedule": "Epsilon uses zero-based frame count. Both arms update at the same completed frame numbers."
+}

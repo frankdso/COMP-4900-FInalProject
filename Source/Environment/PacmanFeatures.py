@@ -13,7 +13,7 @@ def getPacmanFeatures(observation):
     features = []
     mask = np.array(observation.actionMask, dtype=bool)
     if not actor.decisionReady:
-        mask[-1] = False  # STAY aliases continuing mid-corridor; do not duplicate it.
+        mask[-1] = False
     exitRoutes = [getRouteDistances(observation.connections, 'pacman', exit) for exit in observation.state.exits]
     currentExit = min(min(routes.get(endpoint, 1792)
                          + math.dist(actor.position, endpoint) for endpoint in (actor.node, actor.target))

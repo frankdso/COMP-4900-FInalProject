@@ -1,0 +1,16 @@
+{
+  "status": "incomplete",
+  "reason": "Paired run reached the wall-time limit at a frame boundary",
+  "arms": {
+    "P1": {
+      "frames": 100000,
+      "updates": 8284,
+      "recordedEpisodes": 149
+    },
+    "P1-Control": {
+      "frames": 100000,
+      "updates": 8284,
+      "recordedEpisodes": 163
+    }
+  }
+}

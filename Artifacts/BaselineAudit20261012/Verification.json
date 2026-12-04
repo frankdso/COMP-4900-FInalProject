@@ -1,0 +1,10 @@
+{
+  "rounds": 10080,
+  "uniquePolicyOpponentCaseKeys": 10080,
+  "checkpointHashesUnchanged": true,
+  "publishedCasesReproduced": 18,
+  "automatedTestsPassed": 78,
+  "selectedReplayExecutions": 24,
+  "renderedPNGsInspected": 3,
+  "platform": "Windows"
+}

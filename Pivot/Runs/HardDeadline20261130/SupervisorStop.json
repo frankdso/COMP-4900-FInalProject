@@ -1,0 +1,5 @@
+{
+  "status": "hard_wall_stop",
+  "wallSeconds": 1.2340000001713634,
+  "note": "Per-episode checkpoints and completed evaluation journal preserved. Final worker report may be absent."
+}

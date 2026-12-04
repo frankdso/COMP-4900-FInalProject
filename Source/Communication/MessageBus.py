@@ -6,7 +6,7 @@ from Source.Environment.PacmanEnvironment import GHOST_IDS
 @dataclass(frozen=True)
 class TeamMessage:
     sender: str
-    intent: int  # 0: cover first exit; 1: cover second exit; 2: no reservation.
+    intent: int
     step: int
 
 
@@ -22,7 +22,7 @@ class MessageBus:
             raise ValueError('Exactly four valid message intents are required')
         if step < 0 or step < max(message.step for message in self.messages):
             raise ValueError('Messages cannot travel backwards in time')
-        # Replace all messages together; no agent sees a partial new broadcast.
+
         self.messages = tuple(TeamMessage(name, int(intent), step) for name, intent in zip(GHOST_IDS, intents))
 
     def getIntents(self):

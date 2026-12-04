@@ -1,0 +1,10 @@
+{
+  "stop": "episode_limit",
+  "episodes": 56,
+  "frames": 18695,
+  "pass": 8,
+  "seconds": 56.859999999869615,
+  "checkpoint": "Pass8.json",
+  "checkpointSha256": "08646f0caef2f85647b03ce4dfb8eaec6f51b8cd6c9dc7b4cfd843f0ccf8144b",
+  "completedUpdates": 465
+}

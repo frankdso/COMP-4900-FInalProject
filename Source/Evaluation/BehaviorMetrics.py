@@ -25,5 +25,5 @@ class BehaviorMetrics:
                                and "pacman" in edge.allowedAgents)
         else:
             destination = pacman.node if action == Action(-pacman.direction) else pacman.target
-        # Account for physical movement before any respawn or portal jump.
+
         self.traveledPixels += min(stepDistance, math.dist(pacman.position, destination))

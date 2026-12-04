@@ -1,0 +1,304 @@
+{
+  "dateUtc": "2026-12-01T02:23:49.787563+00:00",
+  "trainingRun": "Pivot/Runs/P1PairDevelopment22001",
+  "wallSeconds": 900,
+  "identity": {
+    "trainingPlanSha256": "e54759ff1e41fc41971a2206427de5e4beaee56dc03d94047b5522c150f9c0bd",
+    "inputs": {
+      "p0": "b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548",
+      "g1": "2f452e6e6f0aa6984f824518451c35f02c5aca0ba1637a1b6fa8b0de08a8fdf5"
+    },
+    "trainedPolicies": {
+      "P1": "325f3fb9fc939566dd5faa22b3894868cba6169aca279e6201e5c96916135a0e",
+      "P1-Control": "4296f19c2574a96eeabb8b131b931268496d0b89167658f802959c43b592d5ae"
+    },
+    "evaluationSource": {
+      "Pivot/RunP1Pair.py": "ab6b133529b0310e7e55cf46f00e1cacba50b4923a221403e7ed6e2111e64141",
+      "Pivot/EvaluateP1Pair.py": "1a385c80954ec12b3fe1a748534e3a039ca0bf08cac41c9068c5cdbc6f8898eb"
+    },
+    "horizonFrames": 3600,
+    "cases": [
+      {
+        "episodeId": 0,
+        "mazeIndex": 0,
+        "environmentSeed": 119000000,
+        "ghostSeed": 120000000,
+        "exitColumns": [
+          6,
+          15
+        ]
+      },
+      {
+        "episodeId": 1,
+        "mazeIndex": 1,
+        "environmentSeed": 119000004,
+        "ghostSeed": 120000001,
+        "exitColumns": [
+          6,
+          18
+        ]
+      },
+      {
+        "episodeId": 2,
+        "mazeIndex": 0,
+        "environmentSeed": 119000003,
+        "ghostSeed": 120000002,
+        "exitColumns": [
+          6,
+          21
+        ]
+      },
+      {
+        "episodeId": 3,
+        "mazeIndex": 1,
+        "environmentSeed": 119000000,
+        "ghostSeed": 120000003,
+        "exitColumns": [
+          6,
+          21
+        ]
+      },
+      {
+        "episodeId": 4,
+        "mazeIndex": 0,
+        "environmentSeed": 119000001,
+        "ghostSeed": 120000004,
+        "exitColumns": [
+          12,
+          21
+        ]
+      },
+      {
+        "episodeId": 5,
+        "mazeIndex": 1,
+        "environmentSeed": 119000001,
+        "ghostSeed": 120000005,
+        "exitColumns": [
+          9,
+          18
+        ]
+      },
+      {
+        "episodeId": 6,
+        "mazeIndex": 0,
+        "environmentSeed": 119000002,
+        "ghostSeed": 120000006,
+        "exitColumns": [
+          6,
+          15
+        ]
+      },
+      {
+        "episodeId": 7,
+        "mazeIndex": 1,
+        "environmentSeed": 119000007,
+        "ghostSeed": 120000007,
+        "exitColumns": [
+          9,
+          21
+        ]
+      },
+      {
+        "episodeId": 8,
+        "mazeIndex": 0,
+        "environmentSeed": 119000007,
+        "ghostSeed": 120000008,
+        "exitColumns": [
+          6,
+          21
+        ]
+      },
+      {
+        "episodeId": 9,
+        "mazeIndex": 1,
+        "environmentSeed": 119000005,
+        "ghostSeed": 120000009,
+        "exitColumns": [
+          6,
+          18
+        ]
+      },
+      {
+        "episodeId": 10,
+        "mazeIndex": 0,
+        "environmentSeed": 119000004,
+        "ghostSeed": 120000010,
+        "exitColumns": [
+          12,
+          21
+        ]
+      },
+      {
+        "episodeId": 11,
+        "mazeIndex": 1,
+        "environmentSeed": 119000002,
+        "ghostSeed": 120000011,
+        "exitColumns": [
+          6,
+          21
+        ]
+      },
+      {
+        "episodeId": 12,
+        "mazeIndex": 0,
+        "environmentSeed": 119000005,
+        "ghostSeed": 120000012,
+        "exitColumns": [
+          6,
+          15
+        ]
+      },
+      {
+        "episodeId": 13,
+        "mazeIndex": 1,
+        "environmentSeed": 119000003,
+        "ghostSeed": 120000013,
+        "exitColumns": [
+          9,
+          18
+        ]
+      },
+      {
+        "episodeId": 14,
+        "mazeIndex": 0,
+        "environmentSeed": 119000023,
+        "ghostSeed": 120000014,
+        "exitColumns": [
+          6,
+          21
+        ]
+      },
+      {
+        "episodeId": 15,
+        "mazeIndex": 1,
+        "environmentSeed": 119000019,
+        "ghostSeed": 120000015,
+        "exitColumns": [
+          9,
+          21
+        ]
+      },
+      {
+        "episodeId": 16,
+        "mazeIndex": 0,
+        "environmentSeed": 119000006,
+        "ghostSeed": 120000016,
+        "exitColumns": [
+          12,
+          21
+        ]
+      },
+      {
+        "episodeId": 17,
+        "mazeIndex": 1,
+        "environmentSeed": 119000008,
+        "ghostSeed": 120000017,
+        "exitColumns": [
+          6,
+          18
+        ]
+      },
+      {
+        "episodeId": 18,
+        "mazeIndex": 0,
+        "environmentSeed": 119000008,
+        "ghostSeed": 120000018,
+        "exitColumns": [
+          6,
+          15
+        ]
+      },
+      {
+        "episodeId": 19,
+        "mazeIndex": 1,
+        "environmentSeed": 119000006,
+        "ghostSeed": 120000019,
+        "exitColumns": [
+          6,
+          21
+        ]
+      },
+      {
+        "episodeId": 20,
+        "mazeIndex": 0,
+        "environmentSeed": 119000024,
+        "ghostSeed": 120000020,
+        "exitColumns": [
+          6,
+          21
+        ]
+      },
+      {
+        "episodeId": 21,
+        "mazeIndex": 1,
+        "environmentSeed": 119000028,
+        "ghostSeed": 120000021,
+        "exitColumns": [
+          9,
+          18
+        ]
+      },
+      {
+        "episodeId": 22,
+        "mazeIndex": 0,
+        "environmentSeed": 119000018,
+        "ghostSeed": 120000022,
+        "exitColumns": [
+          12,
+          21
+        ]
+      },
+      {
+        "episodeId": 23,
+        "mazeIndex": 1,
+        "environmentSeed": 119000022,
+        "ghostSeed": 120000023,
+        "exitColumns": [
+          9,
+          21
+        ]
+      },
+      {
+        "episodeId": 24,
+        "mazeIndex": 0,
+        "environmentSeed": 119000009,
+        "ghostSeed": 120000024,
+        "exitColumns": [
+          6,
+          15
+        ]
+      },
+      {
+        "episodeId": 25,
+        "mazeIndex": 1,
+        "environmentSeed": 119000011,
+        "ghostSeed": 120000025,
+        "exitColumns": [
+          6,
+          18
+        ]
+      },
+      {
+        "episodeId": 26,
+        "mazeIndex": 0,
+        "environmentSeed": 119000025,
+        "ghostSeed": 120000026,
+        "exitColumns": [
+          6,
+          21
+        ]
+      },
+      {
+        "episodeId": 27,
+        "mazeIndex": 1,
+        "environmentSeed": 119000009,
+        "ghostSeed": 120000027,
+        "exitColumns": [
+          6,
+          21
+        ]
+      }
+    ]
+  },
+  "resumedFrom": null
+}

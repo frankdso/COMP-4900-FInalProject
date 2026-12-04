@@ -1,0 +1,23 @@
+{
+  "rules": {
+    "nearer": {
+      "slots": 9,
+      "changed": 9,
+      "detours": 0,
+      "shortenings": 0,
+      "meanExtraSeconds": -9.514814814814814,
+      "netCaptures": 0,
+      "detourMazes": []
+    },
+    "farther": {
+      "slots": 9,
+      "changed": 7,
+      "detours": 0,
+      "shortenings": 0,
+      "meanExtraSeconds": -7.225925925925926,
+      "netCaptures": 3,
+      "detourMazes": []
+    }
+  },
+  "nominated": null
+}

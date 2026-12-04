@@ -1,0 +1,22 @@
+{
+  "approved": true,
+  "approvedAtUtc": "2026-12-02T20:13:35.733154+00:00",
+  "approvalRecord": "User explicitly approved the proposed two-primary plus one-secondary lineup in the conversation.",
+  "planSha256": "60daf45928201e7599ca4e5e2b2b031e14cd449f373a8814551a5e83565a369b",
+  "frozenSha256": "2de26698c7d6b1436dc499ff960d94d9fef551732b0c38da4830ee66c748784a",
+  "calibrationSha256": "b01756a27daee15d3b518cf4a637daab525169029fd3a82148d8297eb81e52fd",
+  "secondaryPlanSha256": "b8546fe6fcd7d9c29612e197d1e804c5f24630ac51fad8475c7661142c75dbdb",
+  "secondaryFrozenSha256": "65864aa896576ed05f2b7e4bd901462661c727ea07bbe4a08c3112fdfaba7050",
+  "secondaryCalibrationSha256": "1aa0f086261861799fc8cd0ae3cba6f1a1ddd50fdea989066c21b1b4dc6507d0",
+  "secondaryReferenceSha256": "2b98c931b5894dcffc15d79713f7de000f9a161fb547680412393b9d5147f5b1",
+  "primarySeeds": [
+    "31003",
+    "31004"
+  ],
+  "secondarySeed": "31002",
+  "pacmanSha256": {
+    "P0": "b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548",
+    "P1": "fb80d0a11f7c162a010d99995cdc87d5165643a8b45ff57c85a114f8caa53026",
+    "P1-Control": "eec175a46a6753fabcee10a37d12329a09e96079d79c5ccb9e3bf9c063f2e7df"
+  }
+}

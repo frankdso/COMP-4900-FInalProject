@@ -1,0 +1,36 @@
+[
+  {
+    "episode": 0,
+    "mazeIndex": 0,
+    "environmentSeed": 1255946771,
+    "seed": 1255946771,
+    "outcome": "timeout",
+    "captures": 0,
+    "lifeLost": false,
+    "stepCount": 30,
+    "elapsedSeconds": 1.0,
+    "teamScoreSeconds": 0.9999999999999993,
+    "simulationFrames": 30,
+    "movementChoiceFrames": 4,
+    "ghostMovementChoices": 6,
+    "messageDecisionFrames": 0,
+    "episodeWallSeconds": 0.12240880005992949
+  },
+  {
+    "episode": 1,
+    "mazeIndex": 1,
+    "environmentSeed": 549447127,
+    "seed": 549447127,
+    "outcome": "timeout",
+    "captures": 0,
+    "lifeLost": false,
+    "stepCount": 30,
+    "elapsedSeconds": 1.0,
+    "teamScoreSeconds": 0.9999999999999993,
+    "simulationFrames": 30,
+    "movementChoiceFrames": 3,
+    "ghostMovementChoices": 5,
+    "messageDecisionFrames": 0,
+    "episodeWallSeconds": 0.13220139988698065
+  }
+]

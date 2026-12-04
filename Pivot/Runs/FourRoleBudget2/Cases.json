@@ -1,0 +1,1579 @@
+[
+  {
+    "episodeId": 0,
+    "mazeIndex": 0,
+    "environmentSeed": 119000000,
+    "ghostSeed": 120000000,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "outcome": "escaped",
+    "frames": 601,
+    "seconds": 20.03333333333333,
+    "captures": 3,
+    "budgetViolation": true,
+    "firstLifeSeconds": 4.566666666666666,
+    "originalScore": 14.033333333333331,
+    "roleChanges": 0,
+    "contacts": [
+      {
+        "contactFrame": 137,
+        "ghostIndex": 0,
+        "lastChoice": [
+          127,
+          true,
+          "leftGuard"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 275,
+        "ghostIndex": 0,
+        "lastChoice": [
+          264,
+          true,
+          "leftGuard"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 416,
+        "ghostIndex": 0,
+        "lastChoice": [
+          402,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "leftGuard"
+      }
+    ],
+    "traceSha256": "33d58d9c60357eee79d9a4dc5386acf134d2172b3251ab46c4b8e5b89e4bf858",
+    "auditKey": "0-[6, 15]-33d58d9c60357eee79d9a4dc5386acf134d2172b3251ab46c4b8e5b89e4bf858"
+  },
+  {
+    "episodeId": 1,
+    "mazeIndex": 1,
+    "environmentSeed": 119000004,
+    "ghostSeed": 120000001,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "outcome": "escaped",
+    "frames": 348,
+    "seconds": 11.6,
+    "captures": 0,
+    "budgetViolation": false,
+    "firstLifeSeconds": 11.6,
+    "originalScore": 11.6,
+    "roleChanges": 1,
+    "contacts": [],
+    "traceSha256": "56d7bd681647a13ec7f80b796d5e4f3a3c1419365327d106a7d1960949e5e6cd",
+    "auditKey": "1-[6, 18]-56d7bd681647a13ec7f80b796d5e4f3a3c1419365327d106a7d1960949e5e6cd"
+  },
+  {
+    "episodeId": 2,
+    "mazeIndex": 0,
+    "environmentSeed": 119000003,
+    "ghostSeed": 120000002,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "lives_exhausted",
+    "frames": 783,
+    "seconds": 26.099999999999998,
+    "captures": 5,
+    "budgetViolation": true,
+    "firstLifeSeconds": 4.633333333333333,
+    "originalScore": -10,
+    "roleChanges": 0,
+    "contacts": [
+      {
+        "contactFrame": 139,
+        "ghostIndex": 0,
+        "lastChoice": [
+          127,
+          true,
+          "leftGuard"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 281,
+        "ghostIndex": 0,
+        "lastChoice": [
+          266,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 423,
+        "ghostIndex": 0,
+        "lastChoice": [
+          408,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 583,
+        "ghostIndex": 0,
+        "lastChoice": [
+          570,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 3,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 783,
+        "ghostIndex": 3,
+        "lastChoice": [
+          765,
+          false,
+          "rightGuard"
+        ],
+        "capturesBefore": 4,
+        "contactRole": "rightGuard"
+      }
+    ],
+    "traceSha256": "1f13f3ac749066fc42829c6e316e78ca7dc6f6ea00baee988bca6bde9622bdc9",
+    "auditKey": "0-[6, 21]-1f13f3ac749066fc42829c6e316e78ca7dc6f6ea00baee988bca6bde9622bdc9"
+  },
+  {
+    "episodeId": 3,
+    "mazeIndex": 1,
+    "environmentSeed": 119000000,
+    "ghostSeed": 120000003,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 832,
+    "seconds": 27.733333333333334,
+    "captures": 4,
+    "budgetViolation": true,
+    "firstLifeSeconds": 2.2,
+    "originalScore": 19.733333333333334,
+    "roleChanges": 10,
+    "contacts": [
+      {
+        "contactFrame": 66,
+        "ghostIndex": 2,
+        "lastChoice": [
+          25,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 153,
+        "ghostIndex": 3,
+        "lastChoice": [
+          121,
+          false,
+          "pursuer"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "pursuer"
+      },
+      {
+        "contactFrame": 349,
+        "ghostIndex": 0,
+        "lastChoice": [
+          340,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 618,
+        "ghostIndex": 1,
+        "lastChoice": [
+          609,
+          false,
+          "rightGuard"
+        ],
+        "capturesBefore": 3,
+        "contactRole": "rightGuard"
+      }
+    ],
+    "traceSha256": "9fea550ef16e4d71ac29cd8265f0dd795720a1e2eebeb52825c92d3508ed73b2",
+    "auditKey": "1-[6, 21]-9fea550ef16e4d71ac29cd8265f0dd795720a1e2eebeb52825c92d3508ed73b2"
+  },
+  {
+    "episodeId": 4,
+    "mazeIndex": 0,
+    "environmentSeed": 119000001,
+    "ghostSeed": 120000004,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "outcome": "lives_exhausted",
+    "frames": 715,
+    "seconds": 23.833333333333332,
+    "captures": 5,
+    "budgetViolation": true,
+    "firstLifeSeconds": 4.766666666666667,
+    "originalScore": -10,
+    "roleChanges": 0,
+    "contacts": [
+      {
+        "contactFrame": 143,
+        "ghostIndex": 2,
+        "lastChoice": [
+          142,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 286,
+        "ghostIndex": 2,
+        "lastChoice": [
+          285,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 429,
+        "ghostIndex": 2,
+        "lastChoice": [
+          428,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 572,
+        "ghostIndex": 2,
+        "lastChoice": [
+          571,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 3,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 715,
+        "ghostIndex": 2,
+        "lastChoice": [
+          714,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 4,
+        "contactRole": "cutoff"
+      }
+    ],
+    "traceSha256": "818101945ad5e3587381f4b181688970619330042f62a330c0b4c34223bae5f3",
+    "auditKey": "0-[12, 21]-818101945ad5e3587381f4b181688970619330042f62a330c0b4c34223bae5f3"
+  },
+  {
+    "episodeId": 5,
+    "mazeIndex": 1,
+    "environmentSeed": 119000001,
+    "ghostSeed": 120000005,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "outcome": "escaped",
+    "frames": 214,
+    "seconds": 7.133333333333333,
+    "captures": 0,
+    "budgetViolation": false,
+    "firstLifeSeconds": 7.133333333333333,
+    "originalScore": 7.133333333333333,
+    "roleChanges": 2,
+    "contacts": [],
+    "traceSha256": "343d7ca5136a3bde068b940ec96a27d1f553d6c34a0e08402e61fb76595aee64",
+    "auditKey": "1-[9, 18]-343d7ca5136a3bde068b940ec96a27d1f553d6c34a0e08402e61fb76595aee64"
+  },
+  {
+    "episodeId": 6,
+    "mazeIndex": 0,
+    "environmentSeed": 119000002,
+    "ghostSeed": 120000006,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "outcome": "escaped",
+    "frames": 601,
+    "seconds": 20.03333333333333,
+    "captures": 3,
+    "budgetViolation": true,
+    "firstLifeSeconds": 4.566666666666666,
+    "originalScore": 14.033333333333331,
+    "roleChanges": 0,
+    "contacts": [
+      {
+        "contactFrame": 137,
+        "ghostIndex": 0,
+        "lastChoice": [
+          127,
+          true,
+          "leftGuard"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 275,
+        "ghostIndex": 0,
+        "lastChoice": [
+          264,
+          true,
+          "leftGuard"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 416,
+        "ghostIndex": 0,
+        "lastChoice": [
+          402,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "leftGuard"
+      }
+    ],
+    "traceSha256": "33d58d9c60357eee79d9a4dc5386acf134d2172b3251ab46c4b8e5b89e4bf858",
+    "auditKey": "0-[6, 15]-33d58d9c60357eee79d9a4dc5386acf134d2172b3251ab46c4b8e5b89e4bf858"
+  },
+  {
+    "episodeId": 7,
+    "mazeIndex": 1,
+    "environmentSeed": 119000007,
+    "ghostSeed": 120000007,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 523,
+    "seconds": 17.433333333333334,
+    "captures": 4,
+    "budgetViolation": true,
+    "firstLifeSeconds": 2.2,
+    "originalScore": 9.433333333333334,
+    "roleChanges": 9,
+    "contacts": [
+      {
+        "contactFrame": 66,
+        "ghostIndex": 2,
+        "lastChoice": [
+          25,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 153,
+        "ghostIndex": 3,
+        "lastChoice": [
+          121,
+          false,
+          "pursuer"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "pursuer"
+      },
+      {
+        "contactFrame": 231,
+        "ghostIndex": 2,
+        "lastChoice": [
+          220,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "pursuer"
+      },
+      {
+        "contactFrame": 309,
+        "ghostIndex": 2,
+        "lastChoice": [
+          298,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 3,
+        "contactRole": "pursuer"
+      }
+    ],
+    "traceSha256": "f94656d17e85f61d6f08ec1e0f4f27747b3d208c4910418c56b9b2d3f23c01c6",
+    "auditKey": "1-[9, 21]-f94656d17e85f61d6f08ec1e0f4f27747b3d208c4910418c56b9b2d3f23c01c6"
+  },
+  {
+    "episodeId": 8,
+    "mazeIndex": 0,
+    "environmentSeed": 119000007,
+    "ghostSeed": 120000008,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "lives_exhausted",
+    "frames": 783,
+    "seconds": 26.099999999999998,
+    "captures": 5,
+    "budgetViolation": true,
+    "firstLifeSeconds": 4.633333333333333,
+    "originalScore": -10,
+    "roleChanges": 0,
+    "contacts": [
+      {
+        "contactFrame": 139,
+        "ghostIndex": 0,
+        "lastChoice": [
+          127,
+          true,
+          "leftGuard"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 281,
+        "ghostIndex": 0,
+        "lastChoice": [
+          266,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 423,
+        "ghostIndex": 0,
+        "lastChoice": [
+          408,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 583,
+        "ghostIndex": 0,
+        "lastChoice": [
+          570,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 3,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 783,
+        "ghostIndex": 3,
+        "lastChoice": [
+          765,
+          false,
+          "rightGuard"
+        ],
+        "capturesBefore": 4,
+        "contactRole": "rightGuard"
+      }
+    ],
+    "traceSha256": "1f13f3ac749066fc42829c6e316e78ca7dc6f6ea00baee988bca6bde9622bdc9",
+    "auditKey": "0-[6, 21]-1f13f3ac749066fc42829c6e316e78ca7dc6f6ea00baee988bca6bde9622bdc9"
+  },
+  {
+    "episodeId": 9,
+    "mazeIndex": 1,
+    "environmentSeed": 119000005,
+    "ghostSeed": 120000009,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "outcome": "escaped",
+    "frames": 348,
+    "seconds": 11.6,
+    "captures": 0,
+    "budgetViolation": false,
+    "firstLifeSeconds": 11.6,
+    "originalScore": 11.6,
+    "roleChanges": 1,
+    "contacts": [],
+    "traceSha256": "56d7bd681647a13ec7f80b796d5e4f3a3c1419365327d106a7d1960949e5e6cd",
+    "auditKey": "1-[6, 18]-56d7bd681647a13ec7f80b796d5e4f3a3c1419365327d106a7d1960949e5e6cd"
+  },
+  {
+    "episodeId": 10,
+    "mazeIndex": 0,
+    "environmentSeed": 119000004,
+    "ghostSeed": 120000010,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "outcome": "lives_exhausted",
+    "frames": 715,
+    "seconds": 23.833333333333332,
+    "captures": 5,
+    "budgetViolation": true,
+    "firstLifeSeconds": 4.766666666666667,
+    "originalScore": -10,
+    "roleChanges": 0,
+    "contacts": [
+      {
+        "contactFrame": 143,
+        "ghostIndex": 2,
+        "lastChoice": [
+          142,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 286,
+        "ghostIndex": 2,
+        "lastChoice": [
+          285,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 429,
+        "ghostIndex": 2,
+        "lastChoice": [
+          428,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 572,
+        "ghostIndex": 2,
+        "lastChoice": [
+          571,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 3,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 715,
+        "ghostIndex": 2,
+        "lastChoice": [
+          714,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 4,
+        "contactRole": "cutoff"
+      }
+    ],
+    "traceSha256": "818101945ad5e3587381f4b181688970619330042f62a330c0b4c34223bae5f3",
+    "auditKey": "0-[12, 21]-818101945ad5e3587381f4b181688970619330042f62a330c0b4c34223bae5f3"
+  },
+  {
+    "episodeId": 11,
+    "mazeIndex": 1,
+    "environmentSeed": 119000002,
+    "ghostSeed": 120000011,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 832,
+    "seconds": 27.733333333333334,
+    "captures": 4,
+    "budgetViolation": true,
+    "firstLifeSeconds": 2.2,
+    "originalScore": 19.733333333333334,
+    "roleChanges": 10,
+    "contacts": [
+      {
+        "contactFrame": 66,
+        "ghostIndex": 2,
+        "lastChoice": [
+          25,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 153,
+        "ghostIndex": 3,
+        "lastChoice": [
+          121,
+          false,
+          "pursuer"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "pursuer"
+      },
+      {
+        "contactFrame": 349,
+        "ghostIndex": 0,
+        "lastChoice": [
+          340,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 618,
+        "ghostIndex": 1,
+        "lastChoice": [
+          609,
+          false,
+          "rightGuard"
+        ],
+        "capturesBefore": 3,
+        "contactRole": "rightGuard"
+      }
+    ],
+    "traceSha256": "9fea550ef16e4d71ac29cd8265f0dd795720a1e2eebeb52825c92d3508ed73b2",
+    "auditKey": "1-[6, 21]-9fea550ef16e4d71ac29cd8265f0dd795720a1e2eebeb52825c92d3508ed73b2"
+  },
+  {
+    "episodeId": 12,
+    "mazeIndex": 0,
+    "environmentSeed": 119000005,
+    "ghostSeed": 120000012,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "outcome": "escaped",
+    "frames": 601,
+    "seconds": 20.03333333333333,
+    "captures": 3,
+    "budgetViolation": true,
+    "firstLifeSeconds": 4.566666666666666,
+    "originalScore": 14.033333333333331,
+    "roleChanges": 0,
+    "contacts": [
+      {
+        "contactFrame": 137,
+        "ghostIndex": 0,
+        "lastChoice": [
+          127,
+          true,
+          "leftGuard"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 275,
+        "ghostIndex": 0,
+        "lastChoice": [
+          264,
+          true,
+          "leftGuard"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 416,
+        "ghostIndex": 0,
+        "lastChoice": [
+          402,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "leftGuard"
+      }
+    ],
+    "traceSha256": "33d58d9c60357eee79d9a4dc5386acf134d2172b3251ab46c4b8e5b89e4bf858",
+    "auditKey": "0-[6, 15]-33d58d9c60357eee79d9a4dc5386acf134d2172b3251ab46c4b8e5b89e4bf858"
+  },
+  {
+    "episodeId": 13,
+    "mazeIndex": 1,
+    "environmentSeed": 119000003,
+    "ghostSeed": 120000013,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "outcome": "escaped",
+    "frames": 214,
+    "seconds": 7.133333333333333,
+    "captures": 0,
+    "budgetViolation": false,
+    "firstLifeSeconds": 7.133333333333333,
+    "originalScore": 7.133333333333333,
+    "roleChanges": 2,
+    "contacts": [],
+    "traceSha256": "343d7ca5136a3bde068b940ec96a27d1f553d6c34a0e08402e61fb76595aee64",
+    "auditKey": "1-[9, 18]-343d7ca5136a3bde068b940ec96a27d1f553d6c34a0e08402e61fb76595aee64"
+  },
+  {
+    "episodeId": 14,
+    "mazeIndex": 0,
+    "environmentSeed": 119000023,
+    "ghostSeed": 120000014,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "lives_exhausted",
+    "frames": 783,
+    "seconds": 26.099999999999998,
+    "captures": 5,
+    "budgetViolation": true,
+    "firstLifeSeconds": 4.633333333333333,
+    "originalScore": -10,
+    "roleChanges": 0,
+    "contacts": [
+      {
+        "contactFrame": 139,
+        "ghostIndex": 0,
+        "lastChoice": [
+          127,
+          true,
+          "leftGuard"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 281,
+        "ghostIndex": 0,
+        "lastChoice": [
+          266,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 423,
+        "ghostIndex": 0,
+        "lastChoice": [
+          408,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 583,
+        "ghostIndex": 0,
+        "lastChoice": [
+          570,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 3,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 783,
+        "ghostIndex": 3,
+        "lastChoice": [
+          765,
+          false,
+          "rightGuard"
+        ],
+        "capturesBefore": 4,
+        "contactRole": "rightGuard"
+      }
+    ],
+    "traceSha256": "1f13f3ac749066fc42829c6e316e78ca7dc6f6ea00baee988bca6bde9622bdc9",
+    "auditKey": "0-[6, 21]-1f13f3ac749066fc42829c6e316e78ca7dc6f6ea00baee988bca6bde9622bdc9"
+  },
+  {
+    "episodeId": 15,
+    "mazeIndex": 1,
+    "environmentSeed": 119000019,
+    "ghostSeed": 120000015,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 523,
+    "seconds": 17.433333333333334,
+    "captures": 4,
+    "budgetViolation": true,
+    "firstLifeSeconds": 2.2,
+    "originalScore": 9.433333333333334,
+    "roleChanges": 9,
+    "contacts": [
+      {
+        "contactFrame": 66,
+        "ghostIndex": 2,
+        "lastChoice": [
+          25,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 153,
+        "ghostIndex": 3,
+        "lastChoice": [
+          121,
+          false,
+          "pursuer"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "pursuer"
+      },
+      {
+        "contactFrame": 231,
+        "ghostIndex": 2,
+        "lastChoice": [
+          220,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "pursuer"
+      },
+      {
+        "contactFrame": 309,
+        "ghostIndex": 2,
+        "lastChoice": [
+          298,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 3,
+        "contactRole": "pursuer"
+      }
+    ],
+    "traceSha256": "f94656d17e85f61d6f08ec1e0f4f27747b3d208c4910418c56b9b2d3f23c01c6",
+    "auditKey": "1-[9, 21]-f94656d17e85f61d6f08ec1e0f4f27747b3d208c4910418c56b9b2d3f23c01c6"
+  },
+  {
+    "episodeId": 16,
+    "mazeIndex": 0,
+    "environmentSeed": 119000006,
+    "ghostSeed": 120000016,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "outcome": "lives_exhausted",
+    "frames": 715,
+    "seconds": 23.833333333333332,
+    "captures": 5,
+    "budgetViolation": true,
+    "firstLifeSeconds": 4.766666666666667,
+    "originalScore": -10,
+    "roleChanges": 0,
+    "contacts": [
+      {
+        "contactFrame": 143,
+        "ghostIndex": 2,
+        "lastChoice": [
+          142,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 286,
+        "ghostIndex": 2,
+        "lastChoice": [
+          285,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 429,
+        "ghostIndex": 2,
+        "lastChoice": [
+          428,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 572,
+        "ghostIndex": 2,
+        "lastChoice": [
+          571,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 3,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 715,
+        "ghostIndex": 2,
+        "lastChoice": [
+          714,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 4,
+        "contactRole": "cutoff"
+      }
+    ],
+    "traceSha256": "818101945ad5e3587381f4b181688970619330042f62a330c0b4c34223bae5f3",
+    "auditKey": "0-[12, 21]-818101945ad5e3587381f4b181688970619330042f62a330c0b4c34223bae5f3"
+  },
+  {
+    "episodeId": 17,
+    "mazeIndex": 1,
+    "environmentSeed": 119000008,
+    "ghostSeed": 120000017,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "outcome": "escaped",
+    "frames": 348,
+    "seconds": 11.6,
+    "captures": 0,
+    "budgetViolation": false,
+    "firstLifeSeconds": 11.6,
+    "originalScore": 11.6,
+    "roleChanges": 1,
+    "contacts": [],
+    "traceSha256": "56d7bd681647a13ec7f80b796d5e4f3a3c1419365327d106a7d1960949e5e6cd",
+    "auditKey": "1-[6, 18]-56d7bd681647a13ec7f80b796d5e4f3a3c1419365327d106a7d1960949e5e6cd"
+  },
+  {
+    "episodeId": 18,
+    "mazeIndex": 0,
+    "environmentSeed": 119000008,
+    "ghostSeed": 120000018,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "outcome": "escaped",
+    "frames": 601,
+    "seconds": 20.03333333333333,
+    "captures": 3,
+    "budgetViolation": true,
+    "firstLifeSeconds": 4.566666666666666,
+    "originalScore": 14.033333333333331,
+    "roleChanges": 0,
+    "contacts": [
+      {
+        "contactFrame": 137,
+        "ghostIndex": 0,
+        "lastChoice": [
+          127,
+          true,
+          "leftGuard"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 275,
+        "ghostIndex": 0,
+        "lastChoice": [
+          264,
+          true,
+          "leftGuard"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 416,
+        "ghostIndex": 0,
+        "lastChoice": [
+          402,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "leftGuard"
+      }
+    ],
+    "traceSha256": "33d58d9c60357eee79d9a4dc5386acf134d2172b3251ab46c4b8e5b89e4bf858",
+    "auditKey": "0-[6, 15]-33d58d9c60357eee79d9a4dc5386acf134d2172b3251ab46c4b8e5b89e4bf858"
+  },
+  {
+    "episodeId": 19,
+    "mazeIndex": 1,
+    "environmentSeed": 119000006,
+    "ghostSeed": 120000019,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 832,
+    "seconds": 27.733333333333334,
+    "captures": 4,
+    "budgetViolation": true,
+    "firstLifeSeconds": 2.2,
+    "originalScore": 19.733333333333334,
+    "roleChanges": 10,
+    "contacts": [
+      {
+        "contactFrame": 66,
+        "ghostIndex": 2,
+        "lastChoice": [
+          25,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 153,
+        "ghostIndex": 3,
+        "lastChoice": [
+          121,
+          false,
+          "pursuer"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "pursuer"
+      },
+      {
+        "contactFrame": 349,
+        "ghostIndex": 0,
+        "lastChoice": [
+          340,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 618,
+        "ghostIndex": 1,
+        "lastChoice": [
+          609,
+          false,
+          "rightGuard"
+        ],
+        "capturesBefore": 3,
+        "contactRole": "rightGuard"
+      }
+    ],
+    "traceSha256": "9fea550ef16e4d71ac29cd8265f0dd795720a1e2eebeb52825c92d3508ed73b2",
+    "auditKey": "1-[6, 21]-9fea550ef16e4d71ac29cd8265f0dd795720a1e2eebeb52825c92d3508ed73b2"
+  },
+  {
+    "episodeId": 20,
+    "mazeIndex": 0,
+    "environmentSeed": 119000024,
+    "ghostSeed": 120000020,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "lives_exhausted",
+    "frames": 783,
+    "seconds": 26.099999999999998,
+    "captures": 5,
+    "budgetViolation": true,
+    "firstLifeSeconds": 4.633333333333333,
+    "originalScore": -10,
+    "roleChanges": 0,
+    "contacts": [
+      {
+        "contactFrame": 139,
+        "ghostIndex": 0,
+        "lastChoice": [
+          127,
+          true,
+          "leftGuard"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 281,
+        "ghostIndex": 0,
+        "lastChoice": [
+          266,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 423,
+        "ghostIndex": 0,
+        "lastChoice": [
+          408,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 583,
+        "ghostIndex": 0,
+        "lastChoice": [
+          570,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 3,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 783,
+        "ghostIndex": 3,
+        "lastChoice": [
+          765,
+          false,
+          "rightGuard"
+        ],
+        "capturesBefore": 4,
+        "contactRole": "rightGuard"
+      }
+    ],
+    "traceSha256": "1f13f3ac749066fc42829c6e316e78ca7dc6f6ea00baee988bca6bde9622bdc9",
+    "auditKey": "0-[6, 21]-1f13f3ac749066fc42829c6e316e78ca7dc6f6ea00baee988bca6bde9622bdc9"
+  },
+  {
+    "episodeId": 21,
+    "mazeIndex": 1,
+    "environmentSeed": 119000028,
+    "ghostSeed": 120000021,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "outcome": "escaped",
+    "frames": 214,
+    "seconds": 7.133333333333333,
+    "captures": 0,
+    "budgetViolation": false,
+    "firstLifeSeconds": 7.133333333333333,
+    "originalScore": 7.133333333333333,
+    "roleChanges": 2,
+    "contacts": [],
+    "traceSha256": "343d7ca5136a3bde068b940ec96a27d1f553d6c34a0e08402e61fb76595aee64",
+    "auditKey": "1-[9, 18]-343d7ca5136a3bde068b940ec96a27d1f553d6c34a0e08402e61fb76595aee64"
+  },
+  {
+    "episodeId": 22,
+    "mazeIndex": 0,
+    "environmentSeed": 119000018,
+    "ghostSeed": 120000022,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "outcome": "lives_exhausted",
+    "frames": 715,
+    "seconds": 23.833333333333332,
+    "captures": 5,
+    "budgetViolation": true,
+    "firstLifeSeconds": 4.766666666666667,
+    "originalScore": -10,
+    "roleChanges": 0,
+    "contacts": [
+      {
+        "contactFrame": 143,
+        "ghostIndex": 2,
+        "lastChoice": [
+          142,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 286,
+        "ghostIndex": 2,
+        "lastChoice": [
+          285,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 429,
+        "ghostIndex": 2,
+        "lastChoice": [
+          428,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 572,
+        "ghostIndex": 2,
+        "lastChoice": [
+          571,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 3,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 715,
+        "ghostIndex": 2,
+        "lastChoice": [
+          714,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 4,
+        "contactRole": "cutoff"
+      }
+    ],
+    "traceSha256": "818101945ad5e3587381f4b181688970619330042f62a330c0b4c34223bae5f3",
+    "auditKey": "0-[12, 21]-818101945ad5e3587381f4b181688970619330042f62a330c0b4c34223bae5f3"
+  },
+  {
+    "episodeId": 23,
+    "mazeIndex": 1,
+    "environmentSeed": 119000022,
+    "ghostSeed": 120000023,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 523,
+    "seconds": 17.433333333333334,
+    "captures": 4,
+    "budgetViolation": true,
+    "firstLifeSeconds": 2.2,
+    "originalScore": 9.433333333333334,
+    "roleChanges": 9,
+    "contacts": [
+      {
+        "contactFrame": 66,
+        "ghostIndex": 2,
+        "lastChoice": [
+          25,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 153,
+        "ghostIndex": 3,
+        "lastChoice": [
+          121,
+          false,
+          "pursuer"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "pursuer"
+      },
+      {
+        "contactFrame": 231,
+        "ghostIndex": 2,
+        "lastChoice": [
+          220,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "pursuer"
+      },
+      {
+        "contactFrame": 309,
+        "ghostIndex": 2,
+        "lastChoice": [
+          298,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 3,
+        "contactRole": "pursuer"
+      }
+    ],
+    "traceSha256": "f94656d17e85f61d6f08ec1e0f4f27747b3d208c4910418c56b9b2d3f23c01c6",
+    "auditKey": "1-[9, 21]-f94656d17e85f61d6f08ec1e0f4f27747b3d208c4910418c56b9b2d3f23c01c6"
+  },
+  {
+    "episodeId": 24,
+    "mazeIndex": 0,
+    "environmentSeed": 119000009,
+    "ghostSeed": 120000024,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "outcome": "escaped",
+    "frames": 601,
+    "seconds": 20.03333333333333,
+    "captures": 3,
+    "budgetViolation": true,
+    "firstLifeSeconds": 4.566666666666666,
+    "originalScore": 14.033333333333331,
+    "roleChanges": 0,
+    "contacts": [
+      {
+        "contactFrame": 137,
+        "ghostIndex": 0,
+        "lastChoice": [
+          127,
+          true,
+          "leftGuard"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 275,
+        "ghostIndex": 0,
+        "lastChoice": [
+          264,
+          true,
+          "leftGuard"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 416,
+        "ghostIndex": 0,
+        "lastChoice": [
+          402,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "leftGuard"
+      }
+    ],
+    "traceSha256": "33d58d9c60357eee79d9a4dc5386acf134d2172b3251ab46c4b8e5b89e4bf858",
+    "auditKey": "0-[6, 15]-33d58d9c60357eee79d9a4dc5386acf134d2172b3251ab46c4b8e5b89e4bf858"
+  },
+  {
+    "episodeId": 25,
+    "mazeIndex": 1,
+    "environmentSeed": 119000011,
+    "ghostSeed": 120000025,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "outcome": "escaped",
+    "frames": 348,
+    "seconds": 11.6,
+    "captures": 0,
+    "budgetViolation": false,
+    "firstLifeSeconds": 11.6,
+    "originalScore": 11.6,
+    "roleChanges": 1,
+    "contacts": [],
+    "traceSha256": "56d7bd681647a13ec7f80b796d5e4f3a3c1419365327d106a7d1960949e5e6cd",
+    "auditKey": "1-[6, 18]-56d7bd681647a13ec7f80b796d5e4f3a3c1419365327d106a7d1960949e5e6cd"
+  },
+  {
+    "episodeId": 26,
+    "mazeIndex": 0,
+    "environmentSeed": 119000025,
+    "ghostSeed": 120000026,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "lives_exhausted",
+    "frames": 783,
+    "seconds": 26.099999999999998,
+    "captures": 5,
+    "budgetViolation": true,
+    "firstLifeSeconds": 4.633333333333333,
+    "originalScore": -10,
+    "roleChanges": 0,
+    "contacts": [
+      {
+        "contactFrame": 139,
+        "ghostIndex": 0,
+        "lastChoice": [
+          127,
+          true,
+          "leftGuard"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 281,
+        "ghostIndex": 0,
+        "lastChoice": [
+          266,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 423,
+        "ghostIndex": 0,
+        "lastChoice": [
+          408,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 583,
+        "ghostIndex": 0,
+        "lastChoice": [
+          570,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 3,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 783,
+        "ghostIndex": 3,
+        "lastChoice": [
+          765,
+          false,
+          "rightGuard"
+        ],
+        "capturesBefore": 4,
+        "contactRole": "rightGuard"
+      }
+    ],
+    "traceSha256": "1f13f3ac749066fc42829c6e316e78ca7dc6f6ea00baee988bca6bde9622bdc9",
+    "auditKey": "0-[6, 21]-1f13f3ac749066fc42829c6e316e78ca7dc6f6ea00baee988bca6bde9622bdc9"
+  },
+  {
+    "episodeId": 27,
+    "mazeIndex": 1,
+    "environmentSeed": 119000009,
+    "ghostSeed": 120000027,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "outcome": "escaped",
+    "frames": 832,
+    "seconds": 27.733333333333334,
+    "captures": 4,
+    "budgetViolation": true,
+    "firstLifeSeconds": 2.2,
+    "originalScore": 19.733333333333334,
+    "roleChanges": 10,
+    "contacts": [
+      {
+        "contactFrame": 66,
+        "ghostIndex": 2,
+        "lastChoice": [
+          25,
+          false,
+          "cutoff"
+        ],
+        "capturesBefore": 0,
+        "contactRole": "cutoff"
+      },
+      {
+        "contactFrame": 153,
+        "ghostIndex": 3,
+        "lastChoice": [
+          121,
+          false,
+          "pursuer"
+        ],
+        "capturesBefore": 1,
+        "contactRole": "pursuer"
+      },
+      {
+        "contactFrame": 349,
+        "ghostIndex": 0,
+        "lastChoice": [
+          340,
+          false,
+          "leftGuard"
+        ],
+        "capturesBefore": 2,
+        "contactRole": "leftGuard"
+      },
+      {
+        "contactFrame": 618,
+        "ghostIndex": 1,
+        "lastChoice": [
+          609,
+          false,
+          "rightGuard"
+        ],
+        "capturesBefore": 3,
+        "contactRole": "rightGuard"
+      }
+    ],
+    "traceSha256": "9fea550ef16e4d71ac29cd8265f0dd795720a1e2eebeb52825c92d3508ed73b2",
+    "auditKey": "1-[6, 21]-9fea550ef16e4d71ac29cd8265f0dd795720a1e2eebeb52825c92d3508ed73b2"
+  }
+]

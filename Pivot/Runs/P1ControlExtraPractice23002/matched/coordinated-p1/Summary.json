@@ -1,0 +1,21 @@
+{
+  "episodes": 28,
+  "escapes": 28,
+  "escapeRate": 1.0,
+  "escapeRateWilson95": [
+    0.8793566952341543,
+    0.9999999999999998
+  ],
+  "gameOvers": 0,
+  "timeouts": 0,
+  "meanCapturesAllEpisodes": 0.2857142857142857,
+  "meanCapturesSuccessfulEscapes": 0.2857142857142857,
+  "meanSuccessfulEscapeSeconds": 20.038095238095238,
+  "medianSuccessfulEscapeSeconds": 13.4,
+  "distinctMazeExitPairs": 7,
+  "meanObjectiveSeconds": -20.038095238095238,
+  "meanReversals": 29.571428571428573,
+  "meanTraveledPixels": 1518.2857142857179,
+  "checkpointSha256": "fb80d0a11f7c162a010d99995cdc87d5165643a8b45ff57c85a114f8caa53026",
+  "wallSeconds": 80.81199999991804
+}

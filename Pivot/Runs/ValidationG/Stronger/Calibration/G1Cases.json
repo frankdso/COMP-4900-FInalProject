@@ -1,0 +1,450 @@
+[
+  {
+    "episodeId": 0,
+    "mazeIndex": 0,
+    "environmentSeed": 663000003,
+    "ghostSeed": 664000001,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "pacmanStyle": "avoidTraffic",
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 500,
+    "seconds": 16.666666666666668,
+    "pacmanObjective": -240.0
+  },
+  {
+    "episodeId": 1,
+    "mazeIndex": 1,
+    "environmentSeed": 663000007,
+    "ghostSeed": 664000002,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "pacmanStyle": "fallbackExit",
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 290,
+    "seconds": 9.666666666666666,
+    "pacmanObjective": -240.0
+  },
+  {
+    "episodeId": 2,
+    "mazeIndex": 0,
+    "environmentSeed": 663000001,
+    "ghostSeed": 664000003,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "pacmanStyle": "fixedExit",
+    "outcome": "escaped",
+    "captures": 0,
+    "frames": 164,
+    "seconds": 5.466666666666667,
+    "pacmanObjective": -5.466666666666667
+  },
+  {
+    "episodeId": 3,
+    "mazeIndex": 1,
+    "environmentSeed": 663000003,
+    "ghostSeed": 664000004,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "pacmanStyle": "avoidTraffic",
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 490,
+    "seconds": 16.333333333333332,
+    "pacmanObjective": -240.0
+  },
+  {
+    "episodeId": 4,
+    "mazeIndex": 0,
+    "environmentSeed": 663000002,
+    "ghostSeed": 664000005,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "pacmanStyle": "fallbackExit",
+    "outcome": "escaped",
+    "captures": 0,
+    "frames": 164,
+    "seconds": 5.466666666666667,
+    "pacmanObjective": -5.466666666666667
+  },
+  {
+    "episodeId": 5,
+    "mazeIndex": 1,
+    "environmentSeed": 663000001,
+    "ghostSeed": 664000006,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "pacmanStyle": "fixedExit",
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 250,
+    "seconds": 8.333333333333334,
+    "pacmanObjective": -240.0
+  },
+  {
+    "episodeId": 6,
+    "mazeIndex": 0,
+    "environmentSeed": 663000006,
+    "ghostSeed": 664000007,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "pacmanStyle": "avoidTraffic",
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 439,
+    "seconds": 14.633333333333333,
+    "pacmanObjective": -240.0
+  },
+  {
+    "episodeId": 7,
+    "mazeIndex": 1,
+    "environmentSeed": 663000005,
+    "ghostSeed": 664000008,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "pacmanStyle": "fallbackExit",
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 290,
+    "seconds": 9.666666666666666,
+    "pacmanObjective": -240.0
+  },
+  {
+    "episodeId": 8,
+    "mazeIndex": 0,
+    "environmentSeed": 663000005,
+    "ghostSeed": 664000009,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "pacmanStyle": "fixedExit",
+    "outcome": "escaped",
+    "captures": 0,
+    "frames": 164,
+    "seconds": 5.466666666666667,
+    "pacmanObjective": -5.466666666666667
+  },
+  {
+    "episodeId": 9,
+    "mazeIndex": 1,
+    "environmentSeed": 663000011,
+    "ghostSeed": 664000010,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "pacmanStyle": "avoidTraffic",
+    "outcome": "escaped",
+    "captures": 1,
+    "frames": 403,
+    "seconds": 13.433333333333334,
+    "pacmanObjective": -13.433333333333334
+  },
+  {
+    "episodeId": 10,
+    "mazeIndex": 0,
+    "environmentSeed": 663000004,
+    "ghostSeed": 664000011,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "pacmanStyle": "fallbackExit",
+    "outcome": "escaped",
+    "captures": 0,
+    "frames": 164,
+    "seconds": 5.466666666666667,
+    "pacmanObjective": -5.466666666666667
+  },
+  {
+    "episodeId": 11,
+    "mazeIndex": 1,
+    "environmentSeed": 663000004,
+    "ghostSeed": 664000012,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "pacmanStyle": "fixedExit",
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 250,
+    "seconds": 8.333333333333334,
+    "pacmanObjective": -240.0
+  },
+  {
+    "episodeId": 12,
+    "mazeIndex": 0,
+    "environmentSeed": 663000007,
+    "ghostSeed": 664000013,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "pacmanStyle": "avoidTraffic",
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 431,
+    "seconds": 14.366666666666667,
+    "pacmanObjective": -240.0
+  },
+  {
+    "episodeId": 13,
+    "mazeIndex": 1,
+    "environmentSeed": 663000002,
+    "ghostSeed": 664000014,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "pacmanStyle": "fallbackExit",
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 290,
+    "seconds": 9.666666666666666,
+    "pacmanObjective": -240.0
+  },
+  {
+    "episodeId": 14,
+    "mazeIndex": 0,
+    "environmentSeed": 663000008,
+    "ghostSeed": 664000015,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "pacmanStyle": "fixedExit",
+    "outcome": "escaped",
+    "captures": 0,
+    "frames": 164,
+    "seconds": 5.466666666666667,
+    "pacmanObjective": -5.466666666666667
+  },
+  {
+    "episodeId": 15,
+    "mazeIndex": 1,
+    "environmentSeed": 663000014,
+    "ghostSeed": 664000016,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "pacmanStyle": "avoidTraffic",
+    "outcome": "escaped",
+    "captures": 2,
+    "frames": 700,
+    "seconds": 23.333333333333332,
+    "pacmanObjective": -23.333333333333332
+  },
+  {
+    "episodeId": 16,
+    "mazeIndex": 0,
+    "environmentSeed": 663000009,
+    "ghostSeed": 664000017,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "pacmanStyle": "fallbackExit",
+    "outcome": "escaped",
+    "captures": 2,
+    "frames": 398,
+    "seconds": 13.266666666666666,
+    "pacmanObjective": -13.266666666666666
+  },
+  {
+    "episodeId": 17,
+    "mazeIndex": 1,
+    "environmentSeed": 663000013,
+    "ghostSeed": 664000018,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "pacmanStyle": "fixedExit",
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 250,
+    "seconds": 8.333333333333334,
+    "pacmanObjective": -240.0
+  },
+  {
+    "episodeId": 18,
+    "mazeIndex": 0,
+    "environmentSeed": 663000011,
+    "ghostSeed": 664000019,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "pacmanStyle": "avoidTraffic",
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 431,
+    "seconds": 14.366666666666667,
+    "pacmanObjective": -240.0
+  },
+  {
+    "episodeId": 19,
+    "mazeIndex": 1,
+    "environmentSeed": 663000006,
+    "ghostSeed": 664000020,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "pacmanStyle": "fallbackExit",
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 298,
+    "seconds": 9.933333333333334,
+    "pacmanObjective": -240.0
+  },
+  {
+    "episodeId": 20,
+    "mazeIndex": 0,
+    "environmentSeed": 663000019,
+    "ghostSeed": 664000021,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "pacmanStyle": "fixedExit",
+    "outcome": "escaped",
+    "captures": 0,
+    "frames": 164,
+    "seconds": 5.466666666666667,
+    "pacmanObjective": -5.466666666666667
+  },
+  {
+    "episodeId": 21,
+    "mazeIndex": 1,
+    "environmentSeed": 663000008,
+    "ghostSeed": 664000022,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "pacmanStyle": "avoidTraffic",
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 678,
+    "seconds": 22.6,
+    "pacmanObjective": -240.0
+  },
+  {
+    "episodeId": 22,
+    "mazeIndex": 0,
+    "environmentSeed": 663000010,
+    "ghostSeed": 664000023,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "pacmanStyle": "fallbackExit",
+    "outcome": "escaped",
+    "captures": 0,
+    "frames": 164,
+    "seconds": 5.466666666666667,
+    "pacmanObjective": -5.466666666666667
+  },
+  {
+    "episodeId": 23,
+    "mazeIndex": 1,
+    "environmentSeed": 663000025,
+    "ghostSeed": 664000024,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "pacmanStyle": "fixedExit",
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 250,
+    "seconds": 8.333333333333334,
+    "pacmanObjective": -240.0
+  },
+  {
+    "episodeId": 24,
+    "mazeIndex": 1,
+    "environmentSeed": 663000018,
+    "ghostSeed": 664000026,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "pacmanStyle": "avoidTraffic",
+    "outcome": "escaped",
+    "captures": 0,
+    "frames": 189,
+    "seconds": 6.3,
+    "pacmanObjective": -6.3
+  },
+  {
+    "episodeId": 25,
+    "mazeIndex": 1,
+    "environmentSeed": 663000012,
+    "ghostSeed": 664000028,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "pacmanStyle": "fallbackExit",
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 290,
+    "seconds": 9.666666666666666,
+    "pacmanObjective": -240.0
+  },
+  {
+    "episodeId": 26,
+    "mazeIndex": 1,
+    "environmentSeed": 663000009,
+    "ghostSeed": 664000030,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "pacmanStyle": "fixedExit",
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "frames": 250,
+    "seconds": 8.333333333333334,
+    "pacmanObjective": -240.0
+  },
+  {
+    "episodeId": 27,
+    "mazeIndex": 1,
+    "environmentSeed": 663000028,
+    "ghostSeed": 664000032,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "pacmanStyle": "avoidTraffic",
+    "outcome": "escaped",
+    "captures": 0,
+    "frames": 252,
+    "seconds": 8.4,
+    "pacmanObjective": -8.4
+  }
+]

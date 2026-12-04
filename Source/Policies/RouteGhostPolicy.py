@@ -41,7 +41,7 @@ class RouteGhostPolicy(LearnedGhostPolicy):
                             if edge.origin == actor.node and edge.direction == int(action)
                             and observation.agentId in edge.allowedAgents), actor.target)
         def routeToActor(other):
-            # Approximate reach to a moving actor via either corridor endpoint.
+
             return min(getRouteDistances(observation.connections, observation.agentId, endpoint).get(destination, float('inf'))
                        + math.dist(endpoint, other.position) for endpoint in (other.node, other.target))
         pacmanDistance = routeToActor(observation.state.agents[0])
@@ -51,6 +51,6 @@ class RouteGhostPolicy(LearnedGhostPolicy):
                                if other.agentId != observation.agentId)
         degree = sum(edge.origin == destination and edge.direction != 3 and observation.agentId in edge.allowedAgents
                      for edge in observation.connections)
-        # Cap inaccessible paths at four screen widths, with the same fixed scale.
+
         routes = [min(value, 1792.0) / 448.0 for value in (pacmanDistance, *exitDistances, teammateDistance)]
         return np.concatenate((basic, np.array([*routes, degree / 4.0])))

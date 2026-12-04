@@ -1,0 +1,2106 @@
+{
+  "status": "completed_episode_budget",
+  "sourceRevision": "c292e2f800fc34baf8d16b95d8cce9ebede61e84",
+  "p0Sha256": "b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548",
+  "sourceArchiveSha256": "8b30776a19f884c1278982851809c5e58637de174cea4dbadd6774745ccced47",
+  "inputHashes": {
+    "Plan.json": "7c86526979c64ff9d8a19539db2bab85c18097e7df0c37aeb531bcb1348e176b",
+    "Report.json": "c8580604f3f978a44eab570aaa46323bc0b83e4289da2eb6213c99a9cd940349",
+    "Evaluations.json": "bd6534a0a4fe03d0c58d566d17e04cd57e15b9140069078c1cb744f102266451",
+    "TrainingHistory.json": "8fb31c6ca954c0ac3054f7345a4c9e18d6b978db9151f826b129150f688d719b",
+    "PPOUpdates.json": "f3cd138b8e697db81c726f9c7f0e77e8851454be503f601159937489e3f8e481"
+  },
+  "reportingSourceSha256": "400f4eeb3ec8778c485504b3f4a4660ce8d6ddaad09f3d63546b823d287d04d6",
+  "configuration": {
+    "experimentId": "G1-TeacherFree-Replication-Seed18002",
+    "status": "replication_authorized",
+    "owner": "Francis D Souza",
+    "hypothesis": "The first seed?s penalized score gain and lower capture rate are reproducible from a fresh G1 initialization. Report both results and decompose score changes into credited delay and capture costs.",
+    "p0Checkpoint": "Artifacts/PacmanTimeRuns/PilotV3Seed21000/FinalPacman.pt",
+    "p0Sha256": "b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548",
+    "policyFamily": "time-objective-double-dqn-v1",
+    "config": {
+      "seed": 18002,
+      "episodes": 100,
+      "demonstrationEpisodes": 0,
+      "demonstrationUpdates": 0,
+      "communication": false,
+      "maxEpisodeSteps": 3600,
+      "capturePenaltySeconds": 2.0,
+      "batchEpisodes": 4,
+      "epochs": 3,
+      "minibatchSize": 128,
+      "learningRate": 0.0003,
+      "clipRatio": 0.2,
+      "gaeLambda": 0.98,
+      "entropyWeight": 0.005
+    },
+    "budget": {
+      "maximumTrainingFrames": 360000,
+      "expectedCpuMinutes": "5-20 provisional; tiny-smoke throughput is not a training estimate guarantee",
+      "wallLimitMinutesIncludingEvaluations": 30,
+      "workers": 1,
+      "torchThreads": 1,
+      "onLimit": "Save an interrupted, non-final run after a safe episode/update boundary; do not label a partial budget as completed."
+    },
+    "developmentEvaluation": {
+      "suiteSeed": 119000000,
+      "cases": 28,
+      "horizonSeconds": 120,
+      "checkpointEpisodes": [
+        0,
+        25,
+        50,
+        100
+      ],
+      "ghostModes": "silent explicitly, including reload",
+      "baselines": [
+        "same initial shared neural policy",
+        "RandomGhostPolicy",
+        "PursuitGhostPolicy",
+        "CoordinatedGhostTeam"
+      ],
+      "primaryMetrics": [
+        "paired penalized team-score gain seconds",
+        "elimination rate",
+        "alive timeout rate",
+        "captures",
+        "escape rate"
+      ],
+      "diagnostics": [
+        "per-maze and exit-pair scores",
+        "meaningful choice frames",
+        "individual ghost choices",
+        "optimizer updates",
+        "training returns",
+        "wall time",
+        "finite parameters",
+        "selected traces"
+      ],
+      "interpretation": "Development feasibility only. No held-out superiority or learned-cooperation claim from one seed."
+    },
+    "progressCriterionProposed": {
+      "meanScoreGainSecondsAtLeast": 0.5,
+      "eliminationRateNoHigherThanInitial": true,
+      "reportPairedBootstrapAndBothMazes": true,
+      "uncertaintySpansZero": "inconclusive, not established improvement"
+    },
+    "fallbackGate": "If stable but no useful improvement, inspect choice density, gradients, reward scaling/GAE and exploration. Seek approval for one justified change or a second bounded independent-seed check. Teacher assistance is separately approved and must compare rule teacher, imitation-only and imitation-plus-PPO; never silently switch or claim independent discovery.",
+    "outputDirectoryProposed": "Pivot/Runs/G1TeacherFreePilotSeed18002",
+    "outputDirectoryMustBeNew": true,
+    "requiredArtifacts": [
+      "plan and exact cases",
+      "Git base/source hashes/patch identity",
+      "initial/scheduled/final or interrupted checkpoints",
+      "training and development histories",
+      "frames/choices/updates/runtime",
+      "P0 and output hashes",
+      "failures and limitations",
+      "AI-assistance/human-review record"
+    ],
+    "captureSensitivity": "lambda2/5/10 is separate; no sweep in this pilot or main P1/control contrast",
+    "finalHoldout": "Not used by this pilot; reserve and document a fresh suite only after checking experiment history.",
+    "runnerStatus": "Independent bounded replication with the previously verified runner.",
+    "professorApproval": "pending; no documentary confirmation accessible",
+    "humanTrainingApproval": "Explicit chat approval for one independent repeat under the original caps.",
+    "scenarioSeparation": "Reject training (mazeIndex, environmentSeed) pairs reserved by development evaluation. Same seven layouts/exit pairs remain shared; this is not unseen-maze evaluation.",
+    "replicatesExperimentId": "G1-TeacherFree-Feasibility-20261114-Seed18001"
+  },
+  "run": {
+    "status": "completed_episode_budget",
+    "reason": null,
+    "episodesCompleted": 100,
+    "metrics": {
+      "simulationFrames": 27770,
+      "movementChoiceFrames": 3649,
+      "ghostMovementChoices": 4477,
+      "messageDecisionFrames": 0,
+      "gradientUpdates": 696,
+      "actorGradientUpdates": 686,
+      "criticGradientUpdates": 696
+    },
+    "partialFrames": 0,
+    "wallSeconds": 351.2970000000205,
+    "p0Unchanged": true,
+    "senderUnchanged": true,
+    "parametersFinite": true,
+    "trainingDevelopmentResetSeedOverlap": 0,
+    "separation": "Reset-seed-disjoint cases; same seven layout/exit configurations, not unseen mazes.",
+    "checkpointHashes": {
+      "Episode0.pt": "4227af8c7b8250c931bf40355270ac253723d5c86daaea09e923825cdcefc705",
+      "Episode1.pt": "f2fd250cec6e3613d612b54519db67cffed3eb8505824198e725e59f1ebc78be",
+      "Episode10.pt": "9286cf3d4f3af6fab2cdfdb4b8ff6fe2cfb079488c3d4601b234de80b81cb328",
+      "Episode100.pt": "b10ad1abb5a3885b141ad06d77c5a8e318bdd7dff66d12d8b9812575a3e4c265",
+      "Episode11.pt": "f36db4c2ba207a9625615f522eac42684f3dded2ef87292a8c7223bf3874bce0",
+      "Episode12.pt": "fda121f13e61ea52eadda9fc92e9e4d76c4f474906798910a43d7c33b5b6eb90",
+      "Episode13.pt": "ae40709991d6b828bd7d368e926c76265d3e7ba408e3dc25232f73ccad4eebf7",
+      "Episode14.pt": "ffabb562f1fe14fdd0f4a3d8803a8999241d01063a0f86b3578cf18fe5bd68ce",
+      "Episode15.pt": "da9f61f16626603d125d9017ae534387c1102674263b3a14ca1290ece1fcf8d0",
+      "Episode16.pt": "c20dc662a75045f2327ab8e75f7ff5d2641dad395cfdcbde0bd02c2281376a4e",
+      "Episode17.pt": "cede2ba0715c4b603a33f54b323384920886f5bec98fc3eec134a25eeb71e016",
+      "Episode18.pt": "2ece531dabe88835922c8651e60e333bb7f86a18a9f45ab700e570906f822e85",
+      "Episode19.pt": "fe201ffd3426f726add3fda7230e1733952a145ac53e15c75ae864fb07d6b9dd",
+      "Episode2.pt": "1ad09ecbe6186d025ad97b409b386b44c076762734841fe2be92118c567da982",
+      "Episode20.pt": "d63e134e6cc38fe83cadc8d8ed29d43a3d20c86d005812fda2d9292164da137e",
+      "Episode21.pt": "47914c70674eadc85dfef5251dd57c196f179c2fcaf73b8b7208b12ad94f18e0",
+      "Episode22.pt": "6001412cc90b2d1e19425a2c3a3870eeede4af7f222b00bd4c9d1591a8f6898c",
+      "Episode23.pt": "1dd0dc9db578c8d2899e17ed7acf5835ec879ef60c7ec92f77c3dfb6033550c9",
+      "Episode24.pt": "a3c04521541f463f4740ca8909f57660faa4b672ad3f3ab281abe45f28c2e0a3",
+      "Episode25.pt": "1db91c51847b0810414019079be183e47d54e110d9ab1b69d30cf0beab22d131",
+      "Episode26.pt": "4d4d1fa2f679cab336b59fd83ed761c86d6ba1fa46f2e83b85570669f238f2aa",
+      "Episode27.pt": "bc935780c46802f430ea3e312bc2420e10ab9df0505b039adef23449e24e5f89",
+      "Episode28.pt": "e84a5aa5b2e2941aa1fd0b198e6ff39cee05d984bf16f2acf45473b474f72348",
+      "Episode29.pt": "8950904c53799cd2d92bdc9623f29875aa16f25aef200a347b021716379116b6",
+      "Episode3.pt": "4146876204951c4cc0c2cc0fe168b683c9196f32e09e3863905967c485cedc0f",
+      "Episode30.pt": "fe834a21370e7544b8fbb10316450c36ca789623b5cfbf520d8ada80d4b84c5b",
+      "Episode31.pt": "5c0b8c4033642e0a17760c62814d21cd28c4aeb27d55fb2ef4301519b0a6abc5",
+      "Episode32.pt": "d9a071476017943815fda6dd2e146b34434d6f7a28cf63c08eee677888890fa7",
+      "Episode33.pt": "986149deadb4a12d85c9856b3304b7678ea2e3d1b85ac890aa6c40f6b6f26454",
+      "Episode34.pt": "c4fdf04ea42aabf06aada5d252e5577e7dffdfe273377ce89e440bfd84707fa6",
+      "Episode35.pt": "53276d474eee902ffc4147dc05a49e181fbd81837e76736d070a474b2c2b0f29",
+      "Episode36.pt": "994ee4e23c788190532303e0022b7696922cdcfa1bf31f692a7af7c2a82cdefa",
+      "Episode37.pt": "3202fe27bae7c56bcfb818a78ffd6717976355f0574096de548a9b43c54bab9e",
+      "Episode38.pt": "a9dab1273b5c7ac6bec4bd3f886e447694e6cb7cb1e5b3eb25ecea33a81a02ef",
+      "Episode39.pt": "be0235530343e537e52d2c5eb6cd4b5c77a65e7c7103dbbb784a9688012221c1",
+      "Episode4.pt": "1491ea0f0817467982004648143320ec0519830c7a98ef7b6234be572818482d",
+      "Episode40.pt": "8fcba83f663a89669004e1b6469b6d99ab9fbad6a08e5f2fee7179d0907ccb6e",
+      "Episode41.pt": "7a275caefc0e2802bddc51e94ee6db2000e397fb010981bc8d1c3936382f0063",
+      "Episode42.pt": "82cd2f0c77c2da04bc5a54bffe18bdf2d719fb815c88bafdefb6e0f33631095c",
+      "Episode43.pt": "52c6946aee7c59a968199fa64b1a1de3098c40d5aed22865127f14f4b55bfb0a",
+      "Episode44.pt": "ad1d17617cc7c6fd8bfa60b091cc44aac337adffe4735dea550e800c4b56b77e",
+      "Episode45.pt": "96f9cb984cfc4c1b83e3694531030136d43c2801bde1cdd7e9674572b4e2fb8f",
+      "Episode46.pt": "66d12949b919b822bce8c9bf2ecd5ba6e037f9ea4a308ce4a49d5d18eb0e0f95",
+      "Episode47.pt": "f7b368e1f377279cfca1e8d27aa284696fee4516923f323233273ad33f15303e",
+      "Episode48.pt": "e98bd6652ab915426ea5f08ac60edac13eafc44fbe94d8100be96a9e22c7359c",
+      "Episode49.pt": "9a90445ff8d3b9b13440e0add4294cc431c0dbf0e3102674dd2debc1b16aec32",
+      "Episode5.pt": "cc18d25b0160437ee1f63bfac18ab443ffda714ae5e7c27f3c54f1493238c646",
+      "Episode50.pt": "a5d7abfa20f7deefc081e8cbd944ca8a6771dab383a1acc3dcdc5092ec2b8113",
+      "Episode51.pt": "1d7b61e1be791cec572666e7e18b7cba4121486c73b26d477ae3971e08ea74e4",
+      "Episode52.pt": "44d6a3d6f6d41ffa3cbcf2010fe8b313b186d4dfc114f68c0945a31ffe26d79b",
+      "Episode53.pt": "d146cc404c860b2fe73a629fa1ae2d31c5486a444002e30049597571a0717355",
+      "Episode54.pt": "5def754ef1f1d7e9a87a6fb0df81d5f56c75f66ef5bdbba412f2db3e5549be63",
+      "Episode55.pt": "e6b98961bb92f8304963d0592bfe8877d611877e840518806272c2e76aee48b3",
+      "Episode56.pt": "16a0c5de4ae6b1fc337e97db43254d4fe4c5eec14a3c7bfe6da15a3f17b756b4",
+      "Episode57.pt": "c16bf9e9e50ce27e87a70396568f0f9bfe7f9b37f7e81ac2d1553984f9202584",
+      "Episode58.pt": "513795631d6ffddf2534ea2d4116c4dc96d7c9cf5f4a495b5820cfff43fc75de",
+      "Episode59.pt": "807093100545e2c22318580c8a300264d55681e1ee6feee053d533c5c4030cdb",
+      "Episode6.pt": "94ada3a15d36a66d6f8e02c5b77f4e8ec52e2f88e5172c4127722a8c506a27f8",
+      "Episode60.pt": "978165d6eae7560b2aa862cd1917bbda0ece54cb07a44bf40a09b5be14d40da4",
+      "Episode61.pt": "0fc05347bebc00c9a700c17322df2a6cf65d4d74245c93cc8d76a5136f3e7951",
+      "Episode62.pt": "80771dd925b1ad07b365cfd336d964963a68e07dcd56146e55ee439c9c6f7baf",
+      "Episode63.pt": "7e214cf8ea63b7f52ee9d955ddcf4efbcd28e6a15bd8e792af5fdc590bfabbe1",
+      "Episode64.pt": "5ab6c02fcde92a96cb9a64ec65b6a1cf4c5bab3d673c0aaec70d05f5830d9b68",
+      "Episode65.pt": "893e93b3362bb0c2925f130df4ac0bdef08f51b919a89b15c3603e9b98bade21",
+      "Episode66.pt": "d62e8be996c61dd881add09f1f7a050c5d2a15ca54721438d1ab52f761d44907",
+      "Episode67.pt": "86ce0d03706b3e0afa18b6d87d08b059d0e0503c7e9c50dc21fb59ca8da78fed",
+      "Episode68.pt": "8419257eb446d216ceeb7d41383d80f2f3d7a202dbf600edabe6c450f4b3a08a",
+      "Episode69.pt": "2c2e39dce7f063a32881315a338cd9072731eff3f0aae8f0ede36a2fc63fba6d",
+      "Episode7.pt": "aa7637fd7c3ddfc375fbf30cab3407cd9ce06847b27c876f1a04b0b6afe6cd76",
+      "Episode70.pt": "7583d83ad7477ab030b09804f6a7b2ecb13f157eb8dd81e81e2507f599996b26",
+      "Episode71.pt": "e0bd5349a0d177b1097d6b5d67b5f2e492f4b79a60678739b2977a442dba559a",
+      "Episode72.pt": "97c7b60f46800d0fb09150c5c397551222a662fe0173bb3664482342fea7a490",
+      "Episode73.pt": "e8d98930785d76f2deefc642aa91d754a73eefd6a421c0e345c078f338d02795",
+      "Episode74.pt": "c505bf99a41004ab8e3c89f5ae5a4781adde2534edb01271105843a70da02796",
+      "Episode75.pt": "43a5fe5ae61fae1f0107fae6ec50c137e9884aba43cd2102d184a79887229277",
+      "Episode76.pt": "84aff96285e403e9251a8d4563b18fd89bd016f16fcfe78f09ff5af1062b7a1a",
+      "Episode77.pt": "f4cc338251fbfe64fc240485780b06b775ba29b04237919e0cf7b9729675f77b",
+      "Episode78.pt": "cc40dea66f5a46555cf36499d23916b4d09a55552644dcc4242b5254cc654292",
+      "Episode79.pt": "6a64bd319452b518b59b862038922d93a2b4177ce248dc7b24fc7b17e07842f5",
+      "Episode8.pt": "8fefdc10834488feb0cf9434908a252cc9ff0cecffcc551775f626b2576a1d7c",
+      "Episode80.pt": "8258d46e7f72edc53cff477ece5fcd153e652194c40b8562623f44e2484749f7",
+      "Episode81.pt": "2cd75126ce109908c6865f5c36813b73d5130506d7b246ec20d559bef92c720d",
+      "Episode82.pt": "d7a06bd8e652db9a28e04d2121e461e1dfe169146865aacc1940c28ce9bee073",
+      "Episode83.pt": "3a6df56656d9cc6ef8052d42887ed5ed685fc602f0db78ba1ab153aa907ca6e4",
+      "Episode84.pt": "b253a326cc542c70439294e83be9d438bdbd31619b8ad10cddb087e29342623c",
+      "Episode85.pt": "8233de7dfb93b4590690cb51ef85dbdc0578ceb1c9b52a858205b79c77d8d2b4",
+      "Episode86.pt": "7a7bb467d2e3c7cbfbd0cc77339f59d1b52015cc844078b64c8dc36179215c94",
+      "Episode87.pt": "9587ecb5c6d48cadd68a9db195d68fbdfe1b1aa57d6d2280d20c468af8b6211f",
+      "Episode88.pt": "1ec98d114c32a2fe0a6bde55fbd264d61e7e0e6108fc216da64499b0030396fb",
+      "Episode89.pt": "0ef8ee3dd9e18054b91255016277c1cb323970153933fbd769120ac917eed38e",
+      "Episode9.pt": "defa1c59730bc4d63dc4592f76f337d461a33e88f31631658ad987d95ad55b3f",
+      "Episode90.pt": "ab0563cb58e0ec900215ba389e9163437f1d7815890812aa6c8c64c14bcc856c",
+      "Episode91.pt": "a95f8fe71b4bf5ba8970e6e1f03b3087eb5f1d6c20949398a17c460146e2c8c5",
+      "Episode92.pt": "674d34af2b7076ba0c1b2c59a0556329c181f8dd3b8a2349dd341f947a46d6e8",
+      "Episode93.pt": "89001518fbdf81a4416ee3d631a12d0e9c0f279f764b528ae6288086f2951918",
+      "Episode94.pt": "dd5d96fa4e4767786ebe760ad1b959e950309c1abc0a5b07c68cb60ed8729cc1",
+      "Episode95.pt": "968a91e2b797d97593d3f4dee7649457128eaa1ca30933fb1e55e995ff141a8c",
+      "Episode96.pt": "9030663911c0f90c1ea03af08d88bb0804da6891995a0d553bb1b0354e06896c",
+      "Episode97.pt": "9c00d38a1474a7f1cacfc2d3fc36437223b4e1f4701e6f4864e63665fe217ada",
+      "Episode98.pt": "974bfa7ad91733a54d0bef7837c568319fa7543bee90e155d714b94ec727867c",
+      "Episode99.pt": "3324b8e57fcf8a22b9c777a811d298132be9657baf19f811048c8162108c1cfa",
+      "Final.pt": "04c55c1dc01cc586417cdb2213293ccdfb93d074f308f465905776832d52cb9d",
+      "Recovery.Training.pt": "aaf7b621597d1dbbdfbc1590267fdcd9dfacd375445a8c3ac66b20d906211da8"
+    },
+    "limitations": [
+      "One development training seed; no final held-out test.",
+      "Partial trajectories saved but not converted to terminal episodes or PPO updates.",
+      "Recovery state is evidence; exact-resume tooling is not implemented.",
+      "AI-assisted implementation; human review and Mac verification outstanding."
+    ]
+  },
+  "scoreGainDecomposition": {
+    "Episode25": {
+      "creditedTimeComponentChangeSeconds": 1.6142857142857157,
+      "capturePenaltyReductionSeconds": -0.2142857142857144,
+      "commonSuccessfulCases": 25,
+      "commonSuccessfulEscapeTimeChangeSeconds": 1.2693333333333334
+    },
+    "Episode50": {
+      "creditedTimeComponentChangeSeconds": 1.6535714285714285,
+      "capturePenaltyReductionSeconds": -0.6428571428571432,
+      "commonSuccessfulCases": 24,
+      "commonSuccessfulEscapeTimeChangeSeconds": 1.2916666666666667
+    },
+    "Episode100": {
+      "creditedTimeComponentChangeSeconds": 1.682142857142857,
+      "capturePenaltyReductionSeconds": 0.1428571428571428,
+      "commonSuccessfulCases": 25,
+      "commonSuccessfulEscapeTimeChangeSeconds": 1.808
+    }
+  },
+  "summaries": {
+    "Episode0": {
+      "all": {
+        "cases": 28,
+        "meanPenalizedDelaySeconds": 5.915476190476172,
+        "meanDurationSeconds": 9.621428571428572,
+        "medianDurationSeconds": 7.116666666666667,
+        "successfulEscapes": 26,
+        "meanSuccessfulEscapeSeconds": 8.985897435897435,
+        "escapeRate": 0.9285714285714286,
+        "eliminationRate": 0.07142857142857142,
+        "timeoutRate": 0.0,
+        "meanCaptures": 1.2142857142857142,
+        "meanRemainingLives": 3.7857142857142856,
+        "simulationFrames": 8082,
+        "movementChoiceDensity": 0.13622865627319972,
+        "individualChoicesPerGhostFrame": 0.04237812422667656,
+        "wallSeconds": 30.06499999971129
+      },
+      "byMaze": {
+        "0": {
+          "cases": 14,
+          "meanPenalizedDelaySeconds": 5.726190476190465,
+          "meanDurationSeconds": 6.869047619047619,
+          "medianDurationSeconds": 5.933333333333334,
+          "successfulEscapes": 14,
+          "meanSuccessfulEscapeSeconds": 6.869047619047619,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.5714285714285714,
+          "meanRemainingLives": 4.428571428571429,
+          "simulationFrames": 2885,
+          "movementChoiceDensity": 0.14038128249566725,
+          "individualChoicesPerGhostFrame": 0.044454072790294626,
+          "wallSeconds": 10.235999999567866
+        },
+        "1": {
+          "cases": 14,
+          "meanPenalizedDelaySeconds": 6.104761904761879,
+          "meanDurationSeconds": 12.373809523809523,
+          "medianDurationSeconds": 11.483333333333334,
+          "successfulEscapes": 12,
+          "meanSuccessfulEscapeSeconds": 11.455555555555556,
+          "escapeRate": 0.8571428571428571,
+          "eliminationRate": 0.14285714285714285,
+          "timeoutRate": 0.0,
+          "meanCaptures": 1.8571428571428572,
+          "meanRemainingLives": 3.142857142857143,
+          "simulationFrames": 5197,
+          "movementChoiceDensity": 0.13392341735616703,
+          "individualChoicesPerGhostFrame": 0.041225707138733886,
+          "wallSeconds": 19.829000000143424
+        }
+      },
+      "byExitPair": {
+        "(0, (6, 15))": {
+          "cases": 5,
+          "meanPenalizedDelaySeconds": 5.293333333333326,
+          "meanDurationSeconds": 6.8933333333333335,
+          "medianDurationSeconds": 7.166666666666667,
+          "successfulEscapes": 5,
+          "meanSuccessfulEscapeSeconds": 6.8933333333333335,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.8,
+          "meanRemainingLives": 4.2,
+          "simulationFrames": 1034,
+          "movementChoiceDensity": 0.1344294003868472,
+          "individualChoicesPerGhostFrame": 0.044003868471953575,
+          "wallSeconds": 3.703999999910593
+        },
+        "(0, (6, 21))": {
+          "cases": 5,
+          "meanPenalizedDelaySeconds": 5.993333333333319,
+          "meanDurationSeconds": 7.593333333333333,
+          "medianDurationSeconds": 5.166666666666667,
+          "successfulEscapes": 5,
+          "meanSuccessfulEscapeSeconds": 7.593333333333333,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.8,
+          "meanRemainingLives": 4.2,
+          "simulationFrames": 1139,
+          "movementChoiceDensity": 0.13784021071115013,
+          "individualChoicesPerGhostFrame": 0.04477611940298507,
+          "wallSeconds": 4.032999999588355
+        },
+        "(0, (12, 21))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 5.933333333333322,
+          "meanDurationSeconds": 5.933333333333334,
+          "medianDurationSeconds": 5.933333333333334,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 5.933333333333334,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0,
+          "meanRemainingLives": 5,
+          "simulationFrames": 712,
+          "movementChoiceDensity": 0.15308988764044945,
+          "individualChoicesPerGhostFrame": 0.04459269662921348,
+          "wallSeconds": 2.499000000068918
+        },
+        "(1, (6, 18))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 8.366666666666642,
+          "meanDurationSeconds": 11.366666666666667,
+          "medianDurationSeconds": 10.6,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 11.366666666666667,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 1.5,
+          "meanRemainingLives": 3.5,
+          "simulationFrames": 1364,
+          "movementChoiceDensity": 0.14076246334310852,
+          "individualChoicesPerGhostFrame": 0.04252199413489736,
+          "wallSeconds": 5.265999999828637
+        },
+        "(1, (6, 21))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 0.6749999999999672,
+          "meanDurationSeconds": 15.616666666666665,
+          "medianDurationSeconds": 17.316666666666666,
+          "successfulEscapes": 2,
+          "meanSuccessfulEscapeSeconds": 13.35,
+          "escapeRate": 0.5,
+          "eliminationRate": 0.5,
+          "timeoutRate": 0.0,
+          "meanCaptures": 3,
+          "meanRemainingLives": 2,
+          "simulationFrames": 1874,
+          "movementChoiceDensity": 0.13180362860192102,
+          "individualChoicesPerGhostFrame": 0.04055496264674493,
+          "wallSeconds": 7.2350000001024455
+        },
+        "(1, (9, 18))": {
+          "cases": 3,
+          "meanPenalizedDelaySeconds": 10.344444444444411,
+          "meanDurationSeconds": 14.344444444444445,
+          "medianDurationSeconds": 11.8,
+          "successfulEscapes": 3,
+          "meanSuccessfulEscapeSeconds": 14.344444444444445,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 2,
+          "meanRemainingLives": 3,
+          "simulationFrames": 1291,
+          "movementChoiceDensity": 0.13013168086754454,
+          "individualChoicesPerGhostFrame": 0.03989155693261038,
+          "wallSeconds": 4.859000000171363
+        },
+        "(1, (9, 21))": {
+          "cases": 3,
+          "meanPenalizedDelaySeconds": 6.088888888888878,
+          "meanDurationSeconds": 7.422222222222222,
+          "medianDurationSeconds": 7.066666666666666,
+          "successfulEscapes": 3,
+          "meanSuccessfulEscapeSeconds": 7.422222222222222,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.6666666666666666,
+          "meanRemainingLives": 4.333333333333333,
+          "simulationFrames": 668,
+          "movementChoiceDensity": 0.13323353293413173,
+          "individualChoicesPerGhostFrame": 0.04303892215568862,
+          "wallSeconds": 2.469000000040978
+        }
+      }
+    },
+    "random": {
+      "all": {
+        "cases": 28,
+        "meanPenalizedDelaySeconds": 6.874999999999986,
+        "meanDurationSeconds": 8.017857142857142,
+        "medianDurationSeconds": 7.433333333333334,
+        "successfulEscapes": 28,
+        "meanSuccessfulEscapeSeconds": 8.017857142857142,
+        "escapeRate": 1.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 0.0,
+        "meanCaptures": 0.5714285714285714,
+        "meanRemainingLives": 4.428571428571429,
+        "simulationFrames": 6735,
+        "movementChoiceDensity": 0.1315515961395694,
+        "individualChoicesPerGhostFrame": 0.040979955456570155,
+        "wallSeconds": 15.281999999890104
+      },
+      "byMaze": {
+        "0": {
+          "cases": 14,
+          "meanPenalizedDelaySeconds": 5.811904761904751,
+          "meanDurationSeconds": 6.669047619047619,
+          "medianDurationSeconds": 6.25,
+          "successfulEscapes": 14,
+          "meanSuccessfulEscapeSeconds": 6.669047619047619,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.42857142857142855,
+          "meanRemainingLives": 4.571428571428571,
+          "simulationFrames": 2801,
+          "movementChoiceDensity": 0.13138164941092467,
+          "individualChoicesPerGhostFrame": 0.04230631917172439,
+          "wallSeconds": 6.016000000061467
+        },
+        "1": {
+          "cases": 14,
+          "meanPenalizedDelaySeconds": 7.93809523809522,
+          "meanDurationSeconds": 9.366666666666667,
+          "medianDurationSeconds": 7.866666666666666,
+          "successfulEscapes": 14,
+          "meanSuccessfulEscapeSeconds": 9.366666666666667,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.7142857142857143,
+          "meanRemainingLives": 4.285714285714286,
+          "simulationFrames": 3934,
+          "movementChoiceDensity": 0.13167259786476868,
+          "individualChoicesPerGhostFrame": 0.0400355871886121,
+          "wallSeconds": 9.265999999828637
+        }
+      },
+      "byExitPair": {
+        "(0, (6, 15))": {
+          "cases": 5,
+          "meanPenalizedDelaySeconds": 5.0599999999999925,
+          "meanDurationSeconds": 5.46,
+          "medianDurationSeconds": 4.966666666666667,
+          "successfulEscapes": 5,
+          "meanSuccessfulEscapeSeconds": 5.46,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.2,
+          "meanRemainingLives": 4.8,
+          "simulationFrames": 819,
+          "movementChoiceDensity": 0.14163614163614163,
+          "individualChoicesPerGhostFrame": 0.04365079365079365,
+          "wallSeconds": 1.7509999996982515
+        },
+        "(0, (6, 21))": {
+          "cases": 5,
+          "meanPenalizedDelaySeconds": 5.4866666666666575,
+          "meanDurationSeconds": 6.6866666666666665,
+          "medianDurationSeconds": 7.433333333333334,
+          "successfulEscapes": 5,
+          "meanSuccessfulEscapeSeconds": 6.6866666666666665,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.6,
+          "meanRemainingLives": 4.4,
+          "simulationFrames": 1003,
+          "movementChoiceDensity": 0.12562313060817548,
+          "individualChoicesPerGhostFrame": 0.04287138584247258,
+          "wallSeconds": 2.1250000004656613
+        },
+        "(0, (12, 21))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 7.158333333333317,
+          "meanDurationSeconds": 8.158333333333333,
+          "medianDurationSeconds": 7.366666666666666,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 8.158333333333333,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.5,
+          "meanRemainingLives": 4.5,
+          "simulationFrames": 979,
+          "movementChoiceDensity": 0.12870275791624106,
+          "individualChoicesPerGhostFrame": 0.040602655771195095,
+          "wallSeconds": 2.1399999998975545
+        },
+        "(1, (6, 18))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 7.883333333333314,
+          "meanDurationSeconds": 9.383333333333333,
+          "medianDurationSeconds": 8.6,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 9.383333333333333,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.75,
+          "meanRemainingLives": 4.25,
+          "simulationFrames": 1126,
+          "movementChoiceDensity": 0.13143872113676733,
+          "individualChoicesPerGhostFrame": 0.039742451154529304,
+          "wallSeconds": 2.702999999979511
+        },
+        "(1, (6, 21))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 9.541666666666643,
+          "meanDurationSeconds": 11.541666666666666,
+          "medianDurationSeconds": 12.6,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 11.541666666666666,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 1,
+          "meanRemainingLives": 4,
+          "simulationFrames": 1385,
+          "movementChoiceDensity": 0.12707581227436823,
+          "individualChoicesPerGhostFrame": 0.037184115523465705,
+          "wallSeconds": 3.313999999780208
+        },
+        "(1, (9, 18))": {
+          "cases": 3,
+          "meanPenalizedDelaySeconds": 5.999999999999987,
+          "meanDurationSeconds": 6.666666666666666,
+          "medianDurationSeconds": 6.333333333333333,
+          "successfulEscapes": 3,
+          "meanSuccessfulEscapeSeconds": 6.666666666666666,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.3333333333333333,
+          "meanRemainingLives": 4.666666666666667,
+          "simulationFrames": 600,
+          "movementChoiceDensity": 0.14333333333333334,
+          "individualChoicesPerGhostFrame": 0.04375,
+          "wallSeconds": 1.3900000001303852
+        },
+        "(1, (9, 21))": {
+          "cases": 3,
+          "meanPenalizedDelaySeconds": 7.811111111111094,
+          "meanDurationSeconds": 9.144444444444444,
+          "medianDurationSeconds": 7.466666666666667,
+          "successfulEscapes": 3,
+          "meanSuccessfulEscapeSeconds": 9.144444444444444,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.6666666666666666,
+          "meanRemainingLives": 4.333333333333333,
+          "simulationFrames": 823,
+          "movementChoiceDensity": 0.13122721749696234,
+          "individualChoicesPerGhostFrame": 0.0425273390036452,
+          "wallSeconds": 1.8589999999385327
+        }
+      },
+      "versusInitial": {
+        "pairedCases": 28,
+        "meanScoreGainSeconds": 0.9595238095238136,
+        "descriptivePairedBootstrap95": [
+          -0.9072916666666606,
+          3.2766964285714284
+        ],
+        "eliminationRateChange": -0.07142857142857142,
+        "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+      }
+    },
+    "pursuit": {
+      "all": {
+        "cases": 28,
+        "meanPenalizedDelaySeconds": 6.83571428571427,
+        "meanDurationSeconds": 7.121428571428571,
+        "medianDurationSeconds": 6.133333333333333,
+        "successfulEscapes": 28,
+        "meanSuccessfulEscapeSeconds": 7.121428571428571,
+        "escapeRate": 1.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 0.0,
+        "meanCaptures": 0.14285714285714285,
+        "meanRemainingLives": 4.857142857142857,
+        "simulationFrames": 5982,
+        "movementChoiceDensity": 0.1374122367101304,
+        "individualChoicesPerGhostFrame": 0.04137412236710131,
+        "wallSeconds": 13.640000000130385
+      },
+      "byMaze": {
+        "0": {
+          "cases": 14,
+          "meanPenalizedDelaySeconds": 5.242857142857134,
+          "meanDurationSeconds": 5.242857142857143,
+          "medianDurationSeconds": 4.966666666666667,
+          "successfulEscapes": 14,
+          "meanSuccessfulEscapeSeconds": 5.242857142857143,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0,
+          "meanRemainingLives": 5,
+          "simulationFrames": 2202,
+          "movementChoiceDensity": 0.14259763851044505,
+          "individualChoicesPerGhostFrame": 0.04450499545867393,
+          "wallSeconds": 4.8459999999031425
+        },
+        "1": {
+          "cases": 14,
+          "meanPenalizedDelaySeconds": 8.428571428571406,
+          "meanDurationSeconds": 9.0,
+          "medianDurationSeconds": 6.8,
+          "successfulEscapes": 14,
+          "meanSuccessfulEscapeSeconds": 9.0,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.2857142857142857,
+          "meanRemainingLives": 4.714285714285714,
+          "simulationFrames": 3780,
+          "movementChoiceDensity": 0.1343915343915344,
+          "individualChoicesPerGhostFrame": 0.03955026455026455,
+          "wallSeconds": 8.794000000227243
+        }
+      },
+      "byExitPair": {
+        "(0, (6, 15))": {
+          "cases": 5,
+          "meanPenalizedDelaySeconds": 4.966666666666659,
+          "meanDurationSeconds": 4.966666666666667,
+          "medianDurationSeconds": 4.966666666666667,
+          "successfulEscapes": 5,
+          "meanSuccessfulEscapeSeconds": 4.966666666666667,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0,
+          "meanRemainingLives": 5,
+          "simulationFrames": 745,
+          "movementChoiceDensity": 0.14093959731543623,
+          "individualChoicesPerGhostFrame": 0.0436241610738255,
+          "wallSeconds": 1.6240000000689179
+        },
+        "(0, (6, 21))": {
+          "cases": 5,
+          "meanPenalizedDelaySeconds": 4.966666666666659,
+          "meanDurationSeconds": 4.966666666666667,
+          "medianDurationSeconds": 4.966666666666667,
+          "successfulEscapes": 5,
+          "meanSuccessfulEscapeSeconds": 4.966666666666667,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0,
+          "meanRemainingLives": 5,
+          "simulationFrames": 745,
+          "movementChoiceDensity": 0.14093959731543623,
+          "individualChoicesPerGhostFrame": 0.0436241610738255,
+          "wallSeconds": 1.642999999690801
+        },
+        "(0, (12, 21))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 5.933333333333322,
+          "meanDurationSeconds": 5.933333333333334,
+          "medianDurationSeconds": 5.933333333333334,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 5.933333333333334,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0,
+          "meanRemainingLives": 5,
+          "simulationFrames": 712,
+          "movementChoiceDensity": 0.14606741573033707,
+          "individualChoicesPerGhostFrame": 0.046348314606741575,
+          "wallSeconds": 1.5790000001434237
+        },
+        "(1, (6, 18))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 13.199999999999957,
+          "meanDurationSeconds": 15.2,
+          "medianDurationSeconds": 15.2,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 15.2,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 1,
+          "meanRemainingLives": 4,
+          "simulationFrames": 1824,
+          "movementChoiceDensity": 0.12719298245614036,
+          "individualChoicesPerGhostFrame": 0.03728070175438596,
+          "wallSeconds": 4.28000000002794
+        },
+        "(1, (6, 21))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 6.799999999999986,
+          "meanDurationSeconds": 6.8,
+          "medianDurationSeconds": 6.8,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 6.8,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0,
+          "meanRemainingLives": 5,
+          "simulationFrames": 816,
+          "movementChoiceDensity": 0.1323529411764706,
+          "individualChoicesPerGhostFrame": 0.0392156862745098,
+          "wallSeconds": 1.8889999999664724
+        },
+        "(1, (9, 18))": {
+          "cases": 3,
+          "meanPenalizedDelaySeconds": 6.333333333333321,
+          "meanDurationSeconds": 6.333333333333333,
+          "medianDurationSeconds": 6.333333333333333,
+          "successfulEscapes": 3,
+          "meanSuccessfulEscapeSeconds": 6.333333333333333,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0,
+          "meanRemainingLives": 5,
+          "simulationFrames": 570,
+          "movementChoiceDensity": 0.14736842105263157,
+          "individualChoicesPerGhostFrame": 0.04342105263157895,
+          "wallSeconds": 1.2810000001918525
+        },
+        "(1, (9, 21))": {
+          "cases": 3,
+          "meanPenalizedDelaySeconds": 6.333333333333321,
+          "meanDurationSeconds": 6.333333333333333,
+          "medianDurationSeconds": 6.333333333333333,
+          "successfulEscapes": 3,
+          "meanSuccessfulEscapeSeconds": 6.333333333333333,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0,
+          "meanRemainingLives": 5,
+          "simulationFrames": 570,
+          "movementChoiceDensity": 0.14736842105263157,
+          "individualChoicesPerGhostFrame": 0.04342105263157895,
+          "wallSeconds": 1.3440000000409782
+        }
+      },
+      "versusInitial": {
+        "pairedCases": 28,
+        "meanScoreGainSeconds": 0.9202380952380983,
+        "descriptivePairedBootstrap95": [
+          -0.9201488095238038,
+          3.0505357142857146
+        ],
+        "eliminationRateChange": -0.07142857142857142,
+        "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+      }
+    },
+    "coordinated": {
+      "all": {
+        "cases": 28,
+        "meanPenalizedDelaySeconds": 13.435714285714349,
+        "meanDurationSeconds": 14.435714285714287,
+        "medianDurationSeconds": 12.0,
+        "successfulEscapes": 28,
+        "meanSuccessfulEscapeSeconds": 14.435714285714287,
+        "escapeRate": 1.0,
+        "eliminationRate": 0.0,
+        "timeoutRate": 0.0,
+        "meanCaptures": 0.5,
+        "meanRemainingLives": 4.5,
+        "simulationFrames": 12126,
+        "movementChoiceDensity": 0.1293913904007917,
+        "individualChoicesPerGhostFrame": 0.043089229754247074,
+        "wallSeconds": 43.25
+      },
+      "byMaze": {
+        "0": {
+          "cases": 14,
+          "meanPenalizedDelaySeconds": 11.91428571428568,
+          "meanDurationSeconds": 12.485714285714286,
+          "medianDurationSeconds": 11.333333333333334,
+          "successfulEscapes": 14,
+          "meanSuccessfulEscapeSeconds": 12.485714285714286,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.2857142857142857,
+          "meanRemainingLives": 4.714285714285714,
+          "simulationFrames": 5244,
+          "movementChoiceDensity": 0.13844393592677345,
+          "individualChoicesPerGhostFrame": 0.042477116704805494,
+          "wallSeconds": 17.623000000137836
+        },
+        "1": {
+          "cases": 14,
+          "meanPenalizedDelaySeconds": 14.957142857143015,
+          "meanDurationSeconds": 16.385714285714286,
+          "medianDurationSeconds": 12.0,
+          "successfulEscapes": 14,
+          "meanSuccessfulEscapeSeconds": 16.385714285714286,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.7142857142857143,
+          "meanRemainingLives": 4.285714285714286,
+          "simulationFrames": 6882,
+          "movementChoiceDensity": 0.12249346120313863,
+          "individualChoicesPerGhostFrame": 0.04355565242662017,
+          "wallSeconds": 25.626999999862164
+        }
+      },
+      "byExitPair": {
+        "(0, (6, 15))": {
+          "cases": 5,
+          "meanPenalizedDelaySeconds": 11.333333333333304,
+          "meanDurationSeconds": 11.333333333333334,
+          "medianDurationSeconds": 11.333333333333334,
+          "successfulEscapes": 5,
+          "meanSuccessfulEscapeSeconds": 11.333333333333334,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0,
+          "meanRemainingLives": 5,
+          "simulationFrames": 1700,
+          "movementChoiceDensity": 0.14705882352941177,
+          "individualChoicesPerGhostFrame": 0.041176470588235294,
+          "wallSeconds": 5.5149999998975545
+        },
+        "(0, (6, 21))": {
+          "cases": 5,
+          "meanPenalizedDelaySeconds": 15.733333333333288,
+          "meanDurationSeconds": 15.733333333333333,
+          "medianDurationSeconds": 15.733333333333333,
+          "successfulEscapes": 5,
+          "meanSuccessfulEscapeSeconds": 15.733333333333333,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0,
+          "meanRemainingLives": 5,
+          "simulationFrames": 2360,
+          "movementChoiceDensity": 0.1271186440677966,
+          "individualChoicesPerGhostFrame": 0.04184322033898305,
+          "wallSeconds": 7.920000000158325
+        },
+        "(0, (12, 21))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 7.866666666666645,
+          "meanDurationSeconds": 9.866666666666667,
+          "medianDurationSeconds": 9.866666666666667,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 9.866666666666667,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 1,
+          "meanRemainingLives": 4,
+          "simulationFrames": 1184,
+          "movementChoiceDensity": 0.14864864864864866,
+          "individualChoicesPerGhostFrame": 0.04560810810810811,
+          "wallSeconds": 4.188000000081956
+        },
+        "(1, (6, 18))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 7.399999999999984,
+          "meanDurationSeconds": 9.4,
+          "medianDurationSeconds": 9.4,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 9.4,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 1,
+          "meanRemainingLives": 4,
+          "simulationFrames": 1128,
+          "movementChoiceDensity": 0.11702127659574468,
+          "individualChoicesPerGhostFrame": 0.044326241134751775,
+          "wallSeconds": 4.172000000020489
+        },
+        "(1, (6, 21))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 11.999999999999968,
+          "meanDurationSeconds": 12.0,
+          "medianDurationSeconds": 12.0,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 12.0,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0,
+          "meanRemainingLives": 5,
+          "simulationFrames": 1440,
+          "movementChoiceDensity": 0.13333333333333333,
+          "individualChoicesPerGhostFrame": 0.041666666666666664,
+          "wallSeconds": 5.328999999677762
+        },
+        "(1, (9, 18))": {
+          "cases": 3,
+          "meanPenalizedDelaySeconds": 12.099999999999968,
+          "meanDurationSeconds": 12.1,
+          "medianDurationSeconds": 12.1,
+          "successfulEscapes": 3,
+          "meanSuccessfulEscapeSeconds": 12.1,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0,
+          "meanRemainingLives": 5,
+          "simulationFrames": 1089,
+          "movementChoiceDensity": 0.12121212121212122,
+          "individualChoicesPerGhostFrame": 0.046143250688705235,
+          "wallSeconds": 4.311999999918044
+        },
+        "(1, (9, 21))": {
+          "cases": 3,
+          "meanPenalizedDelaySeconds": 31.833333333334167,
+          "meanDurationSeconds": 35.833333333333336,
+          "medianDurationSeconds": 35.833333333333336,
+          "successfulEscapes": 3,
+          "meanSuccessfulEscapeSeconds": 35.833333333333336,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 2,
+          "meanRemainingLives": 3,
+          "simulationFrames": 3225,
+          "movementChoiceDensity": 0.12,
+          "individualChoicesPerGhostFrame": 0.04325581395348837,
+          "wallSeconds": 11.81400000024587
+        }
+      },
+      "versusInitial": {
+        "pairedCases": 28,
+        "meanScoreGainSeconds": 7.5202380952381755,
+        "descriptivePairedBootstrap95": [
+          4.46538690476199,
+          10.932678571428744
+        ],
+        "eliminationRateChange": -0.07142857142857142,
+        "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+      }
+    },
+    "Episode25": {
+      "all": {
+        "cases": 28,
+        "meanPenalizedDelaySeconds": 7.3154761904761765,
+        "meanDurationSeconds": 10.729761904761904,
+        "medianDurationSeconds": 7.25,
+        "successfulEscapes": 27,
+        "meanSuccessfulEscapeSeconds": 10.32716049382716,
+        "escapeRate": 0.9642857142857143,
+        "eliminationRate": 0.03571428571428571,
+        "timeoutRate": 0.0,
+        "meanCaptures": 1.3214285714285714,
+        "meanRemainingLives": 3.6785714285714284,
+        "simulationFrames": 9013,
+        "movementChoiceDensity": 0.1336957727726617,
+        "individualChoicesPerGhostFrame": 0.04144014201708643,
+        "wallSeconds": 35.10800000047311
+      },
+      "byMaze": {
+        "0": {
+          "cases": 14,
+          "meanPenalizedDelaySeconds": 5.64047619047618,
+          "meanDurationSeconds": 6.497619047619048,
+          "medianDurationSeconds": 5.933333333333334,
+          "successfulEscapes": 14,
+          "meanSuccessfulEscapeSeconds": 6.497619047619048,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.42857142857142855,
+          "meanRemainingLives": 4.571428571428571,
+          "simulationFrames": 2729,
+          "movementChoiceDensity": 0.13997801392451448,
+          "individualChoicesPerGhostFrame": 0.04424697691462074,
+          "wallSeconds": 10.498000000603497
+        },
+        "1": {
+          "cases": 14,
+          "meanPenalizedDelaySeconds": 8.990476190476173,
+          "meanDurationSeconds": 14.961904761904762,
+          "medianDurationSeconds": 13.733333333333334,
+          "successfulEscapes": 13,
+          "meanSuccessfulEscapeSeconds": 14.451282051282051,
+          "escapeRate": 0.9285714285714286,
+          "eliminationRate": 0.07142857142857142,
+          "timeoutRate": 0.0,
+          "meanCaptures": 2.2142857142857144,
+          "meanRemainingLives": 2.7857142857142856,
+          "simulationFrames": 6284,
+          "movementChoiceDensity": 0.13096753660089117,
+          "individualChoicesPerGhostFrame": 0.040221196690006365,
+          "wallSeconds": 24.609999999869615
+        }
+      },
+      "byExitPair": {
+        "(0, (6, 15))": {
+          "cases": 5,
+          "meanPenalizedDelaySeconds": 5.3133333333333255,
+          "meanDurationSeconds": 6.913333333333333,
+          "medianDurationSeconds": 7.233333333333333,
+          "successfulEscapes": 5,
+          "meanSuccessfulEscapeSeconds": 6.913333333333333,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.8,
+          "meanRemainingLives": 4.2,
+          "simulationFrames": 1037,
+          "movementChoiceDensity": 0.1398264223722276,
+          "individualChoicesPerGhostFrame": 0.044840887174541946,
+          "wallSeconds": 3.968000000109896
+        },
+        "(0, (6, 21))": {
+          "cases": 5,
+          "meanPenalizedDelaySeconds": 5.733333333333323,
+          "meanDurationSeconds": 6.533333333333333,
+          "medianDurationSeconds": 5.166666666666667,
+          "successfulEscapes": 5,
+          "meanSuccessfulEscapeSeconds": 6.533333333333333,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.4,
+          "meanRemainingLives": 4.6,
+          "simulationFrames": 980,
+          "movementChoiceDensity": 0.1336734693877551,
+          "individualChoicesPerGhostFrame": 0.04387755102040816,
+          "wallSeconds": 3.890000000130385
+        },
+        "(0, (12, 21))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 5.933333333333322,
+          "meanDurationSeconds": 5.933333333333334,
+          "medianDurationSeconds": 5.933333333333334,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 5.933333333333334,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0,
+          "meanRemainingLives": 5,
+          "simulationFrames": 712,
+          "movementChoiceDensity": 0.14887640449438203,
+          "individualChoicesPerGhostFrame": 0.04389044943820225,
+          "wallSeconds": 2.640000000363216
+        },
+        "(1, (6, 18))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 10.374999999999968,
+          "meanDurationSeconds": 14.875,
+          "medianDurationSeconds": 15.450000000000001,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 14.875,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 2.25,
+          "meanRemainingLives": 2.75,
+          "simulationFrames": 1785,
+          "movementChoiceDensity": 0.13725490196078433,
+          "individualChoicesPerGhostFrame": 0.04047619047619048,
+          "wallSeconds": 6.873999999836087
+        },
+        "(1, (6, 21))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 5.725000000000017,
+          "meanDurationSeconds": 15.625,
+          "medianDurationSeconds": 14.316666666666666,
+          "successfulEscapes": 3,
+          "meanSuccessfulEscapeSeconds": 13.633333333333333,
+          "escapeRate": 0.75,
+          "eliminationRate": 0.25,
+          "timeoutRate": 0.0,
+          "meanCaptures": 2.25,
+          "meanRemainingLives": 2.75,
+          "simulationFrames": 1875,
+          "movementChoiceDensity": 0.1296,
+          "individualChoicesPerGhostFrame": 0.04,
+          "wallSeconds": 7.405999999959022
+        },
+        "(1, (9, 18))": {
+          "cases": 3,
+          "meanPenalizedDelaySeconds": 10.911111111111076,
+          "meanDurationSeconds": 14.911111111111111,
+          "medianDurationSeconds": 13.933333333333334,
+          "successfulEscapes": 3,
+          "meanSuccessfulEscapeSeconds": 14.911111111111111,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 2,
+          "meanRemainingLives": 3,
+          "simulationFrames": 1342,
+          "movementChoiceDensity": 0.13263785394932937,
+          "individualChoicesPerGhostFrame": 0.0407973174366617,
+          "wallSeconds": 5.3600000001024455
+        },
+        "(1, (9, 21))": {
+          "cases": 3,
+          "meanPenalizedDelaySeconds": 9.577777777777753,
+          "meanDurationSeconds": 14.244444444444444,
+          "medianDurationSeconds": 13.533333333333333,
+          "successfulEscapes": 3,
+          "meanSuccessfulEscapeSeconds": 14.244444444444444,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 2.3333333333333335,
+          "meanRemainingLives": 2.6666666666666665,
+          "simulationFrames": 1282,
+          "movementChoiceDensity": 0.12246489859594384,
+          "individualChoicesPerGhostFrame": 0.039586583463338536,
+          "wallSeconds": 4.96999999997206
+        }
+      },
+      "versusInitial": {
+        "pairedCases": 28,
+        "meanScoreGainSeconds": 1.4000000000000046,
+        "descriptivePairedBootstrap95": [
+          -1.455982142857146,
+          4.600178571428591
+        ],
+        "eliminationRateChange": -0.03571428571428571,
+        "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+      }
+    },
+    "Episode50": {
+      "all": {
+        "cases": 28,
+        "meanPenalizedDelaySeconds": 6.926190476190459,
+        "meanDurationSeconds": 11.42142857142857,
+        "medianDurationSeconds": 9.85,
+        "successfulEscapes": 26,
+        "meanSuccessfulEscapeSeconds": 10.766666666666666,
+        "escapeRate": 0.9285714285714286,
+        "eliminationRate": 0.07142857142857142,
+        "timeoutRate": 0.0,
+        "meanCaptures": 1.5357142857142858,
+        "meanRemainingLives": 3.4642857142857144,
+        "simulationFrames": 9594,
+        "movementChoiceDensity": 0.13341671878257244,
+        "individualChoicesPerGhostFrame": 0.042031478007087765,
+        "wallSeconds": 37.29700000025332
+      },
+      "byMaze": {
+        "0": {
+          "cases": 14,
+          "meanPenalizedDelaySeconds": 5.747619047619037,
+          "meanDurationSeconds": 7.1761904761904765,
+          "medianDurationSeconds": 5.933333333333334,
+          "successfulEscapes": 14,
+          "meanSuccessfulEscapeSeconds": 7.1761904761904765,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.7142857142857143,
+          "meanRemainingLives": 4.285714285714286,
+          "simulationFrames": 3014,
+          "movementChoiceDensity": 0.13968148639681485,
+          "individualChoicesPerGhostFrame": 0.04445919044459191,
+          "wallSeconds": 11.514000000432134
+        },
+        "1": {
+          "cases": 14,
+          "meanPenalizedDelaySeconds": 8.10476190476188,
+          "meanDurationSeconds": 15.666666666666666,
+          "medianDurationSeconds": 15.333333333333332,
+          "successfulEscapes": 12,
+          "meanSuccessfulEscapeSeconds": 14.955555555555556,
+          "escapeRate": 0.8571428571428571,
+          "eliminationRate": 0.14285714285714285,
+          "timeoutRate": 0.0,
+          "meanCaptures": 2.357142857142857,
+          "meanRemainingLives": 2.642857142857143,
+          "simulationFrames": 6580,
+          "movementChoiceDensity": 0.13054711246200607,
+          "individualChoicesPerGhostFrame": 0.040919452887537996,
+          "wallSeconds": 25.782999999821186
+        }
+      },
+      "byExitPair": {
+        "(0, (6, 15))": {
+          "cases": 5,
+          "meanPenalizedDelaySeconds": 5.413333333333325,
+          "meanDurationSeconds": 7.413333333333333,
+          "medianDurationSeconds": 7.266666666666667,
+          "successfulEscapes": 5,
+          "meanSuccessfulEscapeSeconds": 7.413333333333333,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 1,
+          "meanRemainingLives": 4,
+          "simulationFrames": 1112,
+          "movementChoiceDensity": 0.1366906474820144,
+          "individualChoicesPerGhostFrame": 0.044739208633093525,
+          "wallSeconds": 4.482000000309199
+        },
+        "(0, (6, 21))": {
+          "cases": 5,
+          "meanPenalizedDelaySeconds": 5.933333333333321,
+          "meanDurationSeconds": 7.933333333333333,
+          "medianDurationSeconds": 5.366666666666666,
+          "successfulEscapes": 5,
+          "meanSuccessfulEscapeSeconds": 7.933333333333333,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 1,
+          "meanRemainingLives": 4,
+          "simulationFrames": 1190,
+          "movementChoiceDensity": 0.13865546218487396,
+          "individualChoicesPerGhostFrame": 0.04432773109243698,
+          "wallSeconds": 4.422000000020489
+        },
+        "(0, (12, 21))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 5.933333333333322,
+          "meanDurationSeconds": 5.933333333333334,
+          "medianDurationSeconds": 5.933333333333334,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 5.933333333333334,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0,
+          "meanRemainingLives": 5,
+          "simulationFrames": 712,
+          "movementChoiceDensity": 0.14606741573033707,
+          "individualChoicesPerGhostFrame": 0.04424157303370786,
+          "wallSeconds": 2.6100000001024455
+        },
+        "(1, (6, 18))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 10.158333333333301,
+          "meanDurationSeconds": 12.158333333333333,
+          "medianDurationSeconds": 12.733333333333334,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 12.158333333333333,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 1,
+          "meanRemainingLives": 4,
+          "simulationFrames": 1459,
+          "movementChoiceDensity": 0.13091158327621658,
+          "individualChoicesPerGhostFrame": 0.039924605894448253,
+          "wallSeconds": 5.71999999973923
+        },
+        "(1, (6, 21))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 7.183333333333292,
+          "meanDurationSeconds": 18.583333333333332,
+          "medianDurationSeconds": 19.71666666666667,
+          "successfulEscapes": 3,
+          "meanSuccessfulEscapeSeconds": 17.577777777777776,
+          "escapeRate": 0.75,
+          "eliminationRate": 0.25,
+          "timeoutRate": 0.0,
+          "meanCaptures": 3,
+          "meanRemainingLives": 2,
+          "simulationFrames": 2230,
+          "movementChoiceDensity": 0.12869955156950671,
+          "individualChoicesPerGhostFrame": 0.03991031390134529,
+          "wallSeconds": 8.689000000013039
+        },
+        "(1, (9, 18))": {
+          "cases": 3,
+          "meanPenalizedDelaySeconds": 11.011111111111129,
+          "meanDurationSeconds": 15.011111111111111,
+          "medianDurationSeconds": 9.233333333333333,
+          "successfulEscapes": 3,
+          "meanSuccessfulEscapeSeconds": 15.011111111111111,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 2,
+          "meanRemainingLives": 3,
+          "simulationFrames": 1351,
+          "movementChoiceDensity": 0.13249444855662473,
+          "individualChoicesPerGhostFrame": 0.041820873427091045,
+          "wallSeconds": 5.311999999918044
+        },
+        "(1, (9, 21))": {
+          "cases": 3,
+          "meanPenalizedDelaySeconds": 3.6888888888888545,
+          "meanDurationSeconds": 17.11111111111111,
+          "medianDurationSeconds": 18.266666666666666,
+          "successfulEscapes": 2,
+          "meanSuccessfulEscapeSeconds": 16.53333333333333,
+          "escapeRate": 0.6666666666666666,
+          "eliminationRate": 0.3333333333333333,
+          "timeoutRate": 0.0,
+          "meanCaptures": 3.6666666666666665,
+          "meanRemainingLives": 1.3333333333333333,
+          "simulationFrames": 1540,
+          "movementChoiceDensity": 0.13116883116883116,
+          "individualChoicesPerGhostFrame": 0.04253246753246753,
+          "wallSeconds": 6.062000000150874
+        }
+      },
+      "versusInitial": {
+        "pairedCases": 28,
+        "meanScoreGainSeconds": 1.0107142857142866,
+        "descriptivePairedBootstrap95": [
+          -2.24764880952381,
+          4.276369047619051
+        ],
+        "eliminationRateChange": 0,
+        "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+      }
+    },
+    "Episode100": {
+      "all": {
+        "cases": 28,
+        "meanPenalizedDelaySeconds": 7.740476190476184,
+        "meanDurationSeconds": 10.80952380952381,
+        "medianDurationSeconds": 10.05,
+        "successfulEscapes": 27,
+        "meanSuccessfulEscapeSeconds": 10.397530864197531,
+        "escapeRate": 0.9642857142857143,
+        "eliminationRate": 0.03571428571428571,
+        "timeoutRate": 0.0,
+        "meanCaptures": 1.1428571428571428,
+        "meanRemainingLives": 3.857142857142857,
+        "simulationFrames": 9080,
+        "movementChoiceDensity": 0.12984581497797357,
+        "individualChoicesPerGhostFrame": 0.04025330396475771,
+        "wallSeconds": 34.234999999869615
+      },
+      "byMaze": {
+        "0": {
+          "cases": 14,
+          "meanPenalizedDelaySeconds": 6.045238095238083,
+          "meanDurationSeconds": 7.045238095238095,
+          "medianDurationSeconds": 5.933333333333334,
+          "successfulEscapes": 14,
+          "meanSuccessfulEscapeSeconds": 7.045238095238095,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.5,
+          "meanRemainingLives": 4.5,
+          "simulationFrames": 2959,
+          "movementChoiceDensity": 0.1334910442717134,
+          "individualChoicesPerGhostFrame": 0.04165258533288273,
+          "wallSeconds": 10.969000000040978
+        },
+        "1": {
+          "cases": 14,
+          "meanPenalizedDelaySeconds": 9.435714285714285,
+          "meanDurationSeconds": 14.573809523809523,
+          "medianDurationSeconds": 11.933333333333334,
+          "successfulEscapes": 13,
+          "meanSuccessfulEscapeSeconds": 14.007692307692308,
+          "escapeRate": 0.9285714285714286,
+          "eliminationRate": 0.07142857142857142,
+          "timeoutRate": 0.0,
+          "meanCaptures": 1.7857142857142858,
+          "meanRemainingLives": 3.2142857142857144,
+          "simulationFrames": 6121,
+          "movementChoiceDensity": 0.12808364646299625,
+          "individualChoicesPerGhostFrame": 0.0395768665250776,
+          "wallSeconds": 23.265999999828637
+        }
+      },
+      "byExitPair": {
+        "(0, (6, 15))": {
+          "cases": 5,
+          "meanPenalizedDelaySeconds": 5.51999999999999,
+          "meanDurationSeconds": 7.12,
+          "medianDurationSeconds": 5.066666666666666,
+          "successfulEscapes": 5,
+          "meanSuccessfulEscapeSeconds": 7.12,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.8,
+          "meanRemainingLives": 4.2,
+          "simulationFrames": 1068,
+          "movementChoiceDensity": 0.13576779026217228,
+          "individualChoicesPerGhostFrame": 0.04260299625468165,
+          "wallSeconds": 4.108999999938533
+        },
+        "(0, (6, 21))": {
+          "cases": 5,
+          "meanPenalizedDelaySeconds": 6.413333333333318,
+          "meanDurationSeconds": 7.613333333333333,
+          "medianDurationSeconds": 5.166666666666667,
+          "successfulEscapes": 5,
+          "meanSuccessfulEscapeSeconds": 7.613333333333333,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.6,
+          "meanRemainingLives": 4.4,
+          "simulationFrames": 1142,
+          "movementChoiceDensity": 0.1330998248686515,
+          "individualChoicesPerGhostFrame": 0.042250437828371276,
+          "wallSeconds": 4.1100000001024455
+        },
+        "(0, (12, 21))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 6.241666666666655,
+          "meanDurationSeconds": 6.241666666666667,
+          "medianDurationSeconds": 5.933333333333334,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 6.241666666666667,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0,
+          "meanRemainingLives": 5,
+          "simulationFrames": 749,
+          "movementChoiceDensity": 0.1308411214953271,
+          "individualChoicesPerGhostFrame": 0.03938584779706275,
+          "wallSeconds": 2.75
+        },
+        "(1, (6, 18))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 13.550000000000027,
+          "meanDurationSeconds": 17.55,
+          "medianDurationSeconds": 18.2,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 17.55,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 2,
+          "meanRemainingLives": 3,
+          "simulationFrames": 2106,
+          "movementChoiceDensity": 0.12298195631528964,
+          "individualChoicesPerGhostFrame": 0.03822412155745489,
+          "wallSeconds": 8.014000000199303
+        },
+        "(1, (6, 21))": {
+          "cases": 4,
+          "meanPenalizedDelaySeconds": 9.224999999999973,
+          "meanDurationSeconds": 11.225,
+          "medianDurationSeconds": 10.983333333333334,
+          "successfulEscapes": 4,
+          "meanSuccessfulEscapeSeconds": 11.225,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 1,
+          "meanRemainingLives": 4,
+          "simulationFrames": 1347,
+          "movementChoiceDensity": 0.1321455085374907,
+          "individualChoicesPerGhostFrame": 0.04083147735708983,
+          "wallSeconds": 5.125999999931082
+        },
+        "(1, (9, 18))": {
+          "cases": 3,
+          "meanPenalizedDelaySeconds": 1.7444444444444145,
+          "meanDurationSeconds": 13.722222222222221,
+          "medianDurationSeconds": 10.0,
+          "successfulEscapes": 2,
+          "meanSuccessfulEscapeSeconds": 9.616666666666667,
+          "escapeRate": 0.6666666666666666,
+          "eliminationRate": 0.3333333333333333,
+          "timeoutRate": 0.0,
+          "meanCaptures": 2.3333333333333335,
+          "meanRemainingLives": 2.6666666666666665,
+          "simulationFrames": 1235,
+          "movementChoiceDensity": 0.1368421052631579,
+          "individualChoicesPerGhostFrame": 0.04129554655870445,
+          "wallSeconds": 4.687999999849126
+        },
+        "(1, (9, 21))": {
+          "cases": 3,
+          "meanPenalizedDelaySeconds": 11.92222222222225,
+          "meanDurationSeconds": 15.92222222222222,
+          "medianDurationSeconds": 12.933333333333334,
+          "successfulEscapes": 3,
+          "meanSuccessfulEscapeSeconds": 15.92222222222222,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 2,
+          "meanRemainingLives": 3,
+          "simulationFrames": 1433,
+          "movementChoiceDensity": 0.12421493370551291,
+          "individualChoicesPerGhostFrame": 0.03890439637124913,
+          "wallSeconds": 5.437999999849126
+        }
+      },
+      "versusInitial": {
+        "pairedCases": 28,
+        "meanScoreGainSeconds": 1.8250000000000122,
+        "descriptivePairedBootstrap95": [
+          -0.920476190476179,
+          4.5775892857143115
+        ],
+        "eliminationRateChange": -0.03571428571428571,
+        "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+      }
+    }
+  },
+  "ppoDiagnostics": {
+    "actorLoss": {
+      "mean": -0.003563618018484578,
+      "median": -0.00781076424755156,
+      "minimum": -1.0069166421890259,
+      "maximum": 1.3504347801208496
+    },
+    "valueLoss": {
+      "mean": 0.008263446445240312,
+      "median": 0.0050156747456640005,
+      "minimum": 0.0008779659983702004,
+      "maximum": 0.13670051097869873
+    },
+    "meanEntropy": {
+      "mean": 0.11598864499875612,
+      "median": 0.11520976200699806,
+      "minimum": 0.0,
+      "maximum": 0.4161810278892517
+    },
+    "unclippedGradientNorm": {
+      "mean": 0.19730811977448562,
+      "median": 0.1746722161769867,
+      "minimum": 0.02719900943338871,
+      "maximum": 0.780985951423645
+    },
+    "clipFraction": {
+      "mean": 7.857399425287356e-05,
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0234375
+    }
+  },
+  "networkChangedVersusInitial": {
+    "actor": true,
+    "critic": true,
+    "sender": false
+  },
+  "movementChoiceFrameDensity": 0.1314007922218221,
+  "individualChoicesPerGhostFrame": 0.04030428519985596,
+  "completedEvaluationWallSeconds": 208.87700000032783,
+  "trainingRolloutWallSeconds": 114.79351979889907,
+  "otherWallSeconds": 27.626480200793594,
+  "trainingScenarios": [
+    {
+      "episode": 0,
+      "mazeIndex": 0,
+      "environmentSeed": 1039714342
+    },
+    {
+      "episode": 1,
+      "mazeIndex": 1,
+      "environmentSeed": 1752843291
+    },
+    {
+      "episode": 2,
+      "mazeIndex": 0,
+      "environmentSeed": 1133794283
+    },
+    {
+      "episode": 3,
+      "mazeIndex": 1,
+      "environmentSeed": 1621436826
+    },
+    {
+      "episode": 4,
+      "mazeIndex": 0,
+      "environmentSeed": 260845438
+    },
+    {
+      "episode": 5,
+      "mazeIndex": 1,
+      "environmentSeed": 1779302501
+    },
+    {
+      "episode": 6,
+      "mazeIndex": 0,
+      "environmentSeed": 638700466
+    },
+    {
+      "episode": 7,
+      "mazeIndex": 1,
+      "environmentSeed": 229545949
+    },
+    {
+      "episode": 8,
+      "mazeIndex": 0,
+      "environmentSeed": 68197876
+    },
+    {
+      "episode": 9,
+      "mazeIndex": 1,
+      "environmentSeed": 856327415
+    },
+    {
+      "episode": 10,
+      "mazeIndex": 0,
+      "environmentSeed": 1324640190
+    },
+    {
+      "episode": 11,
+      "mazeIndex": 1,
+      "environmentSeed": 1468272102
+    },
+    {
+      "episode": 12,
+      "mazeIndex": 0,
+      "environmentSeed": 1741288710
+    },
+    {
+      "episode": 13,
+      "mazeIndex": 1,
+      "environmentSeed": 983113441
+    },
+    {
+      "episode": 14,
+      "mazeIndex": 0,
+      "environmentSeed": 1106859707
+    },
+    {
+      "episode": 15,
+      "mazeIndex": 1,
+      "environmentSeed": 133782946
+    },
+    {
+      "episode": 16,
+      "mazeIndex": 0,
+      "environmentSeed": 302742223
+    },
+    {
+      "episode": 17,
+      "mazeIndex": 1,
+      "environmentSeed": 1304160230
+    },
+    {
+      "episode": 18,
+      "mazeIndex": 0,
+      "environmentSeed": 922868770
+    },
+    {
+      "episode": 19,
+      "mazeIndex": 1,
+      "environmentSeed": 533117201
+    },
+    {
+      "episode": 20,
+      "mazeIndex": 0,
+      "environmentSeed": 906671173
+    },
+    {
+      "episode": 21,
+      "mazeIndex": 1,
+      "environmentSeed": 1011353594
+    },
+    {
+      "episode": 22,
+      "mazeIndex": 0,
+      "environmentSeed": 1713527180
+    },
+    {
+      "episode": 23,
+      "mazeIndex": 1,
+      "environmentSeed": 637022320
+    },
+    {
+      "episode": 24,
+      "mazeIndex": 0,
+      "environmentSeed": 1587828110
+    },
+    {
+      "episode": 25,
+      "mazeIndex": 1,
+      "environmentSeed": 1459998668
+    },
+    {
+      "episode": 26,
+      "mazeIndex": 0,
+      "environmentSeed": 162343076
+    },
+    {
+      "episode": 27,
+      "mazeIndex": 1,
+      "environmentSeed": 119926041
+    },
+    {
+      "episode": 28,
+      "mazeIndex": 0,
+      "environmentSeed": 933931434
+    },
+    {
+      "episode": 29,
+      "mazeIndex": 1,
+      "environmentSeed": 161867143
+    },
+    {
+      "episode": 30,
+      "mazeIndex": 0,
+      "environmentSeed": 762278468
+    },
+    {
+      "episode": 31,
+      "mazeIndex": 1,
+      "environmentSeed": 45556421
+    },
+    {
+      "episode": 32,
+      "mazeIndex": 0,
+      "environmentSeed": 1498799490
+    },
+    {
+      "episode": 33,
+      "mazeIndex": 1,
+      "environmentSeed": 656355862
+    },
+    {
+      "episode": 34,
+      "mazeIndex": 0,
+      "environmentSeed": 970724269
+    },
+    {
+      "episode": 35,
+      "mazeIndex": 1,
+      "environmentSeed": 1785206185
+    },
+    {
+      "episode": 36,
+      "mazeIndex": 0,
+      "environmentSeed": 172290135
+    },
+    {
+      "episode": 37,
+      "mazeIndex": 1,
+      "environmentSeed": 846621727
+    },
+    {
+      "episode": 38,
+      "mazeIndex": 0,
+      "environmentSeed": 745531424
+    },
+    {
+      "episode": 39,
+      "mazeIndex": 1,
+      "environmentSeed": 1361613790
+    },
+    {
+      "episode": 40,
+      "mazeIndex": 0,
+      "environmentSeed": 1269753375
+    },
+    {
+      "episode": 41,
+      "mazeIndex": 1,
+      "environmentSeed": 1984776834
+    },
+    {
+      "episode": 42,
+      "mazeIndex": 0,
+      "environmentSeed": 1506149903
+    },
+    {
+      "episode": 43,
+      "mazeIndex": 1,
+      "environmentSeed": 1663117675
+    },
+    {
+      "episode": 44,
+      "mazeIndex": 0,
+      "environmentSeed": 508679928
+    },
+    {
+      "episode": 45,
+      "mazeIndex": 1,
+      "environmentSeed": 1054766499
+    },
+    {
+      "episode": 46,
+      "mazeIndex": 0,
+      "environmentSeed": 1055624869
+    },
+    {
+      "episode": 47,
+      "mazeIndex": 1,
+      "environmentSeed": 880724923
+    },
+    {
+      "episode": 48,
+      "mazeIndex": 0,
+      "environmentSeed": 1278451379
+    },
+    {
+      "episode": 49,
+      "mazeIndex": 1,
+      "environmentSeed": 432283722
+    },
+    {
+      "episode": 50,
+      "mazeIndex": 0,
+      "environmentSeed": 1488567360
+    },
+    {
+      "episode": 51,
+      "mazeIndex": 1,
+      "environmentSeed": 495056320
+    },
+    {
+      "episode": 52,
+      "mazeIndex": 0,
+      "environmentSeed": 1163373774
+    },
+    {
+      "episode": 53,
+      "mazeIndex": 1,
+      "environmentSeed": 458162701
+    },
+    {
+      "episode": 54,
+      "mazeIndex": 0,
+      "environmentSeed": 110690640
+    },
+    {
+      "episode": 55,
+      "mazeIndex": 1,
+      "environmentSeed": 1044759311
+    },
+    {
+      "episode": 56,
+      "mazeIndex": 0,
+      "environmentSeed": 1649270104
+    },
+    {
+      "episode": 57,
+      "mazeIndex": 1,
+      "environmentSeed": 1178997216
+    },
+    {
+      "episode": 58,
+      "mazeIndex": 0,
+      "environmentSeed": 30899494
+    },
+    {
+      "episode": 59,
+      "mazeIndex": 1,
+      "environmentSeed": 121230122
+    },
+    {
+      "episode": 60,
+      "mazeIndex": 0,
+      "environmentSeed": 1413386529
+    },
+    {
+      "episode": 61,
+      "mazeIndex": 1,
+      "environmentSeed": 830367856
+    },
+    {
+      "episode": 62,
+      "mazeIndex": 0,
+      "environmentSeed": 459461439
+    },
+    {
+      "episode": 63,
+      "mazeIndex": 1,
+      "environmentSeed": 647806494
+    },
+    {
+      "episode": 64,
+      "mazeIndex": 0,
+      "environmentSeed": 1126806579
+    },
+    {
+      "episode": 65,
+      "mazeIndex": 1,
+      "environmentSeed": 6260987
+    },
+    {
+      "episode": 66,
+      "mazeIndex": 0,
+      "environmentSeed": 8580557
+    },
+    {
+      "episode": 67,
+      "mazeIndex": 1,
+      "environmentSeed": 1622106837
+    },
+    {
+      "episode": 68,
+      "mazeIndex": 0,
+      "environmentSeed": 473010556
+    },
+    {
+      "episode": 69,
+      "mazeIndex": 1,
+      "environmentSeed": 505583833
+    },
+    {
+      "episode": 70,
+      "mazeIndex": 0,
+      "environmentSeed": 576539346
+    },
+    {
+      "episode": 71,
+      "mazeIndex": 1,
+      "environmentSeed": 2056988149
+    },
+    {
+      "episode": 72,
+      "mazeIndex": 0,
+      "environmentSeed": 722896929
+    },
+    {
+      "episode": 73,
+      "mazeIndex": 1,
+      "environmentSeed": 197223313
+    },
+    {
+      "episode": 74,
+      "mazeIndex": 0,
+      "environmentSeed": 250752844
+    },
+    {
+      "episode": 75,
+      "mazeIndex": 1,
+      "environmentSeed": 1484430379
+    },
+    {
+      "episode": 76,
+      "mazeIndex": 0,
+      "environmentSeed": 567910044
+    },
+    {
+      "episode": 77,
+      "mazeIndex": 1,
+      "environmentSeed": 1405717197
+    },
+    {
+      "episode": 78,
+      "mazeIndex": 0,
+      "environmentSeed": 26287547
+    },
+    {
+      "episode": 79,
+      "mazeIndex": 1,
+      "environmentSeed": 228384992
+    },
+    {
+      "episode": 80,
+      "mazeIndex": 0,
+      "environmentSeed": 249210900
+    },
+    {
+      "episode": 81,
+      "mazeIndex": 1,
+      "environmentSeed": 1392837494
+    },
+    {
+      "episode": 82,
+      "mazeIndex": 0,
+      "environmentSeed": 1030377516
+    },
+    {
+      "episode": 83,
+      "mazeIndex": 1,
+      "environmentSeed": 1214237344
+    },
+    {
+      "episode": 84,
+      "mazeIndex": 0,
+      "environmentSeed": 1179536881
+    },
+    {
+      "episode": 85,
+      "mazeIndex": 1,
+      "environmentSeed": 1153316624
+    },
+    {
+      "episode": 86,
+      "mazeIndex": 0,
+      "environmentSeed": 1175952391
+    },
+    {
+      "episode": 87,
+      "mazeIndex": 1,
+      "environmentSeed": 1180830550
+    },
+    {
+      "episode": 88,
+      "mazeIndex": 0,
+      "environmentSeed": 953985413
+    },
+    {
+      "episode": 89,
+      "mazeIndex": 1,
+      "environmentSeed": 617882394
+    },
+    {
+      "episode": 90,
+      "mazeIndex": 0,
+      "environmentSeed": 422311555
+    },
+    {
+      "episode": 91,
+      "mazeIndex": 1,
+      "environmentSeed": 1372523217
+    },
+    {
+      "episode": 92,
+      "mazeIndex": 0,
+      "environmentSeed": 711471797
+    },
+    {
+      "episode": 93,
+      "mazeIndex": 1,
+      "environmentSeed": 550765895
+    },
+    {
+      "episode": 94,
+      "mazeIndex": 0,
+      "environmentSeed": 91209415
+    },
+    {
+      "episode": 95,
+      "mazeIndex": 1,
+      "environmentSeed": 456188311
+    },
+    {
+      "episode": 96,
+      "mazeIndex": 0,
+      "environmentSeed": 554110464
+    },
+    {
+      "episode": 97,
+      "mazeIndex": 1,
+      "environmentSeed": 1451594094
+    },
+    {
+      "episode": 98,
+      "mazeIndex": 0,
+      "environmentSeed": 60533446
+    },
+    {
+      "episode": 99,
+      "mazeIndex": 1,
+      "environmentSeed": 1380848917
+    }
+  ],
+  "interpretation": "Report all scheduled checkpoints. Episode100 is the predeclared terminal candidate, not a retrospectively chosen best policy. No final test or multi-seed claim.",
+  "notEstablished": [
+    "Emergent exit-defense roles or cooperation",
+    "Generalization to unseen maze layouts",
+    "Pac-Man adaptation advantage",
+    "Teacher-assisted fallback necessity"
+  ]
+}

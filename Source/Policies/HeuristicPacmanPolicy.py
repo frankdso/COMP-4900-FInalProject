@@ -69,10 +69,10 @@ class HeuristicPacmanPolicy:
                 return firstDirection
             for edge in edges.get(node, ()):
                 if firstDirection is None and edge.direction == 3:
-                    continue  # Arrival already teleports; PORTAL is not a selectable action.
+                    continue
                 danger = 0.0
                 if observation.state.ghostsEnabled:
-                    # Portals jump between endpoints, not through intervening walls.
+
                     danger = sum(self.dangerCost for ghost in observation.state.agents[1:]
                                  if (math.dist(edge.destination, ghost.position) if edge.direction == 3
                                      else self.distanceToSegment(ghost.position, edge.origin, edge.destination)) < 48)

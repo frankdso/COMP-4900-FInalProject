@@ -1,0 +1,22 @@
+{
+  "version": "independent-interception-search-v1",
+  "seed": 31004,
+  "parameters": [
+    3.8639242548942896,
+    3.343038100415217,
+    5.17763570256732,
+    4.151653641827737,
+    3.996399126551853,
+    -0.9264503681650866
+  ],
+  "trainingSummary": {
+    "games": 21,
+    "wins": 17,
+    "escapes": 4,
+    "timeouts": 0,
+    "captures": 93,
+    "meanSuccessfulSeconds": 22.241666666666667,
+    "meanPacmanObjective": -198.5222222222222
+  },
+  "planSha256": "60daf45928201e7599ca4e5e2b2b031e14cd449f373a8814551a5e83565a369b"
+}

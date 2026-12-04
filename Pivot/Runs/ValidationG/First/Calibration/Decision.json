@@ -1,0 +1,136 @@
+{
+  "planSha256": "b8546fe6fcd7d9c29612e197d1e804c5f24630ac51fad8475c7661142c75dbdb",
+  "frozenSha256": "65864aa896576ed05f2b7e4bd901462661c727ea07bbe4a08c3112fdfaba7050",
+  "benchmarkSha256": "f1e989c0a6988d08d02faeff2c33c1e1a65ff7df59a0f6bc78eb172088587cef",
+  "requiredWins": 24,
+  "stats": {
+    "G1": {
+      "overall": {
+        "games": 28,
+        "wins": 16,
+        "escapes": 12,
+        "timeouts": 0,
+        "captures": 93,
+        "meanSuccessfulSeconds": 9.925,
+        "meanPacmanObjective": -141.39642857142857
+      },
+      "byStyle": {
+        "fixedExit": {
+          "games": 10,
+          "wins": 8,
+          "escapes": 2,
+          "timeouts": 0,
+          "captures": 43,
+          "meanSuccessfulSeconds": 10.833333333333332,
+          "meanPacmanObjective": -194.16666666666669
+        },
+        "avoidTraffic": {
+          "games": 9,
+          "wins": 2,
+          "escapes": 7,
+          "timeouts": 0,
+          "captures": 16,
+          "meanSuccessfulSeconds": 9.5,
+          "meanPacmanObjective": -60.72222222222221
+        },
+        "fallbackExit": {
+          "games": 9,
+          "wins": 6,
+          "escapes": 3,
+          "timeouts": 0,
+          "captures": 34,
+          "meanSuccessfulSeconds": 10.31111111111111,
+          "meanPacmanObjective": -163.43703703703704
+        }
+      },
+      "wallSeconds": 24.905999999959022
+    },
+    "31001": {
+      "overall": {
+        "games": 28,
+        "wins": 20,
+        "escapes": 8,
+        "timeouts": 0,
+        "captures": 104,
+        "meanSuccessfulSeconds": 7.8500000000000005,
+        "meanPacmanObjective": -173.67142857142855
+      },
+      "byStyle": {
+        "fixedExit": {
+          "games": 10,
+          "wins": 10,
+          "escapes": 0,
+          "timeouts": 0,
+          "captures": 50,
+          "meanSuccessfulSeconds": null,
+          "meanPacmanObjective": -240.0
+        },
+        "avoidTraffic": {
+          "games": 9,
+          "wins": 5,
+          "escapes": 4,
+          "timeouts": 0,
+          "captures": 25,
+          "meanSuccessfulSeconds": 5.466666666666667,
+          "meanPacmanObjective": -135.76296296296297
+        },
+        "fallbackExit": {
+          "games": 9,
+          "wins": 5,
+          "escapes": 4,
+          "timeouts": 0,
+          "captures": 29,
+          "meanSuccessfulSeconds": 10.233333333333333,
+          "meanPacmanObjective": -137.8814814814815
+        }
+      },
+      "wallSeconds": 17.594000000040978
+    },
+    "31002": {
+      "overall": {
+        "games": 28,
+        "wins": 24,
+        "escapes": 4,
+        "timeouts": 0,
+        "captures": 120,
+        "meanSuccessfulSeconds": 5.466666666666667,
+        "meanPacmanObjective": -206.49523809523808
+      },
+      "byStyle": {
+        "fixedExit": {
+          "games": 10,
+          "wins": 10,
+          "escapes": 0,
+          "timeouts": 0,
+          "captures": 50,
+          "meanSuccessfulSeconds": null,
+          "meanPacmanObjective": -240.0
+        },
+        "avoidTraffic": {
+          "games": 9,
+          "wins": 5,
+          "escapes": 4,
+          "timeouts": 0,
+          "captures": 25,
+          "meanSuccessfulSeconds": 5.466666666666667,
+          "meanPacmanObjective": -135.76296296296297
+        },
+        "fallbackExit": {
+          "games": 9,
+          "wins": 9,
+          "escapes": 0,
+          "timeouts": 0,
+          "captures": 45,
+          "meanSuccessfulSeconds": null,
+          "meanPacmanObjective": -240.0
+        }
+      },
+      "wallSeconds": 20.905999999959022
+    }
+  },
+  "qualified": {
+    "31001": false,
+    "31002": true
+  },
+  "humanApprovalRequired": true
+}

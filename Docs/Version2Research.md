@@ -1,6 +1,6 @@
 # Version 2 research contract
 
-**Updated:** 2026-11-14. **Approval:** internal direction; professor approval of the pivot is **pending**. No completed G1 learning or P1/control result is claimed.
+**Updated:** 2026-11-30. Positive course feedback supports the new question and frozen-opponent stages; the required formal Complete mark is not confirmed. **Approval:** internal direction; professor approval of the pivot is **pending**. The first G1 development pilot is completed and inconclusive; no learned-cooperation or P1/control advantage is claimed.
 
 ## Authority and current question
 
@@ -31,7 +31,8 @@ Professor feedback requires: separate existing/new contributions; specify Pac-Ma
 | Teacher-free configuration and compatible time-policy loading/reset | Remote V2 work at6be2e6b, inspected and verified locally. |
 | Frozen in-memory P0, decision/frame/update accounting, stronger smoke assertions | Current V2 engineering changes, verified by tests/short runs. |
 | Arbitrary frozen ghost loading and P0 weight-only initialization APIs | Current V2 integration building blocks, tested; not actual P1 results. |
-| Teacher-free G1 improvement, valid cooperation metrics, matched P1/control experiment | Planned. No learned V2 strategy or adaptation improvement yet established. |
+| Teacher-free G1 pilot | Completed100episodes; positive score point estimate but inconclusive interval, gain mainly reduced capture cost. No useful cooperation established. |
+| Valid cooperation metrics, matched P1/control experiment | Planned. No adaptation improvement established. |
 
 ## Environment and scores
 
@@ -82,7 +83,27 @@ Independent variable: training opponent. Hold starting online/target weights, fr
 
 Verified API: `makeOpponent('frozenLearned', seed, checkpoint=...)` loads a specified silent ghost and disables gradients on actor/sender/critic. `PacmanTimeConfig.frozenGhostCheckpoint` records the exact path/hash; a new opponent object resets each episode. `initializeFromPolicyCheckpoint(path)` requires a fresh, demo/navigation-disabled trainer, copies online and target weights and retains fresh configured RNG/optimizer/replay. Checkpoints/states record both parent identities; changed frozen checkpoint bytes fail validation. Old rule opponents and format2/3 state loading remain tested.
 
-**Fair paired runner is still planned.** The old CLI does not expose these API options. Equal120-frame integration produced9 vs10 DQN optimizer steps because its clock follows decisions. Equal episodes/hyperparameters do not fix this. The runner must define a fixed interaction budget, shared warm-up/update schedule and explicit final-partial-episode handling without treating an arbitrary budget cutoff as a new environment failure. Do not claim the API smoke establishes a fair P1 study. Use a new versioned preservation/provenance manifest rather than overwriting historical source-protection manifests.
+**The paired runner has passed its integration smoke test.** The earlier 120-frame integration produced 9 versus 10 DQN optimizer steps because the historical trainer updates by decision count. `Pivot.RunP1Pair` uses a frame clock for exploration and optimizer updates, and draws maze and ghost reset seeds by training seed and episode index, independently of replay sampling. At a study cutoff it bootstraps pending returns from the final observed board. Natural escape, elimination, and timeout keep their usual targets.
+
+The smoke run used the pinned episode-300 G1 from seed 18002 and the handwritten coordinated team. P0 starting weights matched. Each arm used 696 frames and 34 updates on the same frame numbers, despite 248 versus 238 decisions. Both policies changed and evaluated on matched cases against both opponents, with P0 included. This verifies the comparison machinery. The approved development run completed 100,000 frames and 8,284 optimizer updates per arm. The combined 30-minute cap expired during evaluation, and the original runner buffered all evaluation cases in memory. The trained checkpoints passed integrity checks. A separate evaluation command now persists each completed case. The approved evaluation-only pass finished all 168 games in 522.7 seconds. P1 scored 46.67 points above P1-Control on G1 and 15.43 points below it on the handwritten team. The equally weighted advantage was 15.62 points. P0 outscored both on each opponent. This is one development seed. See [the paired evaluation report](../Pivot/Reports/P1PairDevelopment22001/Evaluation.md). The development comparison used 28 known cases and assessed failure-inclusive score, escape rate, and time on common successful cases.
+
+**Verified locked-seed test.** The replication completed the same 100,000 frames and 8,284 updates per arm in training seed 22002. The two adaptation seeds were evaluated on the same 28 newly seeded case slots across seven familiar layouts. P1 beat P1-Control against G1 by 68.16 and 41.86 points. It trailed P1-Control against the handwritten team by 13.07 and 90.54 points. The equal-weight advantage changed from +27.55 to -24.34. P0 scored highest across the two equally weighted opponents for both seeds. The evidence supports adaptation to the pinned G1 and shows a transfer cost. [Locked test report](../Pivot/Reports/P1LockedTest/Report.md).
+
+**Verified transfer follow-up.** Both frozen Pac-Man pairs faced the alternate learned team from seed 18001 at episode 300 and deterministic pursuit ghosts. Neither adaptation arm trained against either evaluation opponent. Their common P0 had prior pursuit exposure. P1 led the matched control by 11.13 and 15.98 points with equal opponent weights. Rankings on each individual opponent varied by seed. P0 had the highest combined score for both seeds. This was a follow-up on seven familiar layouts. [Transfer report](../Pivot/Reports/P1TransferTest/Report.md).
+
+**Verified independent-ghost follow-up.** A new seed-18003 PPO team trained from scratch for 300 episodes against separately trained Pac-Man seed 21001. The evaluated P0, P1 and P1-Control were excluded from ghost training. Every policy faced this frozen team on the same 28 fresh reset cases across seven familiar layouts. P1-Control led in seed 22001 and P0 led in seed 22002. P1 trailed the control by 21.13 points in the first seed and led it by 4.24 in the second. This one independently trained team gives no consistent winner across adaptation seeds. [Independent-ghost test report](../Pivot/Reports/P1IndependentGhostTest/Report.md).
+
+**Proposed stronger G1.** P0 escaped 27 of 28 development cases against the original G1. The proposed continuation retains PPO and the reward. The readiness target is at most five escapes out of 28, with at least one escape and at most one final-life elimination. A separate matched suite would confirm readiness before training a new P1 pair. The approved first block adds at most 100 episodes, 60,000 simulation frames, or 15 minutes. [Continuation protocol](Experiments/G1Strengthening18002Through400.json).
+
+**G1 continuation result.** The approved run hit 60,000 additional frames after 93 completed episodes. The last full PPO batch, episode 392, was evaluated on the same 28 development cases. P0 still escaped 27 of 28. Penalized delay rose from 11.61 to 16.55 seconds, and captures per round rose from 1.18 to 1.89. Time before first capture or round end rose by 0.13 seconds. Mean time after the first capture rose by 6.03 seconds. This checkpoint missed the five-escape target. [Continuation report](../Pivot/Reports/G1Strengthening18002/Report.md).
+
+**Capture-cost pilot, interrupted.** Both arms restored episode 300. The two-second arm completed its planned 40 episodes. A server restart interrupted the five-second arm after episode 318. The last shared completed PPO batch, episode 316, was evaluated on the same 28 cases at a common two-second scoring cost. P0 escaped 22 cases versus 21, and was eliminated in six versus seven, for the two- and five-second training costs, respectively. Both had zero alive timeouts. This early diagnostic does not establish an episode-340 result or a reward winner. [Capture-cost report](../Pivot/Reports/G1CapturePenalty18002/Report.md).
+
+**Exit-approach audit.** On the two-second episode-316 checkpoint, frozen P0 reproduced all 22 recorded escapes. From the factual ghost positions, a legal interception on P0's recorded route was possible in six cases at two seconds before escape, and in none at one second or half a second. This is evidence of late positioning on the chosen approach, with no direct measure of the unused exit or clustering. [Coverage audit](../Pivot/Reports/G1Coverage316/Report.md).
+
+```powershell
+python -m Pivot.RunP1Pair --config Docs/Experiments/P1PairSmoke.json --output Pivot/Runs/P1PairSmokeRecheck
+```
 
 ## Cooperation and counterstrategy metrics (planned, not yet validated)
 
@@ -97,7 +118,7 @@ Implement/test definitions before final holdout evaluation. Initial G1 pilot may
 
 ## Pilot, controls and fallback gates
 
-[G1TeacherFreePilot.json](Experiments/G1TeacherFreePilot.json) is the exact proposed bounded development protocol. It is not launched. Approval and a tested bounded runner with intermediate checkpoints are required. Initial question: can teacher-free PPO improve over its own initial policy, not can it beat every reference?
+[G1TeacherFreePilot.json](Experiments/G1TeacherFreePilot.json) is the authoritative bounded development protocol. Explicit human approval was given; the pilot completed on November 30 using tested `Pivot/RunG1Pilot.py`. Initial/reference evaluations preceded training. The [report](../Pivot/Reports/G1TeacherFreePilotSeed18001/Review/Report.txt) records100episodes/27,313frames/672updates/302.75worker seconds. Final-minus-initial score is+1.364s with descriptive paired95[-0.508,3.530]; maze0 regressed0.150s while maze1 gained2.879s. Reduced capture penalties explain the score gain; matched successful escapes became0.642s faster. The rule-coordinated score13.436s exceeds final G1 score7.290s. Improvement remains inconclusive, no cooperation claim is supported. No larger training or P1 begins before human review. The original proposal is archived in `Docs/History/G1TeacherFreePilot.Proposal.20261114.json`. Training excludes development reset seeds, while all seven maze/exit layouts remain shared. This is not unseen-maze generalization. Initial question: can teacher-free PPO improve over its own initial policy, not can it beat every reference?
 
 Compare the same initialization at0/25/50/100 episodes and fixed random/pursuit/coordinated references on a declared28-case development suite. Preserve all outcomes/checkpoints. Three training seeds are the target for the main study; the first one-seed pilot is feasibility evidence only. A point gain at least0.5 seconds in penalized delay with no higher elimination rate is the proposed practical progress criterion, accompanied by paired differences/uncertainty and both-maze breakdowns. An interval spanning zero is inconclusive, not success.
 
@@ -107,7 +128,7 @@ If no progress, audit choice density, update counts/gradients, exploration, feat
 
 Record hypothesis/owner/date, Git base plus actual source hashes/diff, configs, starting/opponent hashes, seeds, environment/rewards, frames/choices/updates, runtime, checkpoints, evaluation cases and negative/interrupted results. Document AI-assisted changes and actual human checks; automated tests do not imply human review.
 
-Keep development separate from fresh final suites. Historical consumed seeds include80000000,82000000,90000000,91000000,91011000,92011000 and local initial reference seeds. Seed92000000 was described as reserved in navigation history; that claim needs audit, not automatic reuse. The proposed G1 development seed is119000000. Final suite identity is deliberately not declared untouched until the experiment history has been checked. Report per-training-seed variation; repeated deterministic maze/exit cases are not independent environments and episode bootstrap intervals do not establish multi-seed robustness.
+Keep development separate from fresh final suites. Historical consumed seeds include80000000,82000000,90000000,91000000,91011000,92011000 and local initial reference seeds. Seed92000000 was described as reserved in navigation history; that claim needs audit, not automatic reuse. The consumed first G1 development suite seed is119000000; it is not untouched final evidence. Final suite identity is deliberately not declared untouched until the experiment history has been checked. Report per-training-seed variation; repeated deterministic maze/exit cases are not independent environments and episode bootstrap intervals do not establish multi-seed robustness.
 
 Capture sensitivity2/5/10 is a SEPARATE experiment holding other factors fixed. No cost sweep, new reward, learning rate or observation change inside the main P1/control contrast. Preserve failed/interrupted runs and historical checkpoint bytes.
 
@@ -126,7 +147,7 @@ Nov15: assess teacher-free feasibility/fallback, not assume learning. Nov23: sco
 | Docs/Version2Research.md | Updated; initial contract archived | Authoritative current scope, controls, provenance and planned work | Compared with current human specification/code |
 | Docs/P0Version2.json | Added | All-candidate provenance and selected time-policy identity | Checkpoint/metadata/hash/legality/repeat checks |
 | Docs/Version2Verification.json | Added | Concise measured status and links to ignored local evidence | Recorded runs, not intended experiments |
-| Docs/Experiments/G1TeacherFreePilot.json | Added as proposed | Concrete budget/metrics/fallback before approval | Config validated; training not run |
+| Docs/Experiments/G1TeacherFreePilot.json | Updated after explicit human approval; proposal archived | Same pilot settings, new Pivot output location and tested runner | 93 tests, short runner checks; completed pilot report and source hashes verified |
 | EnvironmentSpecification.md | Clarified | Correct stale implementation statements; distinguish legacy reward dictionary | Actual environment/feature/reward sources |
 | CommunicationMilestone.md, PacmanTimeLearning.md, CourseConcepts.md | Historical notices added | Preserve results/conditions; prevent obsolete priorities overriding V2 | Original body retained |
 | Docs/History/ | Original guidance snapshots | Preserve navigation/communication planning history | Byte copies of pre-edit text |
@@ -134,7 +155,7 @@ Nov15: assess teacher-free feasibility/fallback, not assume learning. Nov23: sco
 | Additional AGENTS.md / tool-specific instruction trees | None found outside root in project source | No hidden repository instruction conflicts discovered | Hidden/nonignored file discovery; .agents/.codex absent |
 | Local audits/campus handoff/preliminary design | Historical, untouched | Private/untracked evidence, not current authority | Pre-existing file-hash manifest |
 
-Documentation consistency is not empirical correctness. The status source is [Version2Verification.json](Version2Verification.json); underlying smoke artifacts are ignored and not published results. No long experiment, checkpoint overwrite, Git reset/clean/force operation or push occurred.
+Documentation consistency is not empirical correctness. The status source is [Version2Verification.json](Version2Verification.json); underlying smoke artifacts are ignored and not published results. The original November14 audit performed no long experiment or push. On November30 the explicitly authorized bounded pilot completed; no historical output was overwritten and no destructive Git operation was performed.
 
 ## Living references and access limitations
 

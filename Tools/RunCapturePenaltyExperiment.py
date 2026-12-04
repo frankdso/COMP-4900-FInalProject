@@ -34,7 +34,7 @@ def runPenalty(seed, penalty, episodes, suite, directory):
         raise RuntimeError('Training/evaluation seed overlap')
     rows = []
     for case in suite:
-        # Both trained policies evaluated using the same two-second capture cost.
+
         environmentConfig = EnvironmentConfig(mazeIndex=case['mazeIndex'], ghostCapturePenaltySeconds=2.0)
         environment = PacmanEnvironment(environmentConfig)
         policy = LearnedGhostPolicy(case['ghostSeed'], trainer.policy.weights)
@@ -72,7 +72,7 @@ def main():
     if args.episodes < 1 or args.eval_episodes < 2 or args.workers < 1 or len(set(args.seeds)) != len(args.seeds):
         parser.error('Invalid episode, worker or seed settings')
     suite = buildEpisodeSuite(args.eval_episodes, 90000)
-    # Freeze files used by this experiment; unrelated later-stage modules may be added.
+
     paths = [path for directory in ('Game', 'Source/Environment', 'Source/Policies')
              for path in Path(directory).rglob('*') if path.suffix in ('.py', '.txt')]
     paths += [Path(name) for name in ('Source/Training/GhostTrainer.py',

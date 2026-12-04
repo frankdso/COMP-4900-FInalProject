@@ -1,8 +1,8 @@
-"""Demonstration-assisted Double DQN with learned corridor decisions.
 
-Rollouts use only public environment APIs. Variable-duration transitions sum
-frame rewards at gamma=1. Old Pac-Man and ghost implementations remain frozen.
-"""
+
+
+
+
 from collections import deque
 import copy
 from dataclasses import dataclass, asdict
@@ -108,9 +108,36 @@ class TimeTransition:
     terminal: bool
 
 
+@dataclass(frozen=True)
+class PacmanFrameSchedule:
+    frames: int
+    firstUpdateFrame: int
+    updateEveryFrames: int
+
+    def validate(self, config: PacmanTimeConfig) -> None:
+
+
+        replayWarmup = config.decisionSteps * (config.batchSize + config.returnDecisions - 1)
+        if any(type(value) is not int for value in (self.frames, self.firstUpdateFrame, self.updateEveryFrames)):
+            raise ValueError('Frame schedule values must be integers')
+        if not replayWarmup <= self.firstUpdateFrame <= self.frames or self.updateEveryFrames < 1:
+            raise ValueError('Frame schedule must reserve a full replay warm-up and at least one update')
+        if (len(config.opponents) != 1 or config.curriculumFraction or config.demonstrationEpisodes
+                or config.warmStartUpdates or config.navigationDemonstrationEpisodes or config.navigationTrainingEpisodes
+                or config.imitationWeight or config.navigationImitationWeight or config.demonstrationReplayFraction):
+            raise ValueError('Frame-matched adaptation uses one fixed opponent and fresh RL replay only')
+
+    def isUpdateFrame(self, frame: int) -> bool:
+        return frame >= self.firstUpdateFrame and (frame - self.firstUpdateFrame) % self.updateEveryFrames == 0
+
+    def epsilon(self, frame: int, config: PacmanTimeConfig) -> float:
+        fraction = min(1.0, frame / max(1, self.frames - 1))
+        return config.epsilonStart + (config.epsilonEnd - config.epsilonStart) * fraction
+
+
 def getDoubleDQNTargets(onlineValues: torch.Tensor, targetValues: torch.Tensor,
                         masks: torch.Tensor, rewards: torch.Tensor, terminal: torch.Tensor) -> torch.Tensor:
-    """Online selects a legal action; frozen target evaluates; terminal never bootstraps."""
+
     indexes = onlineValues.masked_fill(~masks, -torch.inf).argmax(dim=1)
     nextValues = targetValues.gather(1, indexes[:, None]).squeeze(1)
     return rewards + torch.where(terminal, torch.zeros_like(nextValues), nextValues)
@@ -144,6 +171,7 @@ class PacmanTimeTrainer:
         self.hardCases: list[dict] = []
         self.history: list[dict] = []
         self.updates = 0
+        self.scheduledUpdateFrames: list[int] = []
         self.decisions = 0
         self.steps = 0
         self.completedEpisodes = 0
@@ -154,7 +182,7 @@ class PacmanTimeTrainer:
                                 if config.navigationDemonstrationEpisodes else [])
 
     def initializeFromPolicyCheckpoint(self, path: Path) -> None:
-        """Weight-only warm-start with fresh optimizer/replay, never exact continuation."""
+
         if self.steps or self.updates or self.history or self.completedEpisodes:
             raise RuntimeError('Initialization must precede all data collection and updates')
         if (self.config.demonstrationEpisodes or self.config.warmStartUpdates
@@ -174,7 +202,7 @@ class PacmanTimeTrainer:
                                         'policyVersion': loaded.VERSION,
                                         'initialization': 'weights-only; target copied; fresh optimizer/replay/RNG/counters, not exact resume'}
     def tensor(self, values, dtype: torch.dtype = torch.float32) -> torch.Tensor:
-        # Lists work with both the older Intel-mac torch and NumPy 2.x.
+
         return torch.tensor(np.asarray(values).tolist(), dtype=dtype, device=self.policy.device)
 
     def sampleReplay(self) -> list[TimeTransition]:
@@ -197,7 +225,7 @@ class PacmanTimeTrainer:
         masked = values.masked_fill(~self.tensor(np.stack(masks), torch.bool), -1e9)
         labels = self.tensor(actions, torch.long)
         selected = values.gather(1, labels[:, None]).squeeze(1)
-        # Fit actual demo returns as well as action ordering; no permanent rule controller.
+
         return weight * (functional.cross_entropy(masked, labels)
                          + functional.smooth_l1_loss(selected, self.tensor(returns)))
 
@@ -233,19 +261,31 @@ class PacmanTimeTrainer:
         if not demonstration and not navigation and self.hardCases and self.rng.random() < self.config.curriculumFraction:
             case = self.hardCases[int(self.rng.integers(len(self.hardCases)))].copy()
             return case, True
-        # Disjoint from development (80 million) and final test (90 million) suites.
+
         mixedEpisode = episode if demonstration else episode - self.config.navigationTrainingEpisodes
         case = {'mazeIndex': episode % 2, 'environmentSeed': int(self.rng.integers(1000000, 2000000)),
                 'ghostSeed': int(self.rng.integers(3000000, 4000000)),
                 'opponent': 'solo' if navigation else self.config.opponents[(mixedEpisode // 2) % len(self.config.opponents)]}
         return case, False
 
-    def runEpisode(self, episode: int, demonstration: bool = False, *, navigation: bool = False) -> dict:
+    def runEpisode(self, episode: int, demonstration: bool = False, *, navigation: bool = False,
+                   frameSchedule: PacmanFrameSchedule | None = None,
+                   checkBudget: Callable[[], None] | None = None) -> dict:
+        if frameSchedule is not None:
+            frameSchedule.validate(self.config)
+            if demonstration or navigation or self.steps >= frameSchedule.frames:
+                raise ValueError('Frame schedule requires a learned rollout within the interaction budget')
         if navigation and not demonstration:
             raise ValueError('Dedicated navigation episodes collect teacher demonstrations')
         if navigation:
             case = {**self.navigationCases[episode], 'opponent': 'solo',
                     'ghostSeed': 3000000 + self.config.seed % 500000 + episode}
+            curriculum = False
+        elif frameSchedule is not None:
+
+            caseRng = np.random.default_rng([self.config.seed, episode])
+            case = {'mazeIndex': episode % 2, 'environmentSeed': int(caseRng.integers(1000000, 2000000)),
+                    'ghostSeed': int(caseRng.integers(3000000, 4000000)), 'opponent': self.config.opponents[0]}
             curriculum = False
         else:
             case, curriculum = self.chooseCase(episode, demonstration)
@@ -263,11 +303,23 @@ class PacmanTimeTrainer:
         episodeMasks = []
         objectiveReturn = 0.0
         losses = []
+        budgetCutoff = False
+        episodeStartFrame = self.steps
+
+        def updateAtScheduledFrame() -> None:
+            if frameSchedule is not None and frameSchedule.isUpdateFrame(self.steps):
+                if len(self.replay) < self.config.batchSize:
+                    raise RuntimeError(f'Replay warm-up was insufficient at frame {self.steps}')
+                losses.append(self.update())
+                self.scheduledUpdateFrames.append(self.steps)
+
         try:
             observations, _ = environment.reset(case['environmentSeed'])
             if hasattr(opponent, 'reset'):
                 opponent.reset()
             while True:
+                if frameSchedule is not None:
+                    epsilon = frameSchedule.epsilon(self.steps, self.config)
                 observation = observations['pacman']
                 features, mask = getPacmanTimeFeatures(observation)
                 action = teacher.selectAction(observation) if demonstration else self.policy.selectFromFeatures(features, mask, epsilon)
@@ -277,13 +329,19 @@ class PacmanTimeTrainer:
                 potential = getTimePotential(observation, config.speedPixelsPerSecond, self.config.rewardScale)
                 reward = 0.0
                 while True:
+                    if checkBudget is not None:
+                        checkBudget()
                     observations, _, terminated, truncated, info = environment.step(action, getGhostActions(opponent, observations))
                     self.steps += 1
                     frameReward = getTimeReward(info, config, self.config.rewardScale)
                     reward += frameReward
                     objectiveReturn += frameReward
-                    if terminated or truncated or info.lifeLost or self.policy.shouldDecide(observations['pacman']):
+                    budgetCutoff = (frameSchedule is not None and self.steps == frameSchedule.frames
+                                    and not (terminated or truncated))
+                    if (terminated or truncated or budgetCutoff or info.lifeLost
+                            or self.policy.shouldDecide(observations['pacman'])):
                         break
+                    updateAtScheduledFrame()
                     action = self.policy.selectAction(observations['pacman'])
                 nextFeatures, nextMask = getPacmanTimeFeatures(observations['pacman'])
                 reward += self.config.potentialWeight * (getTimePotential(observations['pacman'], config.speedPixelsPerSecond, self.config.rewardScale) - potential)
@@ -291,7 +349,9 @@ class PacmanTimeTrainer:
                 episodeTransitions.append(row)
                 episodeMasks.append(mask)
                 pending.append(row)
-                if row.terminal:
+                if row.terminal or budgetCutoff:
+
+
                     while pending:
                         combined = combineTimeTransitions(list(pending))
                         self.replay.append(combined)
@@ -303,12 +363,14 @@ class PacmanTimeTrainer:
                     combinedTransitions.append(combined)
                     pending.popleft()
                 self.decisions += 1
-                if not demonstration and len(self.replay) >= self.config.batchSize and self.decisions % self.config.trainEveryDecisions == 0:
+                if frameSchedule is not None:
+                    updateAtScheduledFrame()
+                elif not demonstration and len(self.replay) >= self.config.batchSize and self.decisions % self.config.trainEveryDecisions == 0:
                     losses.append(self.update())
-                if terminated or truncated:
+                if terminated or truncated or budgetCutoff:
                     break
-            # Failed teacher trajectories are valid RL replay, but are not expert
-            # action labels or Monte Carlo warm-start targets to imitate.
+
+
             if demonstration and info.outcome == 'escaped':
                 self.demonstrationReplay.extend(combinedTransitions)
                 demonstrations = self.navigationDemonstrations if navigation else self.demonstrations
@@ -322,11 +384,14 @@ class PacmanTimeTrainer:
                       'shapedReturn': sum(item.reward for item in episodeTransitions),
                       'epsilon': epsilon if not demonstration else 0.0,
                       'meanLoss': float(np.mean(losses)) if losses else None, 'updates': self.updates}
+            if frameSchedule is not None:
+                record.update(budgetCutoff=budgetCutoff, startFrame=episodeStartFrame,
+                              endFrame=self.steps, epsilonAtStart=frameSchedule.epsilon(episodeStartFrame, self.config))
             self.history.append(record)
             if self.frozenOpponentIdentity is not None:
                 if hashlib.sha256(checkpoint.read_bytes()).hexdigest() != self.frozenOpponentIdentity['sha256']:
                     raise RuntimeError('Frozen ghost checkpoint changed during Pac-Man training')
-            if not demonstration and not curriculum and case['opponent'] != 'solo':
+            if frameSchedule is None and not demonstration and not curriculum and case['opponent'] != 'solo':
                 self.hardCases.append({**case, 'difficulty': -record['objectiveSeconds']})
                 self.hardCases.sort(key=lambda item: item['difficulty'], reverse=True)
                 self.hardCases = self.hardCases[:64]
@@ -335,7 +400,7 @@ class PacmanTimeTrainer:
             environment.close()
 
     def warmStart(self, updates: int, *, navigation: bool = False) -> None:
-        """Fit successful demonstrations before collecting learned rollouts."""
+
         for _ in range(updates):
             loss = self.getImitationLoss(navigation=navigation)
             if not navigation and self.config.navigationImitationWeight:
@@ -383,7 +448,7 @@ class PacmanTimeTrainer:
                                          'reward': 'negative escape seconds; failure fixed negative twice horizon; potential shaping'})
 
     def saveTrainingState(self, path: Path) -> None:
-        """Local exact continuation state; contains optimizer, replay, and all RNGs."""
+
         if path.exists():
             raise FileExistsError(path)
         torch.save({'formatVersion': self.STATE_FORMAT, 'config': asdict(self.config),
@@ -396,11 +461,12 @@ class PacmanTimeTrainer:
                     'demonstrations': self.demonstrations, 'navigationDemonstrations': self.navigationDemonstrations,
                     'navigationComplete': self.navigationComplete, 'hardCases': self.hardCases,
                     'history': self.history, 'updates': self.updates, 'decisions': self.decisions, 'steps': self.steps,
-                    'completedEpisodes': self.completedEpisodes, 'demonstrationsComplete': self.demonstrationsComplete}, path)
+                    'completedEpisodes': self.completedEpisodes, 'demonstrationsComplete': self.demonstrationsComplete,
+                    'scheduledUpdateFrames': self.scheduledUpdateFrames}, path)
 
     @classmethod
     def loadTrainingState(cls, path: Path) -> 'PacmanTimeTrainer':
-        """Load only trusted locally produced trainer states (pickle includes replay)."""
+
         state = torch.load(path, map_location='cpu', weights_only=False)
         if state.get('formatVersion') not in (2, cls.STATE_FORMAT):
             raise ValueError('Trainer-state protocol differs; use the saved source archive to resume historical runs')
@@ -421,6 +487,7 @@ class PacmanTimeTrainer:
         trainer.demonstrationReplay.extend(state.get('demonstrationReplay', []))
         trainer.navigationDemonstrations = state.get('navigationDemonstrations', [])
         trainer.navigationComplete = state.get('navigationComplete', trainer.navigationComplete)
+        trainer.scheduledUpdateFrames = list(state.get('scheduledUpdateFrames', []))
         for name in ('demonstrations', 'hardCases', 'history', 'updates', 'decisions', 'steps', 'completedEpisodes', 'demonstrationsComplete'):
             setattr(trainer, name, state[name])
         return trainer

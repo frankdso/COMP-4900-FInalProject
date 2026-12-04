@@ -14,7 +14,7 @@ class Maze:
         self.specification = (Maze1, Maze2)[mazeIndex]()
         self.assetDirectory = Path(__file__).resolve().parents[2] / "Game"
         self.data = np.loadtxt(self.assetDirectory / (self.specification.name + ".txt"), dtype="<U1")
-        # Restore the legacy fixed opening before selecting this round's two openings.
+
         self.data[self.data == "E"] = "1"
         pairs = self.getExitPairs(self.data)
         if not pairs:

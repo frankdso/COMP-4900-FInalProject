@@ -1,0 +1,588 @@
+[
+  {
+    "episodeId": 0,
+    "mazeIndex": 0,
+    "environmentSeed": 119000000,
+    "ghostSeed": 120000000,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "step": 68,
+    "decisions": [
+      {
+        "ghost": "pinky",
+        "scores": {
+          "UP": 0.5916666666666667,
+          "DOWN": 0.425,
+          "LEFT": 0.425
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 1,
+    "mazeIndex": 1,
+    "environmentSeed": 119000004,
+    "ghostSeed": 120000001,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "step": 67,
+    "decisions": [
+      {
+        "ghost": "blinky",
+        "scores": {
+          "UP": 0.35,
+          "LEFT": -0.275
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 2,
+    "mazeIndex": 0,
+    "environmentSeed": 119000003,
+    "ghostSeed": 120000002,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "step": 68,
+    "decisions": [
+      {
+        "ghost": "pinky",
+        "scores": {
+          "UP": 0.7416666666666667,
+          "DOWN": 0.675,
+          "RIGHT": 0.675
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 3,
+    "mazeIndex": 1,
+    "environmentSeed": 119000000,
+    "ghostSeed": 120000003,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "step": 67,
+    "decisions": [
+      {
+        "ghost": "blinky",
+        "scores": {
+          "UP": 0.3416666666666667,
+          "LEFT": 0.21666666666666667
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 4,
+    "mazeIndex": 0,
+    "environmentSeed": 119000001,
+    "ghostSeed": 120000004,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "step": 68,
+    "decisions": [
+      {
+        "ghost": "pinky",
+        "scores": {
+          "UP": 0.6083333333333334,
+          "DOWN": 0.45,
+          "RIGHT": 0.45
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 5,
+    "mazeIndex": 1,
+    "environmentSeed": 119000001,
+    "ghostSeed": 120000005,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "step": 67,
+    "decisions": [
+      {
+        "ghost": "blinky",
+        "scores": {
+          "UP": -0.19166666666666668,
+          "LEFT": -0.4833333333333333
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 6,
+    "mazeIndex": 0,
+    "environmentSeed": 119000002,
+    "ghostSeed": 120000006,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "step": 68,
+    "decisions": [
+      {
+        "ghost": "pinky",
+        "scores": {
+          "UP": 0.325,
+          "DOWN": 0.325,
+          "RIGHT": 0.325
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 7,
+    "mazeIndex": 1,
+    "environmentSeed": 119000007,
+    "ghostSeed": 120000007,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "step": 67,
+    "decisions": [
+      {
+        "ghost": "blinky",
+        "scores": {
+          "UP": 0.35,
+          "LEFT": 0.22499999999999998
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 8,
+    "mazeIndex": 0,
+    "environmentSeed": 119000007,
+    "ghostSeed": 120000008,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "step": 68,
+    "decisions": [
+      {
+        "ghost": "pinky",
+        "scores": {
+          "UP": 0.6166666666666667,
+          "DOWN": 0.2833333333333333,
+          "LEFT": 0.2833333333333333
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 9,
+    "mazeIndex": 1,
+    "environmentSeed": 119000005,
+    "ghostSeed": 120000009,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "step": 65,
+    "decisions": [
+      {
+        "ghost": "clyde",
+        "scores": {
+          "LEFT": 0.16666666666666666,
+          "RIGHT": 0.16666666666666666
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 10,
+    "mazeIndex": 0,
+    "environmentSeed": 119000004,
+    "ghostSeed": 120000010,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "step": 68,
+    "decisions": [
+      {
+        "ghost": "pinky",
+        "scores": {
+          "DOWN": 0.825,
+          "LEFT": 0.825
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 11,
+    "mazeIndex": 1,
+    "environmentSeed": 119000002,
+    "ghostSeed": 120000011,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "step": 67,
+    "decisions": [
+      {
+        "ghost": "blinky",
+        "scores": {
+          "UP": 0.35833333333333334,
+          "LEFT": -0.1
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 12,
+    "mazeIndex": 0,
+    "environmentSeed": 119000005,
+    "ghostSeed": 120000012,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "step": 68,
+    "decisions": [
+      {
+        "ghost": "pinky",
+        "scores": {
+          "UP": 0.4916666666666667,
+          "DOWN": 0.325,
+          "RIGHT": 0.325
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 13,
+    "mazeIndex": 1,
+    "environmentSeed": 119000003,
+    "ghostSeed": 120000013,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "step": 62,
+    "decisions": [
+      {
+        "ghost": "blinky",
+        "scores": {
+          "DOWN": -0.3833333333333333,
+          "LEFT": -0.29166666666666663
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 14,
+    "mazeIndex": 0,
+    "environmentSeed": 119000023,
+    "ghostSeed": 120000014,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "step": 63,
+    "decisions": [
+      {
+        "ghost": "inky",
+        "scores": {
+          "DOWN": 0.6583333333333333,
+          "LEFT": 0.6583333333333333
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 15,
+    "mazeIndex": 1,
+    "environmentSeed": 119000019,
+    "ghostSeed": 120000015,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "step": 65,
+    "decisions": [
+      {
+        "ghost": "blinky",
+        "scores": {
+          "LEFT": -0.575,
+          "RIGHT": -0.575
+        }
+      },
+      {
+        "ghost": "inky",
+        "scores": {
+          "UP": -0.575,
+          "DOWN": -0.575,
+          "RIGHT": -0.575
+        }
+      },
+      {
+        "ghost": "clyde",
+        "scores": {
+          "UP": -0.575,
+          "DOWN": -0.575
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 16,
+    "mazeIndex": 0,
+    "environmentSeed": 119000006,
+    "ghostSeed": 120000016,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "step": 68,
+    "decisions": [
+      {
+        "ghost": "pinky",
+        "scores": {
+          "UP": 0.6083333333333334,
+          "DOWN": 0.45,
+          "RIGHT": 0.45
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 17,
+    "mazeIndex": 1,
+    "environmentSeed": 119000008,
+    "ghostSeed": 120000017,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "step": 67,
+    "decisions": [
+      {
+        "ghost": "blinky",
+        "scores": {
+          "UP": 0.375,
+          "LEFT": 0.25
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 18,
+    "mazeIndex": 0,
+    "environmentSeed": 119000008,
+    "ghostSeed": 120000018,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "step": 68,
+    "decisions": [
+      {
+        "ghost": "pinky",
+        "scores": {
+          "UP": 0.5916666666666667,
+          "DOWN": 0.39166666666666666,
+          "LEFT": 0.39166666666666666
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 19,
+    "mazeIndex": 1,
+    "environmentSeed": 119000006,
+    "ghostSeed": 120000019,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "step": 67,
+    "decisions": [
+      {
+        "ghost": "blinky",
+        "scores": {
+          "UP": -0.225,
+          "LEFT": -0.49166666666666664
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 20,
+    "mazeIndex": 0,
+    "environmentSeed": 119000024,
+    "ghostSeed": 120000020,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "step": 68,
+    "decisions": [
+      {
+        "ghost": "pinky",
+        "scores": {
+          "UP": 0.7916666666666667,
+          "DOWN": 0.2,
+          "RIGHT": 0.12500000000000003
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 21,
+    "mazeIndex": 1,
+    "environmentSeed": 119000028,
+    "ghostSeed": 120000021,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "step": 60,
+    "decisions": [
+      {
+        "ghost": "clyde",
+        "scores": {
+          "DOWN": 0.24166666666666664,
+          "LEFT": 0.24166666666666664
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 22,
+    "mazeIndex": 0,
+    "environmentSeed": 119000018,
+    "ghostSeed": 120000022,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "step": 65,
+    "decisions": [
+      {
+        "ghost": "inky",
+        "scores": {
+          "LEFT": 0.6166666666666667,
+          "RIGHT": 0.6166666666666667
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 23,
+    "mazeIndex": 1,
+    "environmentSeed": 119000022,
+    "ghostSeed": 120000023,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "step": 62,
+    "decisions": [
+      {
+        "ghost": "blinky",
+        "scores": {
+          "DOWN": -0.625,
+          "RIGHT": -0.2833333333333333
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 24,
+    "mazeIndex": 0,
+    "environmentSeed": 119000009,
+    "ghostSeed": 120000024,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "step": 68,
+    "decisions": [
+      {
+        "ghost": "pinky",
+        "scores": {
+          "UP": 0.4916666666666667,
+          "DOWN": 0.325,
+          "LEFT": 0.325
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 25,
+    "mazeIndex": 1,
+    "environmentSeed": 119000011,
+    "ghostSeed": 120000025,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "step": 67,
+    "decisions": [
+      {
+        "ghost": "blinky",
+        "scores": {
+          "UP": 0.6916666666666667,
+          "RIGHT": 0.04166666666666667
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 26,
+    "mazeIndex": 0,
+    "environmentSeed": 119000025,
+    "ghostSeed": 120000026,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "step": 68,
+    "decisions": [
+      {
+        "ghost": "pinky",
+        "scores": {
+          "UP": 0.7416666666666667,
+          "DOWN": 0.7416666666666667,
+          "LEFT": 0.7416666666666667
+        }
+      }
+    ]
+  },
+  {
+    "episodeId": 27,
+    "mazeIndex": 1,
+    "environmentSeed": 119000009,
+    "ghostSeed": 120000027,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "step": 67,
+    "decisions": [
+      {
+        "ghost": "blinky",
+        "scores": {
+          "UP": 0.38333333333333336,
+          "LEFT": 0.25833333333333336
+        }
+      }
+    ]
+  }
+]

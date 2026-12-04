@@ -1,0 +1,8 @@
+{
+  "status": "training_complete",
+  "reason": "frame_limit",
+  "frames": 100000,
+  "updates": 8284,
+  "wallSeconds": 747.4210000000894,
+  "savedCheckpoints": 4
+}

@@ -1,0 +1,272 @@
+{
+  "seeds": [
+    {
+      "seed": 18001,
+      "runStatus": "completed_episode_budget",
+      "frames": 125434,
+      "optimizerUpdates": 3042,
+      "workerWallSeconds": 847.905999999959,
+      "runtimeIntegrity": true,
+      "evaluations": {
+        "Episode0": {
+          "cases": 28,
+          "meanPenalizedDelaySeconds": 5.926190476190458,
+          "meanDurationSeconds": 9.8,
+          "medianDurationSeconds": 7.116666666666667,
+          "meanFirstLifeSeconds": 4.319047619047619,
+          "meanAfterFirstCaptureSeconds": 5.480952380952381,
+          "successfulEscapes": 26,
+          "meanSuccessfulEscapeSeconds": 8.92051282051282,
+          "escapeRate": 0.9285714285714286,
+          "eliminationRate": 0.07142857142857142,
+          "timeoutRate": 0.0,
+          "meanCaptures": 1.1785714285714286,
+          "meanRemainingLives": 3.8214285714285716,
+          "simulationFrames": 8232,
+          "movementChoiceDensity": 0.13544703595724003,
+          "individualChoicesPerGhostFrame": 0.04212220602526725,
+          "wallSeconds": 30.812000000383705
+        },
+        "coordinated": {
+          "cases": 28,
+          "meanPenalizedDelaySeconds": 13.435714285714349,
+          "meanDurationSeconds": 14.435714285714287,
+          "medianDurationSeconds": 12.0,
+          "meanFirstLifeSeconds": 10.066666666666666,
+          "meanAfterFirstCaptureSeconds": 4.3690476190476195,
+          "successfulEscapes": 28,
+          "meanSuccessfulEscapeSeconds": 14.435714285714287,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.5,
+          "meanRemainingLives": 4.5,
+          "simulationFrames": 12126,
+          "movementChoiceDensity": 0.1293913904007917,
+          "individualChoicesPerGhostFrame": 0.043089229754247074,
+          "wallSeconds": 41.140000000130385
+        },
+        "Episode100": {
+          "cases": 28,
+          "meanPenalizedDelaySeconds": 7.2904761904761735,
+          "meanDurationSeconds": 8.219047619047618,
+          "medianDurationSeconds": 6.6,
+          "meanFirstLifeSeconds": 5.538095238095238,
+          "meanAfterFirstCaptureSeconds": 2.6809523809523808,
+          "successfulEscapes": 28,
+          "meanSuccessfulEscapeSeconds": 8.219047619047618,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.4642857142857143,
+          "meanRemainingLives": 4.535714285714286,
+          "simulationFrames": 6904,
+          "movementChoiceDensity": 0.12818655851680186,
+          "individualChoicesPerGhostFrame": 0.039216396292004636,
+          "wallSeconds": 26.37400000030175
+        },
+        "Episode300": {
+          "cases": 28,
+          "meanPenalizedDelaySeconds": 15.002380952381122,
+          "meanDurationSeconds": 21.741666666666667,
+          "medianDurationSeconds": 20.066666666666666,
+          "meanFirstLifeSeconds": 6.260714285714285,
+          "meanAfterFirstCaptureSeconds": 15.480952380952381,
+          "successfulEscapes": 26,
+          "meanSuccessfulEscapeSeconds": 20.464102564102564,
+          "escapeRate": 0.9285714285714286,
+          "eliminationRate": 0.07142857142857142,
+          "timeoutRate": 0.0,
+          "meanCaptures": 2,
+          "meanRemainingLives": 3,
+          "simulationFrames": 18263,
+          "movementChoiceDensity": 0.1319607950501013,
+          "individualChoicesPerGhostFrame": 0.0425724141707277,
+          "wallSeconds": 68.95299999997951
+        }
+      },
+      "checkpointHashes": {
+        "Episode0": "f9a86d55aa13b1070829ef02bf5f73a8fc90349071920f411a070885e35973f1",
+        "Episode100": "66a5106eaf2d5a4c2ca9afe519fd9161ac2cda3c6f660257320b99a915b05c11",
+        "Episode300": "9b409e312d9f6229e9040c04b8a46f8203b4931eede0c2bf5cf7a2794f18584d"
+      },
+      "recovery": {
+        "sourceRun": "Pivot/Runs/G1LongerTrainingSeed18001",
+        "startingEpisode": 189,
+        "priorWorkerSeconds": 444.4529999999795,
+        "recoveryHashes": {
+          "Stopped.pt": "34daaa92efdab5f35e76772f2946c04358672ed341f64c5210631d6f665f7c3c",
+          "Recovery.Training.pt": "78daa2216dce7c7882470c997d169d7aca442d7b6d4a9002690021bfd0226d8d"
+        }
+      },
+      "episode100MatchesOriginalWeights": true,
+      "episode100MatchesOriginalCases": true,
+      "gateComplete": true,
+      "numericalGatePassed": true,
+      "gateChecks": {
+        "pilotReproduced": true,
+        "runtimeIntegrity": true,
+        "meanScoreGainVsInitializationAtLeastHalfSecond": true,
+        "higherMeanScoreThanEpisode100": true,
+        "noAdditionalEliminationsVsInitialization": true,
+        "longerTimeBeforeFirstCaptureOrEndThanEpisode100": true
+      },
+      "versusInitial": {
+        "pairedCases": 28,
+        "meanScoreGainSeconds": 9.076190476190664,
+        "descriptivePairedBootstrap95": [
+          4.918779761904899,
+          13.276369047619237
+        ],
+        "eliminationRateChange": 0,
+        "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+      },
+      "versusEpisode100": {
+        "pairedCases": 28,
+        "meanScoreGainSeconds": 7.711904761904948,
+        "descriptivePairedBootstrap95": [
+          3.8616071428573524,
+          11.567053571428865
+        ],
+        "eliminationRateChange": 0.07142857142857142,
+        "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+      },
+      "firstLifeGainVsEpisode100": 0.7226190476190473,
+      "commonCaptureFreeEscapesVsEpisode100": 3,
+      "commonCaptureFreeEscapeTimeGainVsEpisode100": 1.5333333333333332
+    },
+    {
+      "seed": 18002,
+      "runStatus": "completed_episode_budget",
+      "frames": 118209,
+      "optimizerUpdates": 2880,
+      "workerWallSeconds": 801.4689999998081,
+      "runtimeIntegrity": true,
+      "evaluations": {
+        "Episode0": {
+          "cases": 28,
+          "meanPenalizedDelaySeconds": 5.915476190476172,
+          "meanDurationSeconds": 9.621428571428572,
+          "medianDurationSeconds": 7.116666666666667,
+          "meanFirstLifeSeconds": 4.319047619047619,
+          "meanAfterFirstCaptureSeconds": 5.302380952380952,
+          "successfulEscapes": 26,
+          "meanSuccessfulEscapeSeconds": 8.985897435897435,
+          "escapeRate": 0.9285714285714286,
+          "eliminationRate": 0.07142857142857142,
+          "timeoutRate": 0.0,
+          "meanCaptures": 1.2142857142857142,
+          "meanRemainingLives": 3.7857142857142856,
+          "simulationFrames": 8082,
+          "movementChoiceDensity": 0.13622865627319972,
+          "individualChoicesPerGhostFrame": 0.04237812422667656,
+          "wallSeconds": 30.221000000135973
+        },
+        "coordinated": {
+          "cases": 28,
+          "meanPenalizedDelaySeconds": 13.435714285714349,
+          "meanDurationSeconds": 14.435714285714287,
+          "medianDurationSeconds": 12.0,
+          "meanFirstLifeSeconds": 10.066666666666666,
+          "meanAfterFirstCaptureSeconds": 4.3690476190476195,
+          "successfulEscapes": 28,
+          "meanSuccessfulEscapeSeconds": 14.435714285714287,
+          "escapeRate": 1.0,
+          "eliminationRate": 0.0,
+          "timeoutRate": 0.0,
+          "meanCaptures": 0.5,
+          "meanRemainingLives": 4.5,
+          "simulationFrames": 12126,
+          "movementChoiceDensity": 0.1293913904007917,
+          "individualChoicesPerGhostFrame": 0.043089229754247074,
+          "wallSeconds": 41.282000000122935
+        },
+        "Episode100": {
+          "cases": 28,
+          "meanPenalizedDelaySeconds": 7.740476190476184,
+          "meanDurationSeconds": 10.80952380952381,
+          "medianDurationSeconds": 10.05,
+          "meanFirstLifeSeconds": 4.265476190476191,
+          "meanAfterFirstCaptureSeconds": 6.5440476190476184,
+          "successfulEscapes": 27,
+          "meanSuccessfulEscapeSeconds": 10.397530864197531,
+          "escapeRate": 0.9642857142857143,
+          "eliminationRate": 0.03571428571428571,
+          "timeoutRate": 0.0,
+          "meanCaptures": 1.1428571428571428,
+          "meanRemainingLives": 3.857142857142857,
+          "simulationFrames": 9080,
+          "movementChoiceDensity": 0.12984581497797357,
+          "individualChoicesPerGhostFrame": 0.04025330396475771,
+          "wallSeconds": 34.73400000017136
+        },
+        "Episode300": {
+          "cases": 28,
+          "meanPenalizedDelaySeconds": 11.607142857142982,
+          "meanDurationSeconds": 15.277380952380952,
+          "medianDurationSeconds": 10.75,
+          "meanFirstLifeSeconds": 6.521428571428571,
+          "meanAfterFirstCaptureSeconds": 8.755952380952381,
+          "successfulEscapes": 27,
+          "meanSuccessfulEscapeSeconds": 14.481481481481481,
+          "escapeRate": 0.9642857142857143,
+          "eliminationRate": 0.03571428571428571,
+          "timeoutRate": 0.0,
+          "meanCaptures": 1.1785714285714286,
+          "meanRemainingLives": 3.8214285714285716,
+          "simulationFrames": 12833,
+          "movementChoiceDensity": 0.12787345125847424,
+          "individualChoicesPerGhostFrame": 0.03948803865035456,
+          "wallSeconds": 49.65599999972619
+        }
+      },
+      "checkpointHashes": {
+        "Episode0": "efe0b7ebd600901ba99080ea3a8e73698ae404d4ed22621f148fa1ba78cc3da4",
+        "Episode100": "26b9f7a5baa49fa08d6a7659afcb6a415523f17663acb226496be46cf6d9a0ab",
+        "Episode300": "2f452e6e6f0aa6984f824518451c35f02c5aca0ba1637a1b6fa8b0de08a8fdf5"
+      },
+      "episode100MatchesOriginalWeights": true,
+      "episode100MatchesOriginalCases": true,
+      "gateComplete": true,
+      "numericalGatePassed": true,
+      "gateChecks": {
+        "pilotReproduced": true,
+        "runtimeIntegrity": true,
+        "meanScoreGainVsInitializationAtLeastHalfSecond": true,
+        "higherMeanScoreThanEpisode100": true,
+        "noAdditionalEliminationsVsInitialization": true,
+        "longerTimeBeforeFirstCaptureOrEndThanEpisode100": true
+      },
+      "versusInitial": {
+        "pairedCases": 28,
+        "meanScoreGainSeconds": 5.691666666666812,
+        "descriptivePairedBootstrap95": [
+          1.8404166666668023,
+          9.634553571428686
+        ],
+        "eliminationRateChange": -0.03571428571428571,
+        "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+      },
+      "versusEpisode100": {
+        "pairedCases": 28,
+        "meanScoreGainSeconds": 3.866666666666798,
+        "descriptivePairedBootstrap95": [
+          -0.02199404761906897,
+          7.967857142857336
+        ],
+        "eliminationRateChange": 0,
+        "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+      },
+      "firstLifeGainVsEpisode100": 2.2559523809523805,
+      "commonCaptureFreeEscapesVsEpisode100": 7,
+      "commonCaptureFreeEscapeTimeGainVsEpisode100": 0.5476190476190474
+    }
+  ],
+  "numericalGatePassedOnBothSeeds": true,
+  "limitations": [
+    "Time to first capture, escape or timeout can change when the type of event changes.",
+    "The common capture-free subset depends on observed outcomes.",
+    "This checks a fixed development suite with seven layouts and two training seeds.",
+    "Choosing a P1 opponent also requires reviewing the route evidence and study scope."
+  ]
+}

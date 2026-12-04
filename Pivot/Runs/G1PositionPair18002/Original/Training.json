@@ -1,0 +1,21 @@
+{
+  "stop": "frames",
+  "frames": 20000,
+  "partialFrames": 270,
+  "partialResetSeed": 341405930,
+  "pendingFrames": 2042,
+  "optimizedFrames": 17688.0,
+  "completeBatches": 7,
+  "metricsCompletedEpisodes": {
+    "simulationFrames": 19730,
+    "movementChoiceFrames": 2508,
+    "ghostMovementChoices": 3083,
+    "messageDecisionFrames": 0,
+    "gradientUpdates": 423,
+    "actorGradientUpdates": 423,
+    "criticGradientUpdates": 423
+  },
+  "trainingSeconds": 98.65599999995902,
+  "partialChoiceFrames": 32,
+  "checkpointSha256": "5469bacc972e927447db9993c059e4b7828bb344da07d9c78258f9682de0385c"
+}

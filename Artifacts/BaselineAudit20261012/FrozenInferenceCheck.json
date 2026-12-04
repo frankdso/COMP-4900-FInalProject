@@ -1,0 +1,16 @@
+{
+  "sameRepeatedEpisode": true,
+  "allWeightsUnchanged": true,
+  "case": {
+    "episodeId": 0,
+    "mazeIndex": 0,
+    "environmentSeed": 93012001,
+    "ghostSeed": 94012000,
+    "exitColumns": [
+      6,
+      15
+    ]
+  },
+  "steps": 120,
+  "purpose": "Frozen target-model inference sanity check, not competence evidence"
+}

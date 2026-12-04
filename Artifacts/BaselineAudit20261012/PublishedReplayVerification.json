@@ -1,0 +1,326 @@
+[
+  {
+    "seed": 21000,
+    "opponent": "solo",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 149,
+      "elapsedSeconds": 4.966666666666667
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 149,
+      "elapsedSeconds": 4.966666666666667
+    }
+  },
+  {
+    "seed": 21000,
+    "opponent": "random",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 149,
+      "elapsedSeconds": 4.966666666666667
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 149,
+      "elapsedSeconds": 4.966666666666667
+    }
+  },
+  {
+    "seed": 21000,
+    "opponent": "pursuit",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 149,
+      "elapsedSeconds": 4.966666666666667
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 149,
+      "elapsedSeconds": 4.966666666666667
+    }
+  },
+  {
+    "seed": 21000,
+    "opponent": "coordinated",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 340,
+      "elapsedSeconds": 11.333333333333334
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 340,
+      "elapsedSeconds": 11.333333333333334
+    }
+  },
+  {
+    "seed": 21000,
+    "opponent": "communicating12000",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "lives_exhausted",
+      "captures": 5,
+      "stepCount": 1365,
+      "elapsedSeconds": 45.5
+    },
+    "windows": {
+      "outcome": "lives_exhausted",
+      "captures": 5,
+      "stepCount": 1365,
+      "elapsedSeconds": 45.5
+    }
+  },
+  {
+    "seed": 21000,
+    "opponent": "communicating12001",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 1,
+      "stepCount": 454,
+      "elapsedSeconds": 15.133333333333333
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 1,
+      "stepCount": 454,
+      "elapsedSeconds": 15.133333333333333
+    }
+  },
+  {
+    "seed": 21001,
+    "opponent": "solo",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 149,
+      "elapsedSeconds": 4.966666666666667
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 149,
+      "elapsedSeconds": 4.966666666666667
+    }
+  },
+  {
+    "seed": 21001,
+    "opponent": "random",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 1,
+      "stepCount": 273,
+      "elapsedSeconds": 9.1
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 1,
+      "stepCount": 273,
+      "elapsedSeconds": 9.1
+    }
+  },
+  {
+    "seed": 21001,
+    "opponent": "pursuit",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 149,
+      "elapsedSeconds": 4.966666666666667
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 149,
+      "elapsedSeconds": 4.966666666666667
+    }
+  },
+  {
+    "seed": 21001,
+    "opponent": "coordinated",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 219,
+      "elapsedSeconds": 7.3
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 219,
+      "elapsedSeconds": 7.3
+    }
+  },
+  {
+    "seed": 21001,
+    "opponent": "communicating12000",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 441,
+      "elapsedSeconds": 14.7
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 441,
+      "elapsedSeconds": 14.7
+    }
+  },
+  {
+    "seed": 21001,
+    "opponent": "communicating12001",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 259,
+      "elapsedSeconds": 8.633333333333333
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 259,
+      "elapsedSeconds": 8.633333333333333
+    }
+  },
+  {
+    "seed": 21002,
+    "opponent": "solo",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 239,
+      "elapsedSeconds": 7.966666666666667
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 239,
+      "elapsedSeconds": 7.966666666666667
+    }
+  },
+  {
+    "seed": 21002,
+    "opponent": "random",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 149,
+      "elapsedSeconds": 4.966666666666667
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 149,
+      "elapsedSeconds": 4.966666666666667
+    }
+  },
+  {
+    "seed": 21002,
+    "opponent": "pursuit",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 149,
+      "elapsedSeconds": 4.966666666666667
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 149,
+      "elapsedSeconds": 4.966666666666667
+    }
+  },
+  {
+    "seed": 21002,
+    "opponent": "coordinated",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 185,
+      "elapsedSeconds": 6.166666666666667
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 0,
+      "stepCount": 185,
+      "elapsedSeconds": 6.166666666666667
+    }
+  },
+  {
+    "seed": 21002,
+    "opponent": "communicating12000",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 4,
+      "stepCount": 1535,
+      "elapsedSeconds": 51.166666666666664
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 4,
+      "stepCount": 1535,
+      "elapsedSeconds": 51.166666666666664
+    }
+  },
+  {
+    "seed": 21002,
+    "opponent": "communicating12001",
+    "episodeId": 0,
+    "exactOutcomeCaptureTimeMatch": true,
+    "old": {
+      "outcome": "escaped",
+      "captures": 2,
+      "stepCount": 708,
+      "elapsedSeconds": 23.6
+    },
+    "windows": {
+      "outcome": "escaped",
+      "captures": 2,
+      "stepCount": 708,
+      "elapsedSeconds": 23.6
+    }
+  }
+]

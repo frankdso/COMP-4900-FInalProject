@@ -1,0 +1,18 @@
+{
+  "Candidate": {
+    "path": "Pivot/Runs/G1PursuitLearning/Candidate.pt",
+    "sha256": "f1e989c0a6988d08d02faeff2c33c1e1a65ff7df59a0f6bc78eb172088587cef",
+    "development": "Pass3Development",
+    "wins": 22,
+    "sourceSha256": "07dccb249a8c36a0da5693797c5831cc409db41a1e343d964bc5884029e2443b",
+    "teacherAssisted": true
+  },
+  "PPOComparison": {
+    "path": "Pivot/Runs/G1PursuitLearning/PPOComparison.pt",
+    "sha256": "8934c21c3a62fb7dc5b3d5ce7cdf66d3fcddadb0b68029c8506903a7d05c8719",
+    "development": "PPODevelopment",
+    "wins": 21,
+    "sourceSha256": "b519ed1eb85a4f2b598f294878adf2b9afde2da82fe12e3add1b63cd0319d5af",
+    "teacherAssisted": true
+  }
+}

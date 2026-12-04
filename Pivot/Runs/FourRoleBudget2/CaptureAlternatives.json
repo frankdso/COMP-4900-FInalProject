@@ -1,0 +1,432 @@
+{
+  "0-[6, 15]-33d58d9c60357eee79d9a4dc5386acf134d2172b3251ab46c4b8e5b89e4bf858": [
+    {
+      "contactFrame": 137,
+      "ghostIndex": 0,
+      "lastChoice": [
+        127,
+        true,
+        "leftGuard"
+      ],
+      "capturesBefore": 0,
+      "contactRole": "leftGuard",
+      "alternatives": [
+        {
+          "action": "LEFT",
+          "event": "capture",
+          "frame": 149
+        },
+        {
+          "action": "RIGHT",
+          "event": "capture",
+          "frame": 149
+        }
+      ]
+    },
+    {
+      "contactFrame": 275,
+      "ghostIndex": 0,
+      "lastChoice": [
+        264,
+        true,
+        "leftGuard"
+      ],
+      "capturesBefore": 1,
+      "contactRole": "leftGuard",
+      "alternatives": [
+        {
+          "action": "LEFT",
+          "event": "capture",
+          "frame": 288
+        },
+        {
+          "action": "RIGHT",
+          "event": "capture",
+          "frame": 288
+        }
+      ]
+    },
+    {
+      "contactFrame": 416,
+      "ghostIndex": 0,
+      "lastChoice": [
+        402,
+        false,
+        "leftGuard"
+      ],
+      "capturesBefore": 2,
+      "contactRole": "leftGuard",
+      "alternatives": [
+        {
+          "action": "LEFT",
+          "event": "escaped",
+          "frame": 436
+        },
+        {
+          "action": "RIGHT",
+          "event": "escaped",
+          "frame": 436
+        }
+      ]
+    }
+  ],
+  "1-[6, 18]-56d7bd681647a13ec7f80b796d5e4f3a3c1419365327d106a7d1960949e5e6cd": [],
+  "0-[6, 21]-1f13f3ac749066fc42829c6e316e78ca7dc6f6ea00baee988bca6bde9622bdc9": [
+    {
+      "contactFrame": 139,
+      "ghostIndex": 0,
+      "lastChoice": [
+        127,
+        true,
+        "leftGuard"
+      ],
+      "capturesBefore": 0,
+      "contactRole": "leftGuard",
+      "alternatives": [
+        {
+          "action": "LEFT",
+          "event": "capture",
+          "frame": 151
+        },
+        {
+          "action": "RIGHT",
+          "event": "capture",
+          "frame": 151
+        }
+      ]
+    },
+    {
+      "contactFrame": 281,
+      "ghostIndex": 0,
+      "lastChoice": [
+        266,
+        false,
+        "leftGuard"
+      ],
+      "capturesBefore": 1,
+      "contactRole": "leftGuard",
+      "alternatives": [
+        {
+          "action": "LEFT",
+          "event": "escaped",
+          "frame": 301
+        },
+        {
+          "action": "RIGHT",
+          "event": "escaped",
+          "frame": 301
+        }
+      ]
+    },
+    {
+      "contactFrame": 423,
+      "ghostIndex": 0,
+      "lastChoice": [
+        408,
+        false,
+        "leftGuard"
+      ],
+      "capturesBefore": 2,
+      "contactRole": "leftGuard",
+      "alternatives": [
+        {
+          "action": "LEFT",
+          "event": "escaped",
+          "frame": 443
+        },
+        {
+          "action": "RIGHT",
+          "event": "escaped",
+          "frame": 443
+        }
+      ]
+    },
+    {
+      "contactFrame": 583,
+      "ghostIndex": 0,
+      "lastChoice": [
+        570,
+        false,
+        "leftGuard"
+      ],
+      "capturesBefore": 3,
+      "contactRole": "leftGuard",
+      "alternatives": [
+        {
+          "action": "LEFT",
+          "event": "escaped",
+          "frame": 621
+        },
+        {
+          "action": "RIGHT",
+          "event": "escaped",
+          "frame": 621
+        }
+      ]
+    },
+    {
+      "contactFrame": 783,
+      "ghostIndex": 3,
+      "lastChoice": [
+        765,
+        false,
+        "rightGuard"
+      ],
+      "capturesBefore": 4,
+      "contactRole": "rightGuard",
+      "alternatives": [
+        {
+          "action": "LEFT",
+          "event": "capture",
+          "frame": 801
+        },
+        {
+          "action": "RIGHT",
+          "event": "capture",
+          "frame": 801
+        }
+      ]
+    }
+  ],
+  "1-[6, 21]-9fea550ef16e4d71ac29cd8265f0dd795720a1e2eebeb52825c92d3508ed73b2": [
+    {
+      "contactFrame": 66,
+      "ghostIndex": 2,
+      "lastChoice": [
+        25,
+        false,
+        "cutoff"
+      ],
+      "capturesBefore": 0,
+      "contactRole": "cutoff",
+      "alternatives": [
+        {
+          "action": "RIGHT",
+          "event": "capture",
+          "frame": 87
+        }
+      ]
+    },
+    {
+      "contactFrame": 153,
+      "ghostIndex": 3,
+      "lastChoice": [
+        121,
+        false,
+        "pursuer"
+      ],
+      "capturesBefore": 1,
+      "contactRole": "pursuer",
+      "alternatives": [
+        {
+          "action": "RIGHT",
+          "event": "still_alive",
+          "frame": 213
+        }
+      ]
+    },
+    {
+      "contactFrame": 349,
+      "ghostIndex": 0,
+      "lastChoice": [
+        340,
+        false,
+        "leftGuard"
+      ],
+      "capturesBefore": 2,
+      "contactRole": "leftGuard",
+      "alternatives": [
+        {
+          "action": "LEFT",
+          "event": "escaped",
+          "frame": 363
+        }
+      ]
+    },
+    {
+      "contactFrame": 618,
+      "ghostIndex": 1,
+      "lastChoice": [
+        609,
+        false,
+        "rightGuard"
+      ],
+      "capturesBefore": 3,
+      "contactRole": "rightGuard",
+      "alternatives": [
+        {
+          "action": "RIGHT",
+          "event": "escaped",
+          "frame": 633
+        }
+      ]
+    }
+  ],
+  "0-[12, 21]-818101945ad5e3587381f4b181688970619330042f62a330c0b4c34223bae5f3": [
+    {
+      "contactFrame": 143,
+      "ghostIndex": 2,
+      "lastChoice": [
+        142,
+        false,
+        "cutoff"
+      ],
+      "capturesBefore": 0,
+      "contactRole": "cutoff",
+      "alternatives": [
+        {
+          "action": "LEFT",
+          "event": "capture",
+          "frame": 143
+        }
+      ]
+    },
+    {
+      "contactFrame": 286,
+      "ghostIndex": 2,
+      "lastChoice": [
+        285,
+        false,
+        "cutoff"
+      ],
+      "capturesBefore": 1,
+      "contactRole": "cutoff",
+      "alternatives": [
+        {
+          "action": "LEFT",
+          "event": "capture",
+          "frame": 286
+        }
+      ]
+    },
+    {
+      "contactFrame": 429,
+      "ghostIndex": 2,
+      "lastChoice": [
+        428,
+        false,
+        "cutoff"
+      ],
+      "capturesBefore": 2,
+      "contactRole": "cutoff",
+      "alternatives": [
+        {
+          "action": "LEFT",
+          "event": "capture",
+          "frame": 429
+        }
+      ]
+    },
+    {
+      "contactFrame": 572,
+      "ghostIndex": 2,
+      "lastChoice": [
+        571,
+        false,
+        "cutoff"
+      ],
+      "capturesBefore": 3,
+      "contactRole": "cutoff",
+      "alternatives": [
+        {
+          "action": "LEFT",
+          "event": "capture",
+          "frame": 572
+        }
+      ]
+    },
+    {
+      "contactFrame": 715,
+      "ghostIndex": 2,
+      "lastChoice": [
+        714,
+        false,
+        "cutoff"
+      ],
+      "capturesBefore": 4,
+      "contactRole": "cutoff",
+      "alternatives": [
+        {
+          "action": "LEFT",
+          "event": "capture",
+          "frame": 715
+        }
+      ]
+    }
+  ],
+  "1-[9, 18]-343d7ca5136a3bde068b940ec96a27d1f553d6c34a0e08402e61fb76595aee64": [],
+  "1-[9, 21]-f94656d17e85f61d6f08ec1e0f4f27747b3d208c4910418c56b9b2d3f23c01c6": [
+    {
+      "contactFrame": 66,
+      "ghostIndex": 2,
+      "lastChoice": [
+        25,
+        false,
+        "cutoff"
+      ],
+      "capturesBefore": 0,
+      "contactRole": "cutoff",
+      "alternatives": [
+        {
+          "action": "RIGHT",
+          "event": "capture",
+          "frame": 81
+        }
+      ]
+    },
+    {
+      "contactFrame": 153,
+      "ghostIndex": 3,
+      "lastChoice": [
+        121,
+        false,
+        "pursuer"
+      ],
+      "capturesBefore": 1,
+      "contactRole": "pursuer",
+      "alternatives": [
+        {
+          "action": "RIGHT",
+          "event": "still_alive",
+          "frame": 213
+        }
+      ]
+    },
+    {
+      "contactFrame": 231,
+      "ghostIndex": 2,
+      "lastChoice": [
+        220,
+        false,
+        "cutoff"
+      ],
+      "capturesBefore": 2,
+      "contactRole": "pursuer",
+      "alternatives": [
+        {
+          "action": "LEFT",
+          "event": "capture",
+          "frame": 246
+        }
+      ]
+    },
+    {
+      "contactFrame": 309,
+      "ghostIndex": 2,
+      "lastChoice": [
+        298,
+        false,
+        "cutoff"
+      ],
+      "capturesBefore": 3,
+      "contactRole": "pursuer",
+      "alternatives": [
+        {
+          "action": "LEFT",
+          "event": "capture",
+          "frame": 324
+        }
+      ]
+    }
+  ]
+}

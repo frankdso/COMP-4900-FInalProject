@@ -1,0 +1,954 @@
+[
+  {
+    "episodeId": 0,
+    "mazeIndex": 0,
+    "environmentSeed": 645000002,
+    "ghostSeed": 646000000,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000002,
+    "outcome": "escaped",
+    "captures": 0,
+    "lifeLost": false,
+    "stepCount": 268,
+    "elapsedSeconds": 8.933333333333334,
+    "behavior": {
+      "traveledPixels": 818.0000000000033,
+      "stationarySteps": 15,
+      "reversals": 1,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        96,
+        48
+      ],
+      [
+        240,
+        48
+      ]
+    ],
+    "objectiveSeconds": -8.933333333333334
+  },
+  {
+    "episodeId": 1,
+    "mazeIndex": 1,
+    "environmentSeed": 645000002,
+    "ghostSeed": 646000001,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000002,
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "lifeLost": true,
+    "stepCount": 1020,
+    "elapsedSeconds": 34.0,
+    "behavior": {
+      "traveledPixels": 3056.666666666697,
+      "stationarySteps": 77,
+      "reversals": 46,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        96,
+        48
+      ],
+      [
+        288,
+        48
+      ]
+    ],
+    "objectiveSeconds": -240.0
+  },
+  {
+    "episodeId": 2,
+    "mazeIndex": 0,
+    "environmentSeed": 645000004,
+    "ghostSeed": 646000002,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000004,
+    "outcome": "escaped",
+    "captures": 2,
+    "lifeLost": false,
+    "stepCount": 402,
+    "elapsedSeconds": 13.4,
+    "behavior": {
+      "traveledPixels": 1287.9999999999993,
+      "stationarySteps": 3,
+      "reversals": 6,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        96,
+        48
+      ],
+      [
+        336,
+        48
+      ]
+    ],
+    "objectiveSeconds": -13.4
+  },
+  {
+    "episodeId": 3,
+    "mazeIndex": 1,
+    "environmentSeed": 645000000,
+    "ghostSeed": 646000003,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000000,
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "lifeLost": true,
+    "stepCount": 990,
+    "elapsedSeconds": 33.0,
+    "behavior": {
+      "traveledPixels": 2756.0000000000173,
+      "stationarySteps": 143,
+      "reversals": 53,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        96,
+        48
+      ],
+      [
+        336,
+        48
+      ]
+    ],
+    "objectiveSeconds": -240.0
+  },
+  {
+    "episodeId": 4,
+    "mazeIndex": 0,
+    "environmentSeed": 645000000,
+    "ghostSeed": 646000004,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000000,
+    "outcome": "escaped",
+    "captures": 1,
+    "lifeLost": false,
+    "stepCount": 313,
+    "elapsedSeconds": 10.433333333333334,
+    "behavior": {
+      "traveledPixels": 980.0000000000048,
+      "stationarySteps": 9,
+      "reversals": 3,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        192,
+        48
+      ],
+      [
+        336,
+        48
+      ]
+    ],
+    "objectiveSeconds": -10.433333333333334
+  },
+  {
+    "episodeId": 5,
+    "mazeIndex": 1,
+    "environmentSeed": 645000004,
+    "ghostSeed": 646000005,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000004,
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "lifeLost": true,
+    "stepCount": 1188,
+    "elapsedSeconds": 39.6,
+    "behavior": {
+      "traveledPixels": 3577.3333333333862,
+      "stationarySteps": 87,
+      "reversals": 48,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        144,
+        48
+      ],
+      [
+        288,
+        48
+      ]
+    ],
+    "objectiveSeconds": -240.0
+  },
+  {
+    "episodeId": 6,
+    "mazeIndex": 0,
+    "environmentSeed": 645000003,
+    "ghostSeed": 646000006,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000003,
+    "outcome": "escaped",
+    "captures": 0,
+    "lifeLost": false,
+    "stepCount": 268,
+    "elapsedSeconds": 8.933333333333334,
+    "behavior": {
+      "traveledPixels": 818.0000000000033,
+      "stationarySteps": 15,
+      "reversals": 1,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        96,
+        48
+      ],
+      [
+        240,
+        48
+      ]
+    ],
+    "objectiveSeconds": -8.933333333333334
+  },
+  {
+    "episodeId": 7,
+    "mazeIndex": 1,
+    "environmentSeed": 645000005,
+    "ghostSeed": 646000007,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000005,
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "lifeLost": true,
+    "stepCount": 1518,
+    "elapsedSeconds": 50.6,
+    "behavior": {
+      "traveledPixels": 4688.666666666697,
+      "stationarySteps": 69,
+      "reversals": 58,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        144,
+        48
+      ],
+      [
+        336,
+        48
+      ]
+    ],
+    "objectiveSeconds": -240.0
+  },
+  {
+    "episodeId": 8,
+    "mazeIndex": 0,
+    "environmentSeed": 645000006,
+    "ghostSeed": 646000008,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000006,
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "lifeLost": true,
+    "stepCount": 667,
+    "elapsedSeconds": 22.233333333333334,
+    "behavior": {
+      "traveledPixels": 2039.9999999999836,
+      "stationarySteps": 34,
+      "reversals": 22,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        96,
+        48
+      ],
+      [
+        336,
+        48
+      ]
+    ],
+    "objectiveSeconds": -240.0
+  },
+  {
+    "episodeId": 9,
+    "mazeIndex": 1,
+    "environmentSeed": 645000003,
+    "ghostSeed": 646000009,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000003,
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "lifeLost": true,
+    "stepCount": 767,
+    "elapsedSeconds": 25.566666666666666,
+    "behavior": {
+      "traveledPixels": 2335.33333333333,
+      "stationarySteps": 47,
+      "reversals": 46,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        96,
+        48
+      ],
+      [
+        288,
+        48
+      ]
+    ],
+    "objectiveSeconds": -240.0
+  },
+  {
+    "episodeId": 10,
+    "mazeIndex": 0,
+    "environmentSeed": 645000001,
+    "ghostSeed": 646000010,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000001,
+    "outcome": "escaped",
+    "captures": 1,
+    "lifeLost": false,
+    "stepCount": 323,
+    "elapsedSeconds": 10.766666666666666,
+    "behavior": {
+      "traveledPixels": 1012.6666666666724,
+      "stationarySteps": 9,
+      "reversals": 3,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        192,
+        48
+      ],
+      [
+        336,
+        48
+      ]
+    ],
+    "objectiveSeconds": -10.766666666666666
+  },
+  {
+    "episodeId": 11,
+    "mazeIndex": 1,
+    "environmentSeed": 645000001,
+    "ghostSeed": 646000011,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000001,
+    "outcome": "escaped",
+    "captures": 1,
+    "lifeLost": false,
+    "stepCount": 837,
+    "elapsedSeconds": 27.9,
+    "behavior": {
+      "traveledPixels": 2578.00000000001,
+      "stationarySteps": 39,
+      "reversals": 16,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        96,
+        48
+      ],
+      [
+        336,
+        48
+      ]
+    ],
+    "objectiveSeconds": -27.9
+  },
+  {
+    "episodeId": 12,
+    "mazeIndex": 0,
+    "environmentSeed": 645000010,
+    "ghostSeed": 646000012,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000010,
+    "outcome": "escaped",
+    "captures": 0,
+    "lifeLost": false,
+    "stepCount": 268,
+    "elapsedSeconds": 8.933333333333334,
+    "behavior": {
+      "traveledPixels": 818.0000000000033,
+      "stationarySteps": 15,
+      "reversals": 1,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        96,
+        48
+      ],
+      [
+        240,
+        48
+      ]
+    ],
+    "objectiveSeconds": -8.933333333333334
+  },
+  {
+    "episodeId": 13,
+    "mazeIndex": 1,
+    "environmentSeed": 645000006,
+    "ghostSeed": 646000013,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000006,
+    "outcome": "escaped",
+    "captures": 1,
+    "lifeLost": false,
+    "stepCount": 812,
+    "elapsedSeconds": 27.066666666666666,
+    "behavior": {
+      "traveledPixels": 2232.666666666661,
+      "stationarySteps": 120,
+      "reversals": 14,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        144,
+        48
+      ],
+      [
+        288,
+        48
+      ]
+    ],
+    "objectiveSeconds": -27.066666666666666
+  },
+  {
+    "episodeId": 14,
+    "mazeIndex": 0,
+    "environmentSeed": 645000007,
+    "ghostSeed": 646000014,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000007,
+    "outcome": "escaped",
+    "captures": 1,
+    "lifeLost": false,
+    "stepCount": 328,
+    "elapsedSeconds": 10.933333333333334,
+    "behavior": {
+      "traveledPixels": 1060.0000000000045,
+      "stationarySteps": 0,
+      "reversals": 3,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        96,
+        48
+      ],
+      [
+        336,
+        48
+      ]
+    ],
+    "objectiveSeconds": -10.933333333333334
+  },
+  {
+    "episodeId": 15,
+    "mazeIndex": 1,
+    "environmentSeed": 645000007,
+    "ghostSeed": 646000015,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000007,
+    "outcome": "escaped",
+    "captures": 0,
+    "lifeLost": false,
+    "stepCount": 403,
+    "elapsedSeconds": 13.433333333333334,
+    "behavior": {
+      "traveledPixels": 1294.0000000000016,
+      "stationarySteps": 0,
+      "reversals": 5,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        144,
+        48
+      ],
+      [
+        336,
+        48
+      ]
+    ],
+    "objectiveSeconds": -13.433333333333334
+  },
+  {
+    "episodeId": 16,
+    "mazeIndex": 0,
+    "environmentSeed": 645000005,
+    "ghostSeed": 646000016,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000005,
+    "outcome": "escaped",
+    "captures": 1,
+    "lifeLost": false,
+    "stepCount": 313,
+    "elapsedSeconds": 10.433333333333334,
+    "behavior": {
+      "traveledPixels": 980.0000000000048,
+      "stationarySteps": 9,
+      "reversals": 3,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        192,
+        48
+      ],
+      [
+        336,
+        48
+      ]
+    ],
+    "objectiveSeconds": -10.433333333333334
+  },
+  {
+    "episodeId": 17,
+    "mazeIndex": 1,
+    "environmentSeed": 645000023,
+    "ghostSeed": 646000017,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000023,
+    "outcome": "escaped",
+    "captures": 0,
+    "lifeLost": false,
+    "stepCount": 461,
+    "elapsedSeconds": 15.366666666666667,
+    "behavior": {
+      "traveledPixels": 1406.0000000000002,
+      "stationarySteps": 24,
+      "reversals": 5,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        96,
+        48
+      ],
+      [
+        288,
+        48
+      ]
+    ],
+    "objectiveSeconds": -15.366666666666667
+  },
+  {
+    "episodeId": 18,
+    "mazeIndex": 0,
+    "environmentSeed": 645000011,
+    "ghostSeed": 646000018,
+    "exitColumns": [
+      6,
+      15
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000011,
+    "outcome": "escaped",
+    "captures": 0,
+    "lifeLost": false,
+    "stepCount": 149,
+    "elapsedSeconds": 4.966666666666667,
+    "behavior": {
+      "traveledPixels": 481.99999999999943,
+      "stationarySteps": 0,
+      "reversals": 0,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        96,
+        48
+      ],
+      [
+        240,
+        48
+      ]
+    ],
+    "objectiveSeconds": -4.966666666666667
+  },
+  {
+    "episodeId": 19,
+    "mazeIndex": 1,
+    "environmentSeed": 645000010,
+    "ghostSeed": 646000019,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000010,
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "lifeLost": true,
+    "stepCount": 1384,
+    "elapsedSeconds": 46.13333333333333,
+    "behavior": {
+      "traveledPixels": 4074.000000000073,
+      "stationarySteps": 127,
+      "reversals": 80,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        96,
+        48
+      ],
+      [
+        336,
+        48
+      ]
+    ],
+    "objectiveSeconds": -240.0
+  },
+  {
+    "episodeId": 20,
+    "mazeIndex": 0,
+    "environmentSeed": 645000016,
+    "ghostSeed": 646000020,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000016,
+    "outcome": "escaped",
+    "captures": 3,
+    "lifeLost": false,
+    "stepCount": 491,
+    "elapsedSeconds": 16.366666666666667,
+    "behavior": {
+      "traveledPixels": 1575.9999999999934,
+      "stationarySteps": 3,
+      "reversals": 10,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        96,
+        48
+      ],
+      [
+        336,
+        48
+      ]
+    ],
+    "objectiveSeconds": -16.366666666666667
+  },
+  {
+    "episodeId": 21,
+    "mazeIndex": 1,
+    "environmentSeed": 645000009,
+    "ghostSeed": 646000021,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000009,
+    "outcome": "escaped",
+    "captures": 0,
+    "lifeLost": false,
+    "stepCount": 416,
+    "elapsedSeconds": 13.866666666666667,
+    "behavior": {
+      "traveledPixels": 1334.0000000000014,
+      "stationarySteps": 0,
+      "reversals": 3,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        144,
+        48
+      ],
+      [
+        288,
+        48
+      ]
+    ],
+    "objectiveSeconds": -13.866666666666667
+  },
+  {
+    "episodeId": 22,
+    "mazeIndex": 0,
+    "environmentSeed": 645000008,
+    "ghostSeed": 646000022,
+    "exitColumns": [
+      12,
+      21
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000008,
+    "outcome": "escaped",
+    "captures": 1,
+    "lifeLost": false,
+    "stepCount": 313,
+    "elapsedSeconds": 10.433333333333334,
+    "behavior": {
+      "traveledPixels": 980.0000000000048,
+      "stationarySteps": 9,
+      "reversals": 3,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        192,
+        48
+      ],
+      [
+        336,
+        48
+      ]
+    ],
+    "objectiveSeconds": -10.433333333333334
+  },
+  {
+    "episodeId": 23,
+    "mazeIndex": 1,
+    "environmentSeed": 645000008,
+    "ghostSeed": 646000023,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000008,
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "lifeLost": true,
+    "stepCount": 849,
+    "elapsedSeconds": 28.3,
+    "behavior": {
+      "traveledPixels": 2579.3333333333403,
+      "stationarySteps": 52,
+      "reversals": 51,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        144,
+        48
+      ],
+      [
+        336,
+        48
+      ]
+    ],
+    "objectiveSeconds": -240.0
+  },
+  {
+    "episodeId": 25,
+    "mazeIndex": 1,
+    "environmentSeed": 645000035,
+    "ghostSeed": 646000025,
+    "exitColumns": [
+      6,
+      18
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000035,
+    "outcome": "escaped",
+    "captures": 2,
+    "lifeLost": false,
+    "stepCount": 809,
+    "elapsedSeconds": 26.966666666666665,
+    "behavior": {
+      "traveledPixels": 2540.6666666666742,
+      "stationarySteps": 21,
+      "reversals": 14,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        96,
+        48
+      ],
+      [
+        288,
+        48
+      ]
+    ],
+    "objectiveSeconds": -26.966666666666665
+  },
+  {
+    "episodeId": 27,
+    "mazeIndex": 1,
+    "environmentSeed": 645000011,
+    "ghostSeed": 646000027,
+    "exitColumns": [
+      6,
+      21
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000011,
+    "outcome": "escaped",
+    "captures": 4,
+    "lifeLost": false,
+    "stepCount": 854,
+    "elapsedSeconds": 28.466666666666665,
+    "behavior": {
+      "traveledPixels": 2694.00000000001,
+      "stationarySteps": 24,
+      "reversals": 59,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        96,
+        48
+      ],
+      [
+        336,
+        48
+      ]
+    ],
+    "objectiveSeconds": -28.466666666666665
+  },
+  {
+    "episodeId": 29,
+    "mazeIndex": 1,
+    "environmentSeed": 645000016,
+    "ghostSeed": 646000029,
+    "exitColumns": [
+      9,
+      18
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000016,
+    "outcome": "escaped",
+    "captures": 0,
+    "lifeLost": false,
+    "stepCount": 431,
+    "elapsedSeconds": 14.366666666666667,
+    "behavior": {
+      "traveledPixels": 1374.0000000000002,
+      "stationarySteps": 3,
+      "reversals": 5,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        144,
+        48
+      ],
+      [
+        288,
+        48
+      ]
+    ],
+    "objectiveSeconds": -14.366666666666667
+  },
+  {
+    "episodeId": 31,
+    "mazeIndex": 1,
+    "environmentSeed": 645000019,
+    "ghostSeed": 646000031,
+    "exitColumns": [
+      9,
+      21
+    ],
+    "opponent": "frozenLearned",
+    "seed": 645000019,
+    "outcome": "lives_exhausted",
+    "captures": 5,
+    "lifeLost": true,
+    "stepCount": 1038,
+    "elapsedSeconds": 34.6,
+    "behavior": {
+      "traveledPixels": 3191.3333333333694,
+      "stationarySteps": 51,
+      "reversals": 45,
+      "captureFreeSteps": 0
+    },
+    "exits": [
+      [
+        144,
+        48
+      ],
+      [
+        336,
+        48
+      ]
+    ],
+    "objectiveSeconds": -240.0
+  }
+]

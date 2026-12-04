@@ -1,0 +1,202 @@
+[
+  {
+    "step": 225,
+    "bothWithSeparateGhosts": false,
+    "exitsPossiblyCovered": [
+      false,
+      true
+    ]
+  },
+  {
+    "step": 255,
+    "bothWithSeparateGhosts": false,
+    "exitsPossiblyCovered": [
+      false,
+      true
+    ]
+  },
+  {
+    "step": 285,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 315,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 345,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 375,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 405,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 435,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 465,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 495,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 525,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 555,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 585,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 615,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 645,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 675,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 705,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 735,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 765,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 795,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 825,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 855,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 885,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 915,
+    "bothWithSeparateGhosts": true,
+    "exitsPossiblyCovered": [
+      true,
+      true
+    ]
+  },
+  {
+    "step": 945,
+    "bothWithSeparateGhosts": false,
+    "exitsPossiblyCovered": [
+      false,
+      true
+    ]
+  }
+]

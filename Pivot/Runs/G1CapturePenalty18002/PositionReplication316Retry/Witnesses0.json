@@ -1,0 +1,30 @@
+{
+  "episodeId": 0,
+  "mazeIndex": 0,
+  "environmentSeed": 273641004,
+  "ghostSeed": 274641000,
+  "exitColumns": [
+    6,
+    15
+  ],
+  "escapeFrame": 604,
+  "captures": 3,
+  "exitUsed": [
+    96,
+    48
+  ],
+  "windows": {
+    "15": {
+      "framesObserved": 15,
+      "interceptingGhosts": {}
+    },
+    "30": {
+      "framesObserved": 30,
+      "interceptingGhosts": {}
+    },
+    "60": {
+      "framesObserved": 60,
+      "interceptingGhosts": {}
+    }
+  }
+}

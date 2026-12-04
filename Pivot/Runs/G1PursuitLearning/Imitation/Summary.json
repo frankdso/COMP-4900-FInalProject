@@ -1,0 +1,38 @@
+{
+  "wallSeconds": 101.25,
+  "stages": [
+    {
+      "checkpoint": "Pass1.pt",
+      "sha256": "1757b278fc0cdd2fee34a3f09b339a005b1e33fa9d34cb52b5a191a95cc23ea1",
+      "examples": 1130,
+      "agreement": 0.9681416153907776,
+      "teacherProbability": 1.0,
+      "games": 14,
+      "escapes": 0,
+      "wins": 14,
+      "timeouts": 0
+    },
+    {
+      "checkpoint": "Pass2.pt",
+      "sha256": "5e4cd4a47de1be6bb374d73a6a952bd51c7d6cf5d229589c12155611e9300177",
+      "examples": 2218,
+      "agreement": 0.9738503098487854,
+      "teacherProbability": 0.35,
+      "games": 14,
+      "escapes": 7,
+      "wins": 7,
+      "timeouts": 0
+    },
+    {
+      "checkpoint": "Pass3.pt",
+      "sha256": "07dccb249a8c36a0da5693797c5831cc409db41a1e343d964bc5884029e2443b",
+      "examples": 3209,
+      "agreement": 0.9744468927383423,
+      "teacherProbability": 0.0,
+      "games": 14,
+      "escapes": 1,
+      "wins": 13,
+      "timeouts": 0
+    }
+  ]
+}

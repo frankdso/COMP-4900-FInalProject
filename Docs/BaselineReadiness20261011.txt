@@ -1,0 +1,119 @@
+BASELINE READINESS: INITIAL REFERENCE AUDIT
+Date: 2026-10-11 | Code: 4510ee9 | Platform: Windows
+
+1. STATUS
+The requested latest PacmanTime learner could not be evaluated: its trained
+checkpoints and detailed reports were Git-ignored by the teammate and are absent
+from this checkout. Latest-model readiness is UNKNOWN, not accepted or rejected
+by this audit. No untrained network or older model was substituted as the latest.
+
+Independent work completed: 84 development reference rounds, all 78 automated
+tests, an objective audit, and a larger evaluation protocol saved before testing.
+
+2. MODEL AND CONDITIONS ACTUALLY TESTED
+Artifacts/PlanningPacman/FinalPacman.pt, version
+planning-assisted-junction-double-dqn-v3. This is an explicit hybrid: trained
+junction decisions near ghosts, fixed planning in clear areas, fixed reactive
+corridor avoidance. It is not a purely learned or proven optimal opponent.
+
+Suite seed 91011000; 14 cases per each of six opponents; 84 total rounds.
+Both known mazes, all seven exit pairs, five lives, 120-second horizon,
+30 simulation steps/second, equal movement speed of 100 px/second.
+Exits are fixed within each round. Tunnels and capture precedence are unchanged.
+Weights were frozen; no learning or reward changes occurred.
+
+3. OBSERVED RESULTS
+Opponent              Escapes  Capture-free  Mean captures  Mean escape seconds
+Solo                  14/14    14/14         0.000          4.948
+Random                14/14    12/14         0.143          7.893
+Pursuit               14/14    14/14         0.000          5.755
+Rule-coordinated       14/14    12/14         0.429         13.690
+Communicating 12000   13/14     6/14         1.143         17.187
+Communicating 12001   14/14     7/14         1.214         23.807
+
+Overall: 83/84 escapes, one last-life failure, zero timeouts. Escape times
+exclude failures; interpreting these times alone would conceal the failure.
+
+Opponent              Median time  P90 time  Mean reversals  Mean travel pixels
+Solo                   4.967        5.327     0.143           478.6
+Random                 6.950       10.797     2.714           765.0
+Pursuit                5.800        6.600     0.143           558.6
+Rule-coordinated      11.783       27.030     8.071          1322.9
+Communicating 12000  17.333       26.740    15.357          1743.5
+Communicating 12001  17.483       43.957    18.143          2297.8
+
+Reversals/travel include all rounds, including failure. Travel excludes
+teleportation/respawn displacement. Node waiting averaged at most 0.114 seconds
+per round. This does not establish route optimality or prove ghost coordination.
+
+Against communicating 12000, captures 0/1/2/3/4/5 occurred in 6/4/2/1/0/1 rounds.
+Against communicating 12001, the distribution was 7/3/1/0/3/0 rounds.
+The latter therefore had three escapes with only one life remaining.
+Average lives remaining on successful escape were 4.154 and 3.786 respectively.
+Strong ghost opponents expose life-preservation weaknesses despite high escape
+rates. These observations do not prove deliberate sacrifice by Pac-Man.
+
+4. REPRODUCIBLE FAILURE
+Planning Pac-Man vs communicating seed 12000:
+mazeIndex=0, environmentSeed=91011000, ghostSeed=92011000,
+exitColumns=[6,15]. All five lives exhausted after 29.667 seconds; 29 reversals.
+The seven cases on mazeIndex 0 included this failure; all seven on mazeIndex 1
+escaped. Causal diagnosis requires trace review, not aggregate metrics alone.
+
+5. STATISTICAL LIMITS
+This small development sample cannot qualify a baseline. The descriptive Wilson
+95% escape-rate interval is 0.685-0.987 for 13/14 and 0.785-1.000 for 14/14.
+Some deterministic opponents repeat the same behavior for the same layout/exit
+pair; many reset seeds alone do not create independent evidence of difficulty.
+Random and learned ghost sampling add variation. Known mazes/opponents do not
+test unseen-layout or unseen-opponent generalization. No confidence statement
+here establishes optimality or universal reliability.
+
+6. LATEST LEARNER: CODE/OBJECTIVE AUDIT, NOT A NEW EMPIRICAL RESULT
+The teammate added demonstration-assisted multi-step Double DQN: 100 engineered
+candidate features, a 128/128 network, bounded three-frame decisions, learned
+corridor reversals, and no fixed planner override. It trains against frozen
+ghosts; no ghost training occurs during those runs. Route and motion estimates
+still enter the network as features.
+
+Its reward sums to negative escape time, without nonfinal capture costs. Failure
+has fixed cost negative twice the horizon. A faster successful run with sacrificed
+lives outranks a slower capture-free run. This differs from the previously agreed
+preserve-lives-first objective. Report lives and timing separately; do not silently
+adopt this reward as satisfying that objective.
+
+Committed documentation reports that all three prescribed latest-model seeds
+failed their improvement gates. That evidence has not been independently
+reproduced here because trained weights and raw reports are absent.
+
+7. PRE-RECORDED LARGER PROTOCOL
+Artifacts/BaselineReadiness20261011/EvaluationPlan.json records fresh suite seed
+92011000, 280 cases per opponent/model, six opponents, 120-second horizon, exact
+cases, source hashes and available checkpoint hashes. Include all three latest
+training seeds rather than selecting a best model from held-out performance.
+Compare matched heuristic, junction and planning policies.
+Target rounds: 1680 per model, 5040 for three models. Comparator rounds: 5040.
+Model hashes/configurations must be added before execution when weights arrive.
+
+Measure escape/capture-free rates, last-life failures, timeouts, captures and
+remaining lives, time median/p90/p95, paired lost/gained escapes, paired capture
+and time changes, physical travel, waiting, reversals, maze/exit breakdowns.
+Inspect representative failures, slow escapes, captures and tunnel trajectories.
+Paired successful time excludes failures and must never hide reduced reliability.
+No agreed numerical readiness gates are invented; assess the evidence under the
+life-preservation priority and distinguish competence from proven optimality.
+
+8. ARTIFACTS AND WHAT IS NEEDED
+ReferenceSmoke.json: every actual episode and per-opponent summaries.
+ReferenceAnalysis.json: distributions, p90 times, remaining lives, maze results.
+EvaluationPlan.json: pending protocol and reproducibility information.
+All are under Artifacts/BaselineReadiness20261011/.
+
+Required: the trained FinalPacman.pt files for seeds 21000, 21001, 21002, preferably
+with their Plan.json, HeldOut.json and V3Qualification.json. Supply the real local
+paths or copy the files into their documented run directories. New training is
+not required merely to evaluate the latest models.
+
+Conclusion: the available hybrid is a functioning reference with weaknesses
+against communicating ghosts. This audit is not a completed latest-model report
+or final baseline certification. Latest-model evaluation awaits its actual weights.

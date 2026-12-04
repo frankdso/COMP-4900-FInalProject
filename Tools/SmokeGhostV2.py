@@ -40,7 +40,7 @@ def main() -> None:
         batchEpisodes=1, demonstrationEpisodes=0, demonstrationUpdates=0,
         communication=False)
     trainer = CommunicationPPOTrainer(config, args.pacman)
-    # Snapshot parameters so this smoke test verifies a real PPO update.
+
     actorBefore = [parameter.detach().clone() for parameter in trainer.team.actor.parameters()]
     criticBefore = [parameter.detach().clone() for parameter in trainer.team.critic.parameters()]
     senderBefore = [parameter.detach().clone() for parameter in trainer.team.sender.parameters()]

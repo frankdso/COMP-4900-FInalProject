@@ -1,0 +1,21 @@
+{
+  "stop": "smoke",
+  "frames": 668,
+  "partialFrames": 0,
+  "partialResetSeed": null,
+  "pendingFrames": 668,
+  "optimizedFrames": 0.0,
+  "completeBatches": 0,
+  "metricsCompletedEpisodes": {
+    "simulationFrames": 668,
+    "movementChoiceFrames": 97,
+    "ghostMovementChoices": 120,
+    "messageDecisionFrames": 0,
+    "gradientUpdates": 0,
+    "actorGradientUpdates": 0,
+    "criticGradientUpdates": 0
+  },
+  "trainingSeconds": 8.172000000020489,
+  "partialChoiceFrames": 0,
+  "checkpointSha256": "7dd356550bb30d3bd7bad3abdb3878ca4ceabd536a467ec9f8d063efc3cdf253"
+}

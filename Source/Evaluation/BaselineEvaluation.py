@@ -28,8 +28,8 @@ def buildEpisodeSuite(episodes: int, seed: int) -> list[dict]:
         if not pairs:
             raise ValueError("Maze has no valid exit placements")
         placements[mazeIndex] = [(pair, []) for pair in pairs]
-    # Balance both mazes and their placements; find reset seeds using the exact
-    # exit sampler. Ghost seeds are independent, so repeated layouts vary randomly.
+
+
     nextSeeds = {0: seed, 1: seed}
     suite = []
     for episode in range(episodes):

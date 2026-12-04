@@ -1,0 +1,530 @@
+% Build using the supplied LaTeX Workshop recipe or python BuildReport.py.
+% Standalone report: bibliography and vector artwork are embedded.
+% Confirm remaining draft choices and obtain Complete before new solution work.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{enumitem,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\definecolor{maze}{HTML}{316BFF}
+\definecolor{night}{HTML}{0B1020}
+\definecolor{pac}{HTML}{FFD940}
+\definecolor{cyanGhost}{HTML}{66E5F5}
+\definecolor{pinkGhost}{HTML}{FFA0CB}
+\definecolor{orangeGhost}{HTML}{FFB35A}
+\definecolor{redGhost}{HTML}{FF6473}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small COMP 4900: Preliminary Project Design}
+\fancyhead[R]{\small D Souza \& Golani}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\ghost}[3]{%
+  \begin{scope}[shift={(#1,#2)},scale=.72]
+    \fill[#3] (0,0)--(0,.7) arc[start angle=180,end angle=0,radius=.55]
+      --(1.1,0)--(.9,.18)--(.72,0)--(.55,.18)--(.36,0)--(.18,.18)--cycle;
+    \fill[white] (.34,.68) ellipse (.14 and .19);
+    \fill[white] (.76,.68) ellipse (.14 and .19);
+    \fill[night] (.39,.68) ellipse (.06 and .10);
+    \fill[night] (.81,.68) ellipse (.06 and .10);
+  \end{scope}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[night] (current page.south west) rectangle (current page.north east);
+  \draw[maze,line width=1.7pt,rounded corners=6mm]
+    ($(current page.south west)+(16mm,17mm)$) rectangle
+    ($(current page.north east)+(-16mm,-17mm)$);
+  \draw[maze,line width=.6pt,rounded corners=5mm]
+    ($(current page.south west)+(19mm,20mm)$) rectangle
+    ($(current page.north east)+(-19mm,-20mm)$);
+  \node[text=pac,font=\sffamily\bfseries\large] at
+    ($(current page.north)+(0,-32mm)$) {COMP 4900 \quad MULTI-AGENT REINFORCEMENT LEARNING};
+  \node[text=white,text width=155mm,align=center,font=\sffamily\bfseries\Huge] at
+    ($(current page.center)+(0,64mm)$)
+    {Delaying Escape\\without Elimination};
+  \node[text=cyanGhost,text width=150mm,align=center,font=\sffamily\Large] at
+    ($(current page.center)+(0,35mm)$)
+    {Cooperative Ghost Learning in Pac-Man};
+  \begin{scope}[shift={($(current page.center)+(-47mm,-2mm)$)}]
+    \fill[pac] (30:12mm) arc[start angle=30,end angle=330,radius=12mm] -- (0,0)--cycle;
+    \fill[night] (-1mm,6mm) circle (1.1mm);
+    \foreach \x in {20,33,46} {\fill[white] (\x mm,0) circle (1.25mm);}
+    \ghost{5.7}{-.45}{redGhost}
+    \ghost{7.0}{-.45}{pinkGhost}
+    \ghost{8.3}{-.45}{cyanGhost}
+    \ghost{9.6}{-.45}{orangeGhost}
+  \end{scope}
+  \node[text=white,text width=145mm,align=center,font=\sffamily\large] at
+    ($(current page.center)+(0,-35mm)$)
+    {Preliminary Project Design Report\\[5mm]
+     \textbf{Francis D Souza \quad and \quad Khush Golani}};
+\end{tikzpicture}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\setcounter{page}{1}
+
+\section{Project Title}
+\textbf{Delaying Escape without Elimination: Cooperative Ghost Learning in Pac-Man.}
+
+\textbf{Research question.} Can four cooperative ghosts learn to increase the
+time a navigating Pac-Man needs to reach an exit, while avoiding elimination of
+Pac-Man, and does a small explicit communication channel improve this behavior
+over an otherwise comparable team without messages?
+
+This differs from ordinary pursuit: a team that immediately removes all of
+Pac-Man's lives has failed our delay objective. Useful behavior includes covering
+different routes, inducing detours, and changing coverage when Pac-Man changes
+direction. Whether these behaviors actually emerge must be measured, rather than
+inferred from a successful animation.
+The formulation follows the distinction between cooperative team learning and
+opposing-agent interaction discussed in the MARL course text~\cite{book}.
+
+\section{Environment--Agent Interaction Model}
+\subsection{Dynamics and episode lifecycle}
+The environment is a finite-horizon stochastic game with a cooperative ghost
+team and a fixed opposing Pac-Man controller. Let
+\[
+ s_t=(M,E,\mathbf{x}_t,\mathbf{d}_t,\mathbf{q}_t,
+       L_t,\tau_t,\mu_t,z_t),
+\]
+where $M$ is the maze graph; $E$ is the exit pair; $\mathbf{x}_t$ contains all
+five positions; $\mathbf{d}_t$ and $\mathbf{q}_t$ contain directions and current
+edge endpoints; $L_t$ is Pac-Man's remaining lives; $\tau_t$ contains episode,
+life, release, and mode timers; $\mu_t$ contains pending reversals; and $z_t$
+contains any controller/message memory needed to specify the transition.
+Seeded reset and policy generators make experiments reproducible.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Element & Proposed fixed specification \\
+\midrule
+World & Two existing maze graphs, with seven supported maze/exit-pair combinations. \\
+Agents & One Pac-Man and four ghosts with persistent identities. \\
+Exits & Two top-wall gaps; either wins. Sampled at reset and fixed throughout the round, including respawns. \\
+Movement & $1/30$-second steps; equal 100-pixel/s research speeds; no pellets, power pellets, or fruit. \\
+Actions & Up, down, left, right, or stay, filtered by actor-specific legality. \\
+Ghost constraints & Choose at nodes; continue along edges. No voluntary stop/reversal, except dead ends/trapped cases and scheduled mode reversals. \\
+Pac-Man constraints & May reverse along an edge; stay stops at a node but aliases continuation between nodes. \\
+Tunnels & Explicit paired portals accessible to both sides; no arbitrary wall crossing. \\
+Contact & Swept collision detection, with portal endpoint checks; one life lost per capture. Contact takes precedence over escape. \\
+Reset/termination & Five lives. With lives left, immediate respawn preserves exits and episode time; actor release/mode timers restart. End on escape, last-life loss, or 120-second horizon. \\
+\bottomrule
+\end{tabularx}
+\caption{The same rules apply to every compared policy. Equal speeds and this
+exit task are intentional deviations from original Pac-Man.}
+\end{table}
+
+Restrictions on voluntary ghost reversals and timed modes are informed by the
+Pac-Man Dossier~\cite{dossier}. Existing access restrictions and mode timers remain
+part of the environment. Scatter/chase mode changes impose reversals; learned
+policies need not reproduce original arcade corner-targeting personalities.
+
+\subsection{Observations, decisions, and communication}
+All controllers receive immutable full-state observations: maze connections and
+access permissions, both exits, positions, current motion/edge endpoints, legal
+actions, lives, and timing/mode information. Thus the core experiment does
+\emph{not} add fog-of-war or claim private local sensing. Engineered candidate
+features include normalized positions, route distances, relative motion, and
+identity. Policies cannot inspect opposing network weights or future actions.
+
+At each simulation step, Pac-Man proposes an action from its frozen policy and
+the four ghosts propose their joint movement action. Only the environment
+advances state, detects contact, decrements lives, and terminates episodes.
+Training and rendering are separate; training runs headlessly.
+Ghosts are not impassable walls: their presence changes contact/respawn risk.
+``Blocking'' therefore means making direct routes unattractive and inducing
+measurable detours or delay, not preventing movement by changing maze legality.
+
+The communication extension adds one intent per ghost from
+$\{\text{exit A},\text{exit B},\text{none}\}$ every 15 steps (0.5 seconds).
+All four messages are selected from the previous bus contents, then broadcast
+atomically before the current movement decision. Receivers therefore cannot
+depend on a sequential within-broadcast ordering. The message bus resets on
+respawn. The no-message condition uses neutral contents and otherwise the same
+movement observation and legality rules. These are predefined semantic signals,
+not an emergent language. Since positions are already visible, messages may add
+little value; testing that possibility is part of the question.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,>=Latex,
+ box/.style={draw=maze,rounded corners,align=center,text width=36mm,
+             minimum height=16mm,inner sep=2mm},
+ flowlabel/.style={font=\scriptsize,fill=white,inner sep=1.5pt}]
+\node[box,minimum height=24mm] (env) at (0,0) {Environment\\rules, state, rewards};
+\node[box] (pacman) at (6.4,2.8) {Frozen Pac-Man\\time-minimizing task};
+\node[box] (ghosts) at (6.4,-2.8) {Four ghost policies\\shared team return};
+\node[box] (critic) at (12.0,-2.8) {Training only\\central value network};
+\draw[->] ([yshift=8mm]env.east) --
+  node[flowlabel,above,sloped]{observation} ([yshift=4mm]pacman.west);
+\draw[->] ([yshift=-4mm]pacman.west) --
+  node[flowlabel,below,sloped]{action} ([yshift=3mm]env.east);
+\draw[->] ([yshift=-8mm]env.east) --
+  node[flowlabel,below,sloped]{observation} ([yshift=-4mm]ghosts.west);
+\draw[->] ([yshift=4mm]ghosts.west) --
+  node[flowlabel,above,sloped]{actions} ([yshift=-3mm]env.east);
+\draw[<->] (ghosts.east) -- (critic.west);
+\end{tikzpicture}
+\caption{Pac-Man is fixed during ghost training. Explicit intent sharing is an
+extension of the ghost team, not communication with Pac-Man.}
+\end{figure}
+
+\section{Agent Goals within the Environment}
+\subsection{Pac-Man's task: minimize time, with spare-life sacrifices allowed}
+For the submitted design, Pac-Man seeks fast successful escape and may accept
+nonfinal captures if they reduce total escape time. With horizon $H=120$ seconds,
+escape or failure time $T$, and capture count $C$, its task score is
+\[
+ R_P=\begin{cases}-T,&\text{escape},\\-2H,&\text{last-life loss or timeout}.\end{cases}
+\]
+There is no additional nonfinal capture penalty. A failed attempt has the same
+score regardless of when it fails, so early suicide cannot improve failure
+credit. This is an expected-return tradeoff, not a mathematical guarantee of
+perfect escape probability. Captures remain an evaluation metric.
+
+The existing time-trained controllers implement this objective through frame
+costs plus a terminal correction. A fixed positive reward scale and
+terminal-zero potential differences can assist learning at $\gamma=1$ without
+changing the completed-episode ordering. We do not change the objective midway
+through an experiment. Earlier life-priority experiments remain separate.
+
+\subsection{Ghost task: delay without elimination}
+The proposed shared score, in seconds, is
+\[
+ R_G=\begin{cases}
+       T-\lambda C,&\text{Pac-Man escapes},\\
+       H-\lambda C,&\text{timeout with Pac-Man alive},\\
+       -\lambda C,&\text{last-life loss},
+      \end{cases}\qquad \lambda=2\text{ seconds/capture}.
+\]
+Each ghost receives the \emph{same team score}. Dense rewards of elapsed time
+minus capture costs, with elapsed credit cancelled at last-life loss, redistribute
+this score without changing its undiscounted sum. Last-life elimination forfeits
+all earned delay. A surviving timeout represents bounded successful obstruction;
+it is reported explicitly, not described as an infinite blockade.
+
+This soft capture cost permits occasional contact, but does not guarantee that
+the ghosts preserve lives. We must measure last-life failures separately. The
+agents' incentives are intentionally asymmetric: Pac-Man may use a spare-life
+respawn shortcut, while ghosts pay for causing it. Their objectives are not
+identical and the game is not strictly zero-sum.
+
+\section{Motivation and Significance}
+\textbf{Motivating virtual application.} Consider a stealth or escape game with
+two routes out of a guarded area. Four non-player guards should create sustained
+obstruction and force the player to adapt, rather than repeatedly ending the
+attempt through unavoidable capture. Conventional capture-maximizing guards and
+independent shortest-path chasers need not produce this behavior. The proposed
+testbed isolates the problem of coordinating delay subject to an elimination
+constraint. It could inform the design of controllable game opponents; we do not
+claim improved player enjoyment without a human study. Its significance is the
+\emph{different behavior demanded by the objective}, not difficulty alone.
+
+Pac-Man supplies a compact visual navigation domain with corridors, junctions,
+two alternative goals, and identifiable blocking opportunities. We study a
+research adaptation, not an arcade emulator or a physical safety system.
+
+\section{Baseline Environment, Goal, and Algorithm}
+\subsection{Why this environment is the closest baseline}
+We retain the existing two-exit Pac-Man environment and the same delay objective
+for both baseline and extension. Switching from standard pellet-clearing
+Pac-Man would change the termination condition and task; switching to generic
+cooperative navigation would remove the opposing escape policy and life resets.
+For example, Simple Spread asks agents to cover landmarks while avoiding
+collisions~\cite{spread}; it is useful background but does not isolate our
+delay-without-elimination question. A same-task no-message baseline is therefore
+a more direct comparison than introducing a new VMAS/MPE environment solely to
+obtain an off-the-shelf benchmark.
+
+\subsection{Concrete baseline and opponent protocol}
+\textbf{Learning baseline:} parameter-sharing PPO with a centralized value
+network, full-state movement actors, legal-action masks, the above ghost reward,
+and \emph{no explicit messages}. Fixed identity and teammate-position features
+allow implicit coordination; ``no messages'' does not mean ``incapable of
+coordination.'' Random legal ghosts, direct-pursuit ghosts, and a handwritten
+balanced exit-reservation team provide nonlearning references.
+
+\textbf{Opponents:} keep Pac-Man frozen during each training/evaluation run.
+Use time-trained seed 21000 as the declared time-objective opponent, selected
+by fixed seed identity rather than choosing the best held-out model. Repeat
+evaluation on time-trained seeds 21001/21002 and the stronger planning-assisted
+reference. Each ghost method trains against the same declared primary opponent;
+cross-opponent tests measure sensitivity, not necessarily generalization to
+entirely unseen controller families. No opponent is claimed optimal.
+
+The planning-assisted reference combines learned junction decisions with fixed
+planning and avoidance. It has operational evidence but was not trained purely
+for the now-confirmed time objective. We do not claim it is optimal for escape
+time, or replace the confirmed goal with its earlier life-priority objective.
+
+\subsection{Exploratory feasibility evidence, not design approval}
+Existing prototypes and audits establish that the environment and workflows run;
+they do not establish that the proposed extension succeeds. A local frozen audit
+executed 10,080 rounds: six controllers, six opponent types, and 280 matched cases
+per pairing. Selected aggregates are shown below~\cite{project}.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Pac-Man controller & Escapes / 1,680 & Capture-free escapes & Captures/round\\
+\midrule
+Planning-assisted reference & 1,640 & 1,333 & 0.463\\
+Time-trained seed 21000 & 1,615 & 1,055 & 0.783\\
+Time-trained seed 21001 & 1,614 & 1,063 & 0.901\\
+Time-trained seed 21002 & 1,499 & 1,029 & 1.108\\
+\bottomrule
+\end{tabular}
+\caption{Exploratory results, not proof of optimality, and not a ranking from
+the time objective alone. Pooled values include contact-disabled solo rounds.}
+\end{table}
+The stronger hybrid still failed 40 of 560 rounds against communicating ghost
+stress opponents. Latest-model regressions and deterministic placement failures
+motivate opponent robustness tests. All 78 existing tests passed on Windows;
+18 sampled published cases reproduced their recorded outcomes/times. New
+confirmatory claims require a fresh reserved suite: previously inspected suites
+are development/reproduction evidence only. The independent audit and related
+artifacts are local project evidence, not peer-reviewed findings.
+
+\section{Proposed Solution and Backup Plan}
+\textbf{First attempt.} Train the no-message PPO baseline and a communicating
+version with the same movement architecture, opponent, reward, rollout budget,
+initialization protocol, and optimizer settings. The extension adds a shared
+message sender and recipient intent features. Use a rule-coordinated teacher to
+warm-start both movement actors; its demonstrations are a fixed training aid,
+not evidence that coordination emerged from scratch. The baseline receives
+neutral message features and no message-supervision loss.
+
+Initial settings are $\gamma=1$, GAE parameter $0.98$, PPO clip $0.2$, learning
+rate $3\times10^{-4}$, entropy weight $0.005$, batches of four episodes, three
+update epochs, and 1,000 RL episodes per run. Use three predeclared independent
+training seeds as the minimum core experiment; preserve all final checkpoints,
+including negative runs. Each run has 20 teacher episodes and 500 warm-start
+updates. These are starting settings, not claimed optima; any tuning uses only
+development cases and is recorded before final testing. PPO is a practical
+baseline~\cite{ppo,mappo}; our joint-policy implementation is not claimed to be
+an exact implementation of published MAPPO.
+
+\textbf{Why messages might help.} Position alone need not reveal which exit a
+ghost intends to cover. A low-bandwidth intent could reduce redundant coverage
+and support reallocation after a direction change. Full observability may already
+make shared policies sufficient, so an equally good silent result would be a
+meaningful negative result about explicit communication.
+
+\textbf{Backups.} If learning is unstable, first check reward-sum equivalence,
+masking, frozen opponents, terminal bootstrapping and checkpoint reproducibility
+on short runs. Use the no-message model and handwritten exit-reservation team
+to locate whether the problem is policy learning or the task itself. If messages
+do not help, report that result rather than increasing components until one
+looks successful. If PPO remains weaker than the rule team, retain the rule team
+as an honest strong reference and analyze failed placements. We will not add
+self-play, fog-of-war, recurrent memory, or a new algorithm family to rescue the
+claim within the agreed project scope. Major scope changes require an
+instructor discussion and approval.
+
+\section{Testing and Comparison with the Baseline}
+\textbf{Validity checks.} Before new training, run the environment/reward tests,
+real update--save--reload smoke tests, deterministic headless episodes, and
+representative visual replays. Check that rewards sum to the specified returns,
+weights remain frozen in evaluation, and identical seeds reproduce cases.
+
+\textbf{Matched experiments.} Predeclare training seeds, final checkpoints,
+budgets, configurations, and fresh test seeds. Balance both layouts and all exit
+pairs; use the same cases and opposing policy for every ghost method. Evaluate
+at least 140 cases per opponent per trained model (expanded only if resources
+allow, before inspecting results). Do not replace failed seeds or select a
+best intermediate model using test results. Freeze one side while training the
+other so performance changes have an identifiable source.
+
+\begin{table}[ht]
+\small\centering
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Measurement & What it establishes or limits\\
+\midrule
+Shared score $R_G$ & Main delay--capture tradeoff, including elimination failures.\\
+Last-life failure rate & Whether apparent delay is obtained by violating the keep-alive intent.\\
+Escape and alive-timeout rates & Distinguish successful bounded obstruction, escape, and elimination.\\
+Captures; remaining lives & Reveal contact-heavy strategies hidden by escape rate.\\
+Time median and tails & Describe duration; successful escape timing alone excludes failures.\\
+Capture-free paired time & Evidence of delay without capture; conditional subset, not unconditional proof.\\
+Travel, waiting, reversals & Diagnose detours, stationary stalls, and repeated routes; interpret traces.\\
+Maze/exit/opponent breakdowns & Reveal deterministic traps and opponent-specific exploitation.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Evidence of improvement.} A useful extension should increase matched
+team score and show longer capture-free trajectories or more alive timeouts,
+without an increase in last-life failures. Report all metrics if they disagree;
+an improvement bought by substantially more elimination is not evidence of the
+intended solution. Give per-seed results and variation across training seeds.
+Paired episode bootstrap intervals are descriptive for fixed models and do not
+replace training-seed replication. Repeated deterministic placements are not
+independent new navigation challenges. Two known layouts do not establish
+unseen-layout generalization.
+
+\textbf{Minimum communication ablations.}
+\begin{enumerate}
+\item Retrain the silent baseline with the same movement training budget.
+\item Evaluate the communicating model with normal, neutral/muted, and shuffled
+      message inputs on identical cases. These interventions test reliance but
+      may shift inputs out of distribution; interpret them with the retrained control.
+\item Record whether messages change legal action probabilities and whether
+      changed trajectories actually increase useful delay while preserving lives.
+\end{enumerate}
+The movement actor and value architecture are held fixed; the sender adds
+parameters and overhead, which are reported. Centralized values, parameter
+sharing and demonstration warm starts are common training choices, not separate
+novelty claims. We cannot claim each is necessary without additional isolated
+ablations. If resources permit a no-demonstration run, it is secondary and must
+not displace the primary silent/communication comparison.
+
+\section{Team Members and Division of Labour}
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+Member & Primary responsibility (draft allocation) & Shared/review responsibility\\
+\midrule
+Francis D Souza & Ghost baseline/communication experiments; masks and team rewards; ghost behavior diagnostics. & Cross-review opponent freezing; results interpretation and report.\\
+Khush Golani & Pac-Man opponent versions; reproducible evaluation cases; opponent objective and checkpoint provenance. & Cross-review ghost controls; results interpretation and report.\\
+Both & Finalize design with instructor; agree protocol and claims. & Integration, Windows/macOS portability, figures, final submission.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Use separate experiment/output directories and immutable checkpoint interfaces.
+Agree the observation/action contract first; neither member needs to wait for
+the other to finish training to implement evaluators or tests. This allocation
+is a proposal for team confirmation.
+
+\clearpage
+\section{Project Timeline}
+We plan the complete implementation, training, evaluation, and integration effort
+through \textbf{November 10, 2026}, with milestones for building and validating the system. Existing prototypes and exploratory audits are starting
+assets; their rules, checkpoints, and evidence must be verified before they
+become the agreed baseline. November 10 is the proposed implementation target;
+course submission dates and any extension remain subject to instructor confirmation.
+
+\subsection{Phases and completion criteria}
+\begin{enumerate}
+\item \textbf{October 18--20: task specification and interfaces.} Specify the
+state, observations, legal actions, episode lifecycle, and objective; agree
+interfaces between environment, opponent, ghost policies, and evaluator. Record
+the experiment protocol and identify reusable prototype components.
+\emph{Output:} an agreed task specification and integration contract.
+\item \textbf{October 21--25: establish the reproducible baseline.} Verify maze,
+contact, life-reset and reward tests; freeze the Pac-Man opponent versions;
+validate the silent shared-PPO pipeline and rule-based references. Run short
+update/save/reload checks and matched development cases.
+\emph{Output:} a baseline specification, checkpoint hashes, working evaluator,
+and documented competence/limitations. If the learned opponent remains weak,
+report that limitation and retain the stronger hybrid as a named reference.
+\item \textbf{October 24--November 1: implement and train the extension.} Complete
+intent-sender/bus integration and legality checks, then train silent and
+communicating teams under matched budgets for the three declared seeds.
+Use development traces to diagnose learning failures; freeze settings and
+final checkpoints before opening the reserved evaluation suite.
+\emph{Output:} versioned models, configurations, training curves and run logs.
+\item \textbf{November 2--6: comparative evaluation and ablations.} Run matched
+cases across both mazes, every exit pair and all declared opponents; perform
+retrained silent, muted and shuffled-message controls. Inspect failures, alive
+timeouts and capture-free delay, and report every training seed.
+\emph{Output:} comparison tables, uncertainty summaries and representative traces.
+\item \textbf{November 7--10: final integration and robustness checks.} Complete
+error analysis, reproduction checks and any already-declared optional runs.
+Integrate the frozen models, evaluator and replay interface; verify Windows/macOS
+setup and package the code, configurations, trained checkpoints and demonstration.
+\emph{Milestone:} complete the agreed project by November 10.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.66cm,font=\scriptsize]
+  \fill[maze!8] (0,.1) rectangle (15.6,1.1);
+  \node[anchor=west,font=\small\bfseries] at (0,.65) {Work package};
+  \foreach \x/\label in {6.4/{Oct 18--20},8.4/{Oct 21--25},10.4/{Oct 26--Nov 1},12.4/{Nov 2--6},14.4/{Nov 7--10}}
+    {\node[align=center,text width=19mm] at (\x,.65) {\label};}
+  \foreach \y/\label in {-1/{Task specification and interfaces},-2/{Environment and opponent verification},-3/{Silent baseline and evaluator},-4/{Communication integration},-5/{Matched multi-seed training},-6/{Evaluation and core ablations},-7/{Integration and robustness checks}}
+    {\node[anchor=west] at (0,\y) {\label};
+     \draw[black!12] (5.4,\y-.4)--(15.4,\y-.4);}
+  \foreach \x in {5.4,7.4,9.4,11.4,13.4,15.4}
+    {\draw[black!12] (\x,.1)--(\x,-7.4);}
+  \fill[maze!75,rounded corners=1pt] (5.55,-1.22) rectangle (7.25,-.78);
+  \fill[maze!75,rounded corners=1pt] (7.55,-2.22) rectangle (9.25,-1.78);
+  \fill[maze!75,rounded corners=1pt] (7.55,-3.22) rectangle (9.25,-2.78);
+  \fill[maze!75,rounded corners=1pt] (8.65,-4.22) rectangle (10.25,-3.78);
+  \fill[maze!75,rounded corners=1pt] (9.55,-5.22) rectangle (11.25,-4.78);
+  \fill[maze!75,rounded corners=1pt] (11.55,-6.22) rectangle (13.25,-5.78);
+  \fill[maze!75,rounded corners=1pt] (11.55,-7.22) rectangle (15.05,-6.78);
+  \node[text=maze,font=\large] at (15.15,-7) {$\blacklozenge$};
+\end{tikzpicture}
+
+{\small Gantt-style plan for the whole project. Bars indicate planned activity;
+the diamond marks the November 10 completion target. Column widths represent
+work periods, not equal numbers of calendar days.}
+\end{center}
+
+Francis leads ghost-side implementation and experiments; Khush leads opponent
+and evaluation preparation. Their baseline/evaluator and communication work
+can proceed in parallel once the interface is fixed; both review results and
+complete integration and demonstration checks. The final days are reserved
+for consolidation rather than
+introducing new mechanics or algorithms.
+
+\textbf{Contingency.} Approval is an external dependency. If it or baseline
+verification slips, prioritize a correct baseline, the three-seed core comparison
+and its primary controls over a five-seed expansion or extra algorithmic features.
+Use the backup plan in Section~6 and disclose incomplete runs or negative results.
+Do not present exploratory work as approved confirmatory evidence, change the
+reserved test suite after inspecting results, or claim a deadline extension
+without instructor agreement.
+
+\subsection{Project Deliverables and Approval Gate}
+Deliverables are a reproducible environment/opponent specification, named frozen
+baselines, versioned policies/configurations, test and comparison tables,
+representative traces, and an integrated demonstration with reproducible run instructions. Measured
+findings remain distinct from unverified hypotheses.
+
+The project retains its earlier exploratory prototypes as feasibility evidence.
+\textbf{Further solution work under this design begins only after the instructor
+awards ``Complete.''} Any substantive later change to goals, observations,
+communication, opponents, rewards, or scope requires discussion and instructor
+approval. No novelty, reliable superiority, optimal Pac-Man, or guaranteed
+life-preserving blockade is claimed at this preliminary stage.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{book} S. V. Albrecht, F. Christianos, and L. Sch\"afer.
+\emph{Multi-Agent Reinforcement Learning: Foundations and Modern Approaches}.
+MIT Press, 2024. \url{https://www.marl-book.com/}.
+\bibitem{dossier} J. Pittman. \emph{The Pac-Man Dossier}.
+\url{https://pacman.holenet.info/}. Behavioral reference; our deviations are stated explicitly.
+\bibitem{ppo} J. Schulman et al. \emph{Proximal Policy Optimization Algorithms}.
+2017. \url{https://arxiv.org/abs/1707.06347}.
+\bibitem{mappo} C. Yu et al. \emph{The Surprising Effectiveness of PPO in
+Cooperative, Multi-Agent Games}. 2021 preprint.
+\url{https://arxiv.org/abs/2103.01955}.
+\bibitem{spread} Farama Foundation. \emph{MPE2: Simple Spread documentation}.
+\url{https://mpe2.farama.org/environments/simple_spread/}.
+\bibitem{project} F. D Souza and K. Golani. \emph{Pac-Man MARL project code,
+exploratory models, and local frozen baseline audit}, October 2026.
+\url{https://github.com/frankdso/COMP-4900-FInalProject}.
+Audit: \texttt{Docs/BaselineAudit20261012.txt} and
+\texttt{Artifacts/BaselineAudit20261012/Report.json}; local artifacts are not
+necessarily present in the published repository. Non-peer-reviewed project evidence.
+\end{thebibliography}
+\end{document}

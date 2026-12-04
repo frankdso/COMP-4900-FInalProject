@@ -1,0 +1,23 @@
+{
+  "games": 28,
+  "escapes": 8,
+  "wins": 20,
+  "timeouts": 0,
+  "byMaze": {
+    "0": {
+      "games": 12,
+      "escapes": 0,
+      "wins": 12,
+      "timeouts": 0
+    },
+    "1": {
+      "games": 16,
+      "escapes": 8,
+      "wins": 8,
+      "timeouts": 0
+    }
+  },
+  "checkpointSha256": null,
+  "deterministic": false,
+  "wallSeconds": 46.985000000102445
+}

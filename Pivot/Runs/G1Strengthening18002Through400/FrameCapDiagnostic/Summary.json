@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "checkpointEpisode": 392,
+  "checkpointSha256": "4b67eae241bc7ef55d7db0d896c8ce3523a2e2c9921b101e1dbeeb058d22b09c",
+  "diagnosticOnly": true,
+  "cases": 28,
+  "metrics": {
+    "cases": 28,
+    "meanPenalizedDelaySeconds": 16.546428571428688,
+    "meanDurationSeconds": 21.439285714285713,
+    "medianDurationSeconds": 19.333333333333336,
+    "meanFirstLifeSeconds": 6.651190476190476,
+    "meanAfterFirstCaptureSeconds": 14.788095238095238,
+    "successfulEscapes": 27,
+    "meanSuccessfulEscapeSeconds": 21.085185185185185,
+    "escapeRate": 0.9642857142857143,
+    "eliminationRate": 0.03571428571428571,
+    "timeoutRate": 0.0,
+    "meanCaptures": 1.8928571428571428,
+    "meanRemainingLives": 3.107142857142857,
+    "simulationFrames": 18009,
+    "movementChoiceDensity": 0.1283802543172858,
+    "individualChoicesPerGhostFrame": 0.04067410739074907,
+    "wallSeconds": 63.63800000003539
+  },
+  "versusEpisode300": {
+    "pairedCases": 28,
+    "meanScoreGainSeconds": 4.939285714285704,
+    "descriptivePairedBootstrap95": [
+      0.4580952380951192,
+      9.607410714285681
+    ],
+    "eliminationRateChange": 0,
+    "caveat": "Development cases repeat seven layouts; one training seed. Not multi-seed evidence."
+  },
+  "trainingAndDiagnosticWallSeconds": 362.280999999959
+}

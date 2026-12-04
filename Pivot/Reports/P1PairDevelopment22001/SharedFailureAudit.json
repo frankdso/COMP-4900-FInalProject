@@ -1,0 +1,158 @@
+{
+  "equivalentCaseIds": [
+    1,
+    9,
+    17,
+    25
+  ],
+  "representative": {
+    "episodeId": 1,
+    "mazeIndex": 1,
+    "environmentSeed": 119000004,
+    "ghostSeed": 120000001,
+    "exitColumns": [
+      6,
+      18
+    ]
+  },
+  "checks": "All recorded outcomes, times, captures, and movement summaries matched across resets for each policy. Replayed one reset per policy and verified exact metrics.",
+  "policies": {
+    "P0": {
+      "outcome": "escaped",
+      "elapsedSeconds": 9.4,
+      "behavior": {
+        "traveledPixels": 885.3333333333372,
+        "stationarySteps": 9,
+        "reversals": 10,
+        "captureFreeSteps": 0
+      },
+      "captures": [
+        {
+          "seconds": 2.7,
+          "livesRemaining": 4,
+          "previousPosition": [
+            144.0,
+            248.00000000000014
+          ]
+        }
+      ],
+      "checkpointSha256": "b009114194525291a94cad0ada168688ce22fd31e9377e8bbcd9dd6929aa6548"
+    },
+    "P1": {
+      "outcome": "lives_exhausted",
+      "elapsedSeconds": 17.666666666666668,
+      "behavior": {
+        "traveledPixels": 1726.6666666666579,
+        "stationarySteps": 0,
+        "reversals": 10,
+        "captureFreeSteps": 0
+      },
+      "captures": [
+        {
+          "seconds": 3.533333333333333,
+          "livesRemaining": 4,
+          "previousPosition": [
+            105.99999999999999,
+            288.0
+          ]
+        },
+        {
+          "seconds": 7.066666666666666,
+          "livesRemaining": 3,
+          "previousPosition": [
+            105.99999999999999,
+            288.0
+          ]
+        },
+        {
+          "seconds": 10.6,
+          "livesRemaining": 2,
+          "previousPosition": [
+            105.99999999999999,
+            288.0
+          ]
+        },
+        {
+          "seconds": 14.133333333333333,
+          "livesRemaining": 1,
+          "previousPosition": [
+            105.99999999999999,
+            288.0
+          ]
+        },
+        {
+          "seconds": 17.666666666666668,
+          "livesRemaining": 0,
+          "previousPosition": [
+            105.99999999999999,
+            288.0
+          ]
+        }
+      ],
+      "checkpointSha256": "325f3fb9fc939566dd5faa22b3894868cba6169aca279e6201e5c96916135a0e",
+      "firstActionDivergence": {
+        "seconds": 0.5333333333333333,
+        "p0": "UP",
+        "adapted": "DOWN"
+      }
+    },
+    "P1-Control": {
+      "outcome": "lives_exhausted",
+      "elapsedSeconds": 109.63333333333333,
+      "behavior": {
+        "traveledPixels": 10549.333333333472,
+        "stationarySteps": 60,
+        "reversals": 404,
+        "captureFreeSteps": 0
+      },
+      "captures": [
+        {
+          "seconds": 15.9,
+          "livesRemaining": 4,
+          "previousPosition": [
+            288.0,
+            102.00000000000001
+          ]
+        },
+        {
+          "seconds": 31.733333333333334,
+          "livesRemaining": 3,
+          "previousPosition": [
+            288.0,
+            95.33333333333336
+          ]
+        },
+        {
+          "seconds": 45.733333333333334,
+          "livesRemaining": 2,
+          "previousPosition": [
+            288.0,
+            277.3333333333333
+          ]
+        },
+        {
+          "seconds": 68.23333333333333,
+          "livesRemaining": 1,
+          "previousPosition": [
+            288.0,
+            108.66666666666667
+          ]
+        },
+        {
+          "seconds": 109.63333333333334,
+          "livesRemaining": 0,
+          "previousPosition": [
+            329.33333333333337,
+            288.0
+          ]
+        }
+      ],
+      "checkpointSha256": "4296f19c2574a96eeabb8b131b931268496d0b89167658f802959c43b592d5ae",
+      "firstActionDivergence": {
+        "seconds": 0.13333333333333333,
+        "p0": "LEFT",
+        "adapted": "RIGHT"
+      }
+    }
+  }
+}

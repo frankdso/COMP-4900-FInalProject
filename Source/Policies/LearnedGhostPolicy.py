@@ -61,7 +61,7 @@ class LearnedGhostPolicy:
             return legalActions[0], np.zeros_like(self.weights)
         actions, features, probabilities = self.getDistribution(observation)
         index = int(self._rng.choice(len(actions), p=probabilities))
-        # Joint log-policy gradient is the sum over four agents and decision steps.
+
         gradient = features[index] - probabilities @ features
         return actions[index], gradient
 
